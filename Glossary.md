@@ -1,0 +1,10 @@
+- thought
+- subthought
+- parent, child, sibling, uncle, ancestor, descendant, etc
+- items
+- itemsRanked
+- cursor
+- selection
+- data
+- contextChildren
+- edit mode
