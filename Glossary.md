@@ -14,20 +14,18 @@ A *context* is an unranked combination of thoughts, e.g. the URL /Work/Todo/Code
 
 ## hierarchy
 
-The hierarchy of thoughts is created by rendering recursive lists of thoughts based on their contextual adjacency. It works like this:
-
-1. The home screen shows all the thoughts in the root context.
-2. When a thought is tapped, the path of the thought is converted to a context. Each thought within the given context is rendered as a nested list. e.g. When the thought "Work" in the root context is tapped, all thoughts within the context [ROOT, "Work"] are rendered as subthoughts (nested, or indented, beneath "Work"]. When the thought "Todo" in the [ROOT, "Work"] context is tapped, all thoughts within the context [ROOT, "Work", "Todo"] are rendered as subthoughts, and so on. The effect is a hierarchy, or tree, structure, where the underlying data structure is a graph, or network, of thoughts.
+The hierarchy of thoughts is created by rendering recursive lists of thoughts based on their contextual adjacency. 
+ The home screen shows all the thoughts in the root context. When a thought is tapped, the path of the thought is converted to a context. Each thought within the given context is rendered as a nested list. e.g. When the thought "Work" in the root context is tapped, all thoughts within the context `[ROOT, "Work"]` are rendered as subthoughts (nested, or indented, beneath "Work". When the thought "Todo" in the `[ROOT, "Work"]` context is tapped, all thoughts within the context `[ROOT, "Work", "Todo"]` are rendered as subthoughts, and so on. The effect is a hierarchy, or tree, structure, where the underlying data structure is a graph, or network, of thoughts.
 
 ## path
 
-A *path* is a sequence of thoughts that represents the user's navigation from one thought to another. Therefore each thought in a path has a rank, e.g. [{ value: "Work", rank: 3 }, { value: "Todo", rank: 7 }] because it represents that thought in a specific context. 
+A *path* is a sequence of thoughts that represents the user's navigation from one thought to another. Therefore each thought in a path has a rank, e.g. `[{ value: "Work", rank: 3 }, { value: "Todo", rank: 7 }]` because it represents that thought in a specific context. 
 
 The full context of a thought within a path is currently reconstructed assuming that adjacent thoughts have a parent-child relationship within the hierarchy. This hierarchy however is disrupted by the Context View which allows one to view all contexts of a thought (instead of all thoughts within a context, which is the normal parent-child relationship). From the Context View the user can jump to other places in the hierarchy.
 
 ## contextChain
 
-The context chain is the *worst* part of the codebase, I will tell you up front! The contextChain is an array of paths that represents jumps through the context view.  For example say I am looking at the context view of thought "Todo" in context ["Work"] and then click on a different context that "Todo" is within: "Groceries". Then the contextChain will be [["Work", "Todo"], ["Groceries", "Todo"]]. This is the only way to know the true sequence of thoughts and contexts of a path. Thus the context chain is used in conjunction within a given path (such as the cursor) to recreate the sequence of thoughts and context views that the user navigated through.
+The context chain is the *worst* part of the codebase, I will tell you up front! The contextChain is an array of paths that represents jumps through the context view.  For example say I am looking at the context view of thought "Todo" in context `["Work"]` and then click on a different context that "Todo" is within: "Groceries". Then the contextChain will be `[["Work", "Todo"], ["Groceries", "Todo"]]`. This is the only way to know the true sequence of thoughts and contexts of a path. Thus the context chain is used in conjunction within a given path (such as the cursor) to recreate the sequence of thoughts and context views that the user navigated through.
 
 ## other
 
