@@ -3,7 +3,7 @@
 - [Glossary](https://github.com/cybersemics/em/wiki/Glossary) - List of terms and definitions.
 - [Utility](https://github.com/cybersemics/em/wiki/Utility) - Guide to common data types and utility functions.
 
-## Understanding the Data Model
+# Understanding the Data Model
 
 Although **em** is rendered as a [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy), the basic data structure is a *graph* rather than a *tree*. Edges connect [thoughts](https://github.com/cybersemics/em/wiki/Glossary#thought) and [contexts](https://github.com/cybersemics/em/wiki/Glossary#context). The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in many *contexts* (just as *contexts* can contain many *thoughts*).
 
@@ -22,3 +22,17 @@ Given the string *value* of a *thought*, you can get a *Thought* object that con
 Given a *context*, you can get its thoughts using `getThoughts`.
 
 See [Glossary](https://github.com/cybersemics/em/wiki/Glossary) and [Utility](https://github.com/cybersemics/em/wiki/Utility) for more details.
+
+# Schema Versions
+
+The version of the data schema is stored in `schemaVersion`, allowing for systematic migrations. See SCHEMA_* constants for specific version information.
+
+# Mobile Testing
+
+Localhost can be tunneled to a public url for mobile testing purposes using ngrok.
+
+To allow logins, the ngrok domain must be added to [Firebase Authorized Domains](https://console.firebase.google.com/u/0/project/em-proto/authentication/providers).
+
+```sh
+ngrok http 3333
+```
