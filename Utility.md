@@ -18,8 +18,9 @@ Thought: {
   value: String
 }
 
-ThoughtContext: {
+ThoughtInContext: {
   context: Context,
+  value: String,
   rank: Number
 }
 
