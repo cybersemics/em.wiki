@@ -5,23 +5,35 @@
 
 # Understanding the Data Model
 
-Although **em** is rendered as a [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy), the basic data structure is a *graph* rather than a *tree*. Edges connect [thoughts](https://github.com/cybersemics/em/wiki/Glossary#thought) and [contexts](https://github.com/cybersemics/em/wiki/Glossary#context). The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in many *contexts* (just as *contexts* can contain many *thoughts*).
+Although **em** is rendered as a [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy), the basic data structure is a *graph* rather than a *tree*. Edges connect [thoughts](https://github.com/cybersemics/em/wiki/Glossary#thought) and [contexts](https://github.com/cybersemics/em/wiki/Glossary#context). The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in many *contexts* (just as *contexts* can contain many *thoughts*, thus a many-to-many relationship).
 
 e.g. The *thought* with *value* `'x'` appears in *contexts* `['A', 'B']` and `['C']`:
 
-> - A
->   - B
->     - x
-> - C
->   - x
+- A
+  - B
+    - x
+- C
+  - x
 
-[Paths](https://github.com/cybersemics/em/wiki/Glossary#path) are primarily used in relation to the *cursor*. There are infinitely many *paths* to a *thought*, since the context view allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy) and circular *paths* are allowed. Generally paths are converted into *contexts* to do anything useful.
+The thought being edited is tracked by `state.cursor`, which is a [Path](https://github.com/cybersemics/em/wiki/Glossary#path). There are infinitely many *paths* to a *thought*, since the context view allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy) and circular *paths* are allowed. Generally paths are converted into *contexts* to do anything useful.
 
-Given the string *value* of a *thought*, you can get a *Thought* object that contains a list of its *contexts* using `getThought`.
+Given the string *value* of a *thought*, you can retrieve a *Thought* object from the underlying `thoughtIndex` using `getThought`. This object contains a list of its *contexts*.
 
-Given a *context*, you can get its thoughts using `getThoughts`.
+Given a *context* (e.g. `['A', 'B']`), you can retrieve its thoughts from the underlying `contextIndex` using `getThoughts`.
 
-See [Glossary](https://github.com/cybersemics/em/wiki/Glossary) and [Utility](https://github.com/cybersemics/em/wiki/Utility) for more details.
+*See [Glossary](https://github.com/cybersemics/em/wiki/Glossary) and [Utility](https://github.com/cybersemics/em/wiki/Utility) for more details.*
+
+# Data Storage/Persistence
+
+Thoughts are stored in the underlying objects `thoughtIndex` and `contextIndex`, which map hashed values to contexts and hashed contexts to values, respectively. These structures are stored in the following locations:
+
+- state (Redux)
+- local (indexedDB via localForage)
+- remote (Firebase) [optional; if user is logged in]
+
+The syncing logic is a bit ad hoc and in need of refactoring. Syncing is complex due to offline mode.
+
+*See: [sync.js](https://github.com/cybersemics/em/blob/dev/src/util/sync.js)*
 
 # Schema Versions
 
