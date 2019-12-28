@@ -3,6 +3,17 @@
 - [Glossary](https://github.com/cybersemics/em/wiki/Glossary) - List of terms and definitions.
 - [Utility](https://github.com/cybersemics/em/wiki/Utility) - Guide to common data types and utility functions.
 
+# Project Structure
+
+- [`/src/App.css`](https://github.com/cybersemics/em/blob/dev/src/App.css) - Styles
+- [`/src/constants.js`](https://github.com/cybersemics/em/blob/dev/src/constants.js) - Constant values
+- [`/src/globals.js`](https://github.com/cybersemics/em/blob/dev/src/globals.js) - Ugly global variables that should be refactored
+- [`/src/action-creators`](https://github.com/cybersemics/em/tree/dev/src/action-creators) - Redux action creators
+- [`/src/components`](https://github.com/cybersemics/em/tree/dev/src/components) - React components
+- [`/src/reducers`](https://github.com/cybersemics/em/tree/dev/src/reducers) - Redux reducers
+- [`/src/shortcuts`](https://github.com/cybersemics/em/tree/dev/src/shortcuts) - Keyboard and gesture shortcuts
+- [`/src/util`](https://github.com/cybersemics/em/tree/dev/src/util) - Most application logic can be found in various utility functions
+
 # Understanding the Data Model
 
 Although **em** is rendered as a [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy), the basic data structure is a *graph* rather than a *tree*. Edges connect [thoughts](https://github.com/cybersemics/em/wiki/Glossary#thought) and [contexts](https://github.com/cybersemics/em/wiki/Glossary#context). The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in many *contexts* (just as *contexts* can contain many *thoughts*, thus a many-to-many relationship).
@@ -37,7 +48,9 @@ The syncing logic is a bit ad hoc and in need of refactoring. Syncing is complex
 
 # Schema Versions
 
-The version of the data schema is stored in `schemaVersion`, allowing for systematic migrations. See SCHEMA_* constants for specific version information.
+The version of the data schema is stored in `schemaVersion`, allowing for systematic migrations. 
+
+*See: [`SCHEMA_*` constants](https://github.com/cybersemics/em/blob/dev/src/constants.js#L81)*
 
 # Mobile Testing
 
