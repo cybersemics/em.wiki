@@ -50,7 +50,7 @@ Here are the most common functions for working with thoughts:
     ```
 - `equalThoughtRanked(RankedThought, RankedThought) => Boolean` - Returns true if the `value` and `rank` of the given thoughts match.
 - `getThought(String) => Thought` - Gets the thought for the given value. Not 1-to-1; i.e. "Dog" and "dog" and "dogs" all map to the same thought object.
-- `getThoughts(Context) => RankedThought[]` - Gets a list of thoughts ranked within the given context.
+- `getThoughtsRanked(Context) => RankedThought[]` - Gets a list of thoughts ranked within the given context.
 - `head(Path|Context) => RankedThought|String` - Gets the thought at the head of the given path OR Gets the value at the head of the given context. Also see: `headValue` and `headRank`.
   - e.g. `head(['a', 'b', 'c']) === 'c'`
 - `pathToContext(path: Path) => Context` - Converts a path to a context.
