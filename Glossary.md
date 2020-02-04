@@ -14,6 +14,10 @@ ContextChain: Context[]
 
 The context chain is the *worst* part of the codebase, I will tell you up front! The contextChain is an array of paths that represents jumps through the context view.  For example say I am looking at the context view of thought "Todo" in context `["Work"]` and then click on a different context that "Todo" is within: "Groceries". Then the contextChain will be `[["Work", "Todo"], ["Groceries", "Todo"]]`. This is the only way to know the true sequence of thoughts and contexts of a path. Thus the context chain is used in conjunction within a given path (such as the cursor) to recreate the sequence of thoughts and context views that the user navigated through.
 
+## Cursor
+
+`state.cursor` is a `Path` that represents the thought currently being edited. Visually it is indicated by a larger gray bullet that surrounds the normal bullet. Almost all shortcuts operate on or relative to the cursor thought.
+
 ## Hierarchy
 
 The hierarchy of thoughts is created by rendering recursive lists of thoughts based on their contextual adjacency. 
