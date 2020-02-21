@@ -54,10 +54,16 @@ The version of the data schema is stored in `schemaVersion`, allowing for system
 
 # Mobile Testing
 
-Localhost can be tunneled to a public url for mobile testing purposes using ngrok.
+Localhost can be tunneled to a public url for mobile testing purposes using ngrok. This is easy to set up but much slower than using the remote debugging functionality of browsers such as Safari.
 
 To allow logins, the ngrok domain must be added to [Firebase Authorized Domains](https://console.firebase.google.com/u/0/project/em-proto/authentication/providers).
 
 ```sh
 ngrok http 3333
 ```
+
+# Mobile Editing Mode
+
+There is a state variable on mobile called `editing` that is `true` if there is an active browser selection. When the user closes their mobile keyboard, `editing === false`. This allows the user to navigate from thought to thought without opening the keyboard. Thus `setCursor` may be called *without* restoring the browser selection in order to prevent the keyboard from opening. To enter `editing` mode, the user initiates a shortcut like `newThought` or taps on the cursor thought.
+
+You'll see places like https://github.com/cybersemics/em/blob/dev/src/action-creators/deleteEmptyThought.js#L79-L86 where only  `setCursor` is called instead of `restoreSelection` if `isMobile && !editing` in order to prevent the mobile keyboard from opening.
