@@ -1,14 +1,15 @@
-- [Project Structure](#project-structure)
-- [Understanding the Data Model](https://github.com/cybersemics/em/wiki#understanding-the-data-model)
-- [Project Structure](https://github.com/cybersemics/em/wiki#project-structure)
-- [Project Structure](https://github.com/cybersemics/em/wiki#project-structure)
-- [Project Structure](https://github.com/cybersemics/em/wiki#project-structure)
-- [Project Structure](https://github.com/cybersemics/em/wiki#project-structure)
-
-**em** is a new project so documentation is limited. 
-
+- Home - *You are here*
 - [Glossary](https://github.com/cybersemics/em/wiki/Glossary) - List of terms and definitions.
 - [Utility](https://github.com/cybersemics/em/wiki/Utility) - Guide to common data types and utility functions.
+
+# Table of Contents
+
+- [Project Structure](#project-structure)
+- [Understanding the Data Model](#understanding-the-data-model)
+- [Data Storage/Persistence](#data-storagepersistence)
+- [Schema Versions](#schema-versions)
+- [Mobile Testing](#mobile-testing)
+- [Mobile Editing Mode](#mobile-editing-mode)
 
 # Project Structure
 
