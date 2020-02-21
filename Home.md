@@ -1,3 +1,10 @@
+- [Project Structure](#project-structure)
+- [Understanding the Data Model](https://github.com/cybersemics/em/wiki#understanding-the-data-model)
+- [Project Structure](https://github.com/cybersemics/em/wiki#project-structure)
+- [Project Structure](https://github.com/cybersemics/em/wiki#project-structure)
+- [Project Structure](https://github.com/cybersemics/em/wiki#project-structure)
+- [Project Structure](https://github.com/cybersemics/em/wiki#project-structure)
+
 **em** is a new project so documentation is limited. 
 
 - [Glossary](https://github.com/cybersemics/em/wiki/Glossary) - List of terms and definitions.
