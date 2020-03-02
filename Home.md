@@ -7,6 +7,7 @@
 - [Project Structure](#project-structure)
 - [Understanding the Data Model](#understanding-the-data-model)
 - [Data Storage/Persistence](#data-storagepersistence)
+- [Metaprogramming](#metaprogramming)
 - [Schema Versions](#schema-versions)
 - [Mobile Testing](#mobile-testing)
 - [Mobile Editing Mode](#mobile-editing-mode)
@@ -53,6 +54,22 @@ Thoughts are stored in the underlying objects `thoughtIndex` and `contextIndex`,
 The syncing logic is a bit ad hoc and in need of refactoring. Syncing is complex due to offline mode.
 
 *See: [sync.js](https://github.com/cybersemics/em/blob/dev/src/util/sync.js)*
+
+# Metaprogramming
+
+Metaprogramming provides the ability to alter **em**'s behavior from within **em** itself through *dynamic thoughts*. Dynamic thoughts begin with `=` and are hidden unless `showHiddenThoughts === true` (toggled in the toolbar). Generally a dynamic thought will affect its parent thought.
+
+- `=hidden` The thought is only displayed when `showHiddenThoughts === true`.
+- `=immovable` The thought cannot be moved.
+- `=label` Display alternative text, but continue using the real text when linking contexts. Hide the real text unless editing.
+- `=note` Display a note in smaller text underneath the thought.
+- `=options` Specify a list of allowable subthoughts.
+- `=readonly` The thought cannot be edited, moved, or extended.
+- `=uneditable` The thought cannot be edited.
+- `=unextendable` New subthoughts may not be added to the thought.
+- `=view` Controls how the thought and its subthoughts are displayed. Values: `List`, `Table`, `Prose`.
+
+User settings are stored as thoughts within `__EM__/Settings/`. See [`INITIAL_SETTINGS`](https://github.com/cybersemics/em/blob/dev/src/constants.js#L168-L269).
 
 # Schema Versions
 
