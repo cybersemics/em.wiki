@@ -86,7 +86,7 @@ Localhost can be tunneled to a public url for mobile testing purposes using ngro
 To allow logins, the ngrok domain must be added to [Firebase Authorized Domains](https://console.firebase.google.com/u/0/project/em-proto/authentication/providers).
 
 ```sh
-ngrok http 3333
+ngrok http 3000
 ```
 
 # Mobile Editing Mode
