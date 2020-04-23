@@ -1,3 +1,7 @@
+# DEPRECATED
+
+> TODO: Build [documentation](https://documentation.js.org/).
+
 # Data Types
 
 ```js
