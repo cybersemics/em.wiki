@@ -1,13 +1,13 @@
 # Table of Contents
 
-1. [Project Structure](#project-structure)
-2. [Understanding the Data Model](#understanding-the-data-model)
-3. [Data Storage/Persistence](#data-storagepersistence)
-4. [Metaprogramming](#metaprogramming)
-5. [Settings](#settings)
-6. [Schema Versions](#schema-versions)
-7. [Mobile Testing](#mobile-testing)
-8. [Mobile Editing Mode](#mobile-editing-mode)
+1. [Project Structure](#1-project-structure)
+2. [Understanding the Data Model](#2-understanding-the-data-model)
+3. [Data Storage/Persistence](#3-data-storagepersistence)
+4. [Metaprogramming](#4-metaprogramming)
+5. [Settings](#5-settings)
+6. [Schema Versions](#6-schema-versions)
+7. [Mobile Testing](#7-mobile-testing)
+8. [Mobile Editing Mode](#8-mobile-editing-mode)
 
 # 1. Project Structure
 
