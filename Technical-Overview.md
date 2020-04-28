@@ -3,11 +3,12 @@
 1. [Project Structure](#1-project-structure)
 2. [Understanding the Data Model](#2-understanding-the-data-model)
 3. [Data Storage/Persistence](#3-data-storagepersistence)
-4. [Metaprogramming](#4-metaprogramming)
-5. [Settings](#5-settings)
-6. [Schema Versions](#6-schema-versions)
-7. [Mobile Testing](#7-mobile-testing)
-8. [Mobile Editing Mode](#8-mobile-editing-mode)
+4. [React/Redux Conventions](#4-react-redux-conventions)
+5. [Metaprogramming](#5-metaprogramming)
+6. [Settings](#6-settings)
+7. [Schema Versions](#7-schema-versions)
+8. [Mobile Testing](#8-mobile-testing)
+9. [Mobile Editing Mode](#9-mobile-editing-mode)
 
 # 1. Project Structure
 
@@ -56,7 +57,16 @@ The syncing logic is a bit ad hoc and in need of refactoring. Syncing is complex
 
 *See: [sync.js](https://github.com/cybersemics/em/blob/dev/src/util/sync.js)*
 
-# 4. Metaprogramming
+4. React/Redux Conventions
+
+Some of these are works in progress. Exceptions must be well-justified.
+ 
+- Fat reducers, thin action-creators. Reducers are easier to compose, test, and allow hot reloading.
+- Action-creators should return an object or thunk that can be dispatched.
+- Action-creators, components, reducers, and selectors should use default export.
+- Action-creators, components, reducers, and selectors should have filenames that match their function name (or the function name they are typically imported as).
+
+# 5. Metaprogramming
 
 Metaprogramming provides the ability to alter **em**'s behavior from within **em** itself through *dynamic thoughts*. Dynamic thoughts begin with `=` and are hidden unless `showHiddenThoughts === true` (toggled in the toolbar). Generally a dynamic thought will affect its parent thought.
 
@@ -75,17 +85,17 @@ Metaprogramming provides the ability to alter **em**'s behavior from within **em
 - `=unextendable` New subthoughts may not be added to the thought.
 - `=view` Controls how the thought and its subthoughts are displayed. Options: `List`, `Table`, `Prose`.
 
-# 5. Settings
+# 6. Settings
 
 User settings are stored as metaprogramming thoughts within `__EM__/Settings/`. See [`INITIAL_SETTINGS`](https://github.com/cybersemics/em/blob/dev/src/constants.js#L168-L269).
 
-# 6. Schema Versions
+# 7. Schema Versions
 
 The version of the data schema is stored in `schemaVersion`, allowing for systematic migrations. 
 
 *See: [`SCHEMA_*` constants](https://github.com/cybersemics/em/blob/dev/src/constants.js#L81)*
 
-# 7. Mobile Testing
+# 8. Mobile Testing
 
 Localhost can be tunneled to a public url for mobile testing purposes using ngrok. This is easy to set up but much slower than using the remote debugging functionality of browsers such as Safari.
 
@@ -95,6 +105,6 @@ To allow logins, the ngrok domain must be added to [Firebase Authorized Domains]
 ngrok http 3000
 ```
 
-# 8. Mobile Editing Mode
+# 9. Mobile Editing Mode
 
 There is a state variable on mobile called `editing` that is `true` if there is an active browser selection. When the user closes their mobile keyboard, `editing === false`. This allows the user to navigate from thought to thought without opening the keyboard. Thus `setCursor` may be called *without* restoring the browser selection in order to prevent the keyboard from opening. To enter `editing` mode, the user initiates a shortcut like `newThought` or taps on the cursor thought.
