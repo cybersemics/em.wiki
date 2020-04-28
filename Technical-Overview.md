@@ -57,7 +57,7 @@ The syncing logic is a bit ad hoc and in need of refactoring. Syncing is complex
 
 *See: [sync.js](https://github.com/cybersemics/em/blob/dev/src/util/sync.js)*
 
-4. React/Redux Conventions
+# 4. React/Redux Conventions
 
 Some of these are works in progress. Exceptions must be well-justified.
  
