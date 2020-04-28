@@ -3,7 +3,7 @@
 1. [Project Structure](#1-project-structure)
 2. [Understanding the Data Model](#2-understanding-the-data-model)
 3. [Data Storage/Persistence](#3-data-storagepersistence)
-4. [React/Redux Conventions](#4-react-redux-conventions)
+4. [React/Redux Conventions](#4-reactredux-conventions)
 5. [Metaprogramming](#5-metaprogramming)
 6. [Settings](#6-settings)
 7. [Schema Versions](#7-schema-versions)
