@@ -25,25 +25,83 @@
 
 # 2. Understanding the Data Model
 
-Although **em** is rendered as a [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy), the basic data structure is a *graph* rather than a *tree*. Edges connect [thoughts](https://github.com/cybersemics/em/wiki/Glossary#thought) and [contexts](https://github.com/cybersemics/em/wiki/Glossary#context). The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in many *contexts* (just as *contexts* can contain many *thoughts*, thus a many-to-many relationship).
+If you open up **em** and create some thoughts, it will look like a typical nested hierarchy: parents and children, and children of children, etc. However, although **em** is rendered as a [tree](https://github.com/cybersemics/em/wiki/Glossary#hierarchy), the underlying data structure is a *graph*. The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in multiple *contexts*.
 
-e.g. The *thought* with *value* `'x'` appears in *contexts* `['A', 'B']` and `['C']`:
+e.g. The thought `'x'` below appears in two different *contexts* `{ A, B }` and `{ C }`. In a tree, the two `x` thoughts would be totally separate and independent. In **em**, they are considered the same thought. The string value of a thought is its identity. This will have implications for adding, editing, and deleting thoughts.
+
+Here is an example thought structure will be used throughout this section:
 
 - A
   - B
     - x
+    - y
 - C
   - x
 
-Enter `Ctrl + Shift + S`, or click the <img width="31" alt="Screen Shot 2020-03-27 at 7 09 58 AM" src="https://user-images.githubusercontent.com/750276/77759260-0edb9480-6ffa-11ea-8656-223550ff4a3f.png"> button in the toolbar to activate the Context View on a given thought. This will show all the contexts that a thought appears in.
+The following sections will clarify the basic data types and two main views.
 
-The thought being edited is tracked by `state.cursor`, which is a [Path](https://github.com/cybersemics/em/wiki/Glossary#path). There are infinitely many *paths* to a *thought*, since the context view allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy) and circular *paths* are allowed. Generally paths are converted into *contexts* to do anything useful.
+## 2.1. Data Types
 
-Given the string *value* of a *thought*, you can retrieve a *Thought* object from the underlying `thoughtIndex` using `getThought`. This object contains a list of its *contexts*.
+### 2.1.1. Thought
 
-Given a *context* (e.g. `['A', 'B']`), you can retrieve its thoughts from the underlying `contextIndex` using `getThoughts`.
+Due to the contextual nature of **em**, a *thought* is represented by a few different data types. At the most basic level, a *thought* is simply a string. Sometimes, however, it refers to a `Child`, described below.
 
-## 2.1. Normal View
+**Usage Tip**: Use `getThought(State, string)` to get an object that represents all instances of a thought with the given value. This object contains a list of its `Contexts`.
+
+### 2.1.2. Context
+
+A `Context` is an unordered set of thoughts. It may be designated in set notation, `{ A, B }`, `{ C }`, or array notation, `['A', 'B']`, `['C']`, since it is implemented as an array in the current version of **em**. It is helpful to continue to think of a `Context` as an unordered set so that it is clearly distinguished from a `Path`, which is an ordered list of thoughts, described below. It is admittedly can be confusing to know when to treat a `Context` as ordered or unordered. This is an area of improvement.
+
+Why are `Contexts` important? They serve as the *parents* of thoughts. A thought can only be a child of a `Context`, not another thought!
+
+e.g. The following shows a list of thoughts and the contexts they belong to.
+
+```
+Thought → Context
+A → [ROOT]
+B → ['A']
+x → ['A', 'B'], ['C']
+y → ['A', 'B']
+C → [ROOT]
+```
+
+`y` is *not* a child of `B`. It is a child of `['A', 'B']`. This is because there may be many different `B` thoughts. `y` exists in a specific context. A thought may appear in many contexts, as can be seen by `x`. `x` appears in `['A', 'B']` and `['C']`.
+
+This is where the data model of **em** is different than a typical outliner. Always remember that thoughts can be children of contexts, not other thoughts, and everything will flow from there.
+
+### 2.1.3. Child
+
+We can identify a thought in general with its string value, e.g. `C`. When a thought appears in a `Context` however, it needs a `rank` to determine its sort order and differentiate it from duplicate thoughts. A ranked thought is called a `Child`.
+
+So the same list of thoughts shown above could be written with their ranks:
+
+```
+Child → Context
+{ value: 'A', rank: 0 } → [ROOT]
+{ value: 'B', rank: 0 } → ['A']
+{ value: 'x', rank: 0 } → ['A', 'B']
+{ value: 'x', rank: 0 } → ['C']
+{ value: 'y', rank: 1 } → ['A', 'B']
+{ value: 'C', rank: 1 } → [ROOT]
+```
+
+NOTE: `x` happens to have `rank: 0` in both `['A', 'B']` and `['C']`, but this is not required. A thought may very well have a different rank in a different context. This is why they are written on separate lines here.
+
+The first (chronological) thought in a context has `rank: 0`, but the absolute value does not matter. It is only used to compare with other ranks to determine sort order. Ranks can be negative. For example, creating a new thought before `{ value: 'A', rank: 0 }` will yield `{ value: 'MyThought', rank: -1 }`. Creating a new thought in between two thoughts will result in a rank that is numerically halfway between them (e.g. `-0.5`). The user may change the rank by dragging and dropping the thought. 
+
+**Usage Tip**: Use `getThoughts(State, Context)` or `getThoughtsRanked(State, Context)` to get a list of `Child` thoughts within a given context.
+
+### 2.1.4. Path
+
+The thought being edited is tracked by `state.cursor`, which is a [Path](https://github.com/cybersemics/em/wiki/Glossary#path), or an ordered list of `Child` thoughts. When the user clicks on `A` in our example, `state.cursor` will be set to `[{ value: 'A', rank: 0 }]`. Navigating to an adjacent thought will append that thought to the `cursor`. So hitting `ArrowDown` on `A` will set the `cursor` to `[{ value: 'A', rank: 0 }, { value: 'B', rank: 0 }]`.
+
+NOTE: `Child` thoughts within a `Path` may have the same rank, since they belong to different `Contexts`. For example, `A` and `B` above both have `rank: 0` in their respective `Context`. Duplicate ranks are only disallowed for two thoughts within the same `Context`.
+
+NOTE: Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
+
+## 2.2. Views
+
+### 2.2.1. Normal View
 
 In normal view (default), a `Path` (an ordered sequence of thoughts that the user has navigated) is converted to a `Context` (an unordered set of thoughts that may contain subthoughts). Then the subthoughts of the `Context` are rendered as children in the tree. These subthoughts are retrieved in `O(1)` via `getThoughts`.
 
@@ -62,11 +120,13 @@ e.g. the `Path` `[{ value: 'a', rank: 0 }, { value: 'm', rank: 0 }]` is converte
 
 NOTE: Thoughts are rendered in a tree, but the underlying data structure is *not* a tree. If the underlying data structure were a tree, then we would say that `x` is a child of `m`. This is not exactly correct in **em**! `x` is a child of not just any `m`, but specifically the `Context` `['a', 'm']`. It is not the child of `['b', 'm']`! However it may also be a child of a totally different context, say `['t', 'u', 'v']`, i.e. it may have multiple parents.
 
-### 2.1.1. Normal View Subthoughts
+### 2.2.1.1. Normal View Subthoughts
 
 One can imagine rendering thoughts in the Normal View recursively. The `Path` of each `Child` is converted to a `Context`, which is used to determine its own `Child` thoughts. This creates a nested hierarchy of thoughts.
 
-## 2.2. Context View
+## 2.2.2. Context View
+
+Enter `Ctrl + Shift + S`, or click the <img width="31" alt="Screen Shot 2020-03-27 at 7 09 58 AM" src="https://user-images.githubusercontent.com/750276/77759260-0edb9480-6ffa-11ea-8656-223550ff4a3f.png"> button in the toolbar to activate the Context View on a given thought. This will show all the contexts that a thought appears in.
 
 In context view, instead of converting the `Path` to a single `Context`, the head of the `Path` is used to look up all of the contexts in which that value appears. Then the contexts are rendered as children in the tree. These contexts are retrieved in `O(1)` via `getContexts`.
 
@@ -87,7 +147,7 @@ NOTE: The ranks of the contexts are autogenerated and do not correspond with the
 
 e.g. The head value 'm' is retrieved from the `Path` `[{ value: 'a', rank: 0 }, { value: 'm', rank: 0 }]`. Then `m` is passed to `getContextsSortedAndRanked` (which calls `getContexts`) and returns a list of contexts: `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. 
 
-### 2.2.1. Context View Subthoughts
+### 2.2.2.1. Context View Subthoughts
 
 Again we can imagine rendering thoughts recursively to create a nested hierarchy. The `Child` thoughts that are generated from the list of contexts mentioned above can render their own `Child` thoughts (defaulting to Normal View). But what `Context` to use? When the parent is in Normal View, a `Path` is converted to a `Context`. When the parent, is in Context View, e.g. `['a', 'm']`, we have direct access to the `Context` not from a `Path` but from `getContexts('m')`: `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. We then combine the desired `Context` with the head thought to render the expected `Child` thoughts. See the following example.
 
