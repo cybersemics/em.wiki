@@ -31,12 +31,14 @@ e.g. The thought `'x'` below appears in two different *contexts* `{ A, B }` and 
 
 Here is an example thought structure will be used throughout this section:
 
+```
 - A
   - B
     - x
     - y
 - C
   - x
+```
 
 The following sections will clarify the basic data types and two main views.
 
@@ -151,6 +153,10 @@ e.g. The head value 'm' is retrieved from the `Path` `[{ value: 'a', rank: 0 }, 
 
 Again we can imagine rendering thoughts recursively to create a nested hierarchy. The `Child` thoughts that are generated from the list of contexts mentioned above can render their own `Child` thoughts (defaulting to Normal View). But what `Context` to use? When the parent is in Normal View, a `Path` is converted to a `Context`. When the parent, is in Context View, e.g. `['a', 'm']`, we have direct access to the `Context` not from a `Path` but from `getContexts('m')`: `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. We then combine the desired `Context` with the head thought to render the expected `Child` thoughts. See the following example.
 
+NOTE: The `cursor` here is *circular*. Thus the underlying data structure allows for cycles. Not something a tree or  DAG can do!
+
+(`~` indicates context view)
+
 ```
 - a
   - m~
@@ -166,7 +172,7 @@ Again we can imagine rendering thoughts recursively to create a nested hierarchy
 
 e.g. The contexts for `m` are `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. Since the `cursor` is on ['a', 'm', `a`], only the subthoughts of `{ context: ['a'], rank: 0 }` need to be rendered (not the other context: `{ context: ['b'], rank: 0 }`). Take the `Context` `['a']` and add the head thought 'm' to get a new `Context` `['a', 'm']`. Then the `Child` thoughts to render are retrieved from `getThoughts(['a', 'm'])`.
 
-NOTE: The `cursor` here is *circular`. Thus the underlying data structure allows for cycles. Not something a tree or  DAG can do!
+Where do `x` and `y` come from? They are the children of `['a', 'm']`. When the Context View of `m` is activated, and the context `['a']` is selected, it renders the children of `['a', 'm']`.
 
 # 3. Data Storage/Persistence
 
