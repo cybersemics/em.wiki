@@ -72,17 +72,18 @@ Since this is such a diverse collection of tasks, issues related to this objecti
 
 #### Epics
 - 🔀 Refactoring
-  - [ ] Selectors [#483](https://github.com/cybersemics/em/issues/483)
-  - [ ] Action-Creators [#511](https://github.com/cybersemics/em/issues/511)
+  - [x] Selectors [#483](https://github.com/cybersemics/em/issues/483)
+  - [x] Action-Creators [#511](https://github.com/cybersemics/em/issues/511)
   - [ ] Typescript [#519](https://github.com/cybersemics/em/issues/519)
   - [ ] Reselect [#379](https://github.com/cybersemics/em/issues/379)
 - ✅ Testing ([Issues](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+test+label%3Atest))
-  - [ ] Initial [#244](https://github.com/cybersemics/em/issues/244)
+  - [x] Initial [#244](https://github.com/cybersemics/em/issues/244)
   - [ ] Context View [#320](https://github.com/cybersemics/em/issues/320)
   - [ ] Cursor and Browser Selection [#422](https://github.com/cybersemics/em/issues/230)
-  - [ ] Continuous Integration
+  - [x] Continuous Integration
 - 🔌 API
 - 📝 Documentation
+- 🔳 Stand-Alone React Component
 - ~🧮 Metaprogramming [#249](https://github.com/cybersemics/em/issues/249)~
 
 ### 🧠 Full-Featured Sensemaking Experience
@@ -94,6 +95,7 @@ Key to **em**'s success is delivering the features and capabilities that afford 
   - [x] Initial
   - [ ] Commands work across normal and context views
   - [ ] Nested context views
+  - [ ] Autocomplete
 - ↗️ Import/Export
   - [x] Clipboard
   - [x] HTML
@@ -132,5 +134,6 @@ Personal sensemaking cannot truly be separated from collective sensemaking, and 
   - [ ] Self hosting
   - [ ] Mutable
 - Share
-  - Permissioned sharing
+  - Public
+  - Permissioned
 - Collaborative Editing
