@@ -98,12 +98,14 @@ Key to **em**'s success is delivering the features and capabilities that afford 
   - [ ] Autocomplete
 - ↗️ Import/Export
   - [x] Clipboard
-  - [x] HTML
-  - [x] Plaintext
-  - [x] WorkFlowy
-  - [ ] JSON
   - [ ] Evernote
   - [ ] Google Docs
+  - [x] HTML
+  - [ ] JSON
+  - [x] Plaintext
+  - [ ] Roam
+  - [x] WorkFlowy
+- 📎 Intrathought Linking
 - ✏️ Recently Edited ~[#180](https://github.com/cybersemics/em/issues/180)~, ~[#323](https://github.com/cybersemics/em/issues/230)~, [#246](https://github.com/cybersemics/em/issues/246)
 - 📖 Split View [#201](https://github.com/cybersemics/em/issues/201)
 - 🛠 Toolbar
