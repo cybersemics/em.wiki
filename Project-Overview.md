@@ -95,7 +95,7 @@ Key to **em**'s success is delivering the features and capabilities that afford 
   - [x] Initial
   - [ ] Commands work across normal and context views
   - [ ] Nested context views
-  - [ ] Autocomplete
+  - [ ] Autocomplete [#88](https://github.com/cybersemics/em/issues/88)
 - ↗️ Import/Export
   - [x] Clipboard
   - [ ] Evernote
@@ -105,7 +105,7 @@ Key to **em**'s success is delivering the features and capabilities that afford 
   - [x] Plaintext
   - [ ] Roam
   - [x] WorkFlowy
-- 📎 Intrathought Linking
+- 📎 Intrathought Linking [#37](https://github.com/cybersemics/em/issues/37)
 - ✏️ Recently Edited ~[#180](https://github.com/cybersemics/em/issues/180)~, ~[#323](https://github.com/cybersemics/em/issues/230)~, [#246](https://github.com/cybersemics/em/issues/246)
 - 📖 Split View [#201](https://github.com/cybersemics/em/issues/201)
 - 🛠 Toolbar
