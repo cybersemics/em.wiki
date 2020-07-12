@@ -132,13 +132,15 @@ In general `enter` and `leave` should be tested on each.
 
 1. Nested Tables
 
-- a
-  - =view
-    - Table
-  - b
-    - =view
-      - Table
-    - b1
-      - x
-    - b2
-      - y
+    ```
+    - a
+      - =view
+        - Table
+      - b
+        - =view
+          - Table
+        - b1
+          - x
+        - b2
+          - y
+    ```
