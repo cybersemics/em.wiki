@@ -2,6 +2,8 @@ These are informal tests cases that can be used to confirm render and animations
 
 In general `enter` and `leave` should be tested on each. 
 
+## Test Cases
+
 1. New Thought
 1. New Subthought
 1. Move Thought Up/Down
