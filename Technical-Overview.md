@@ -101,6 +101,18 @@ NOTE: `Child` thoughts within a `Path` may have the same rank, since they belong
 
 NOTE: Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
 
+### 2.1.5. thoughtsRanked, thoughtsRankedLive, and thoughtsResolved
+
+These are instances rather than types, but they deserve some explanation.
+
+- **`thoughtsRanked`** - A "simple" `Path`, i.e. a `Path` with no Context Views. e.g. `a/x/y`
+
+- **`thoughtsRankedLive`** - When the cursor thought is edited, its value changes. Due to the rendering logic, we cannot change `thoughtsRanked` during editing, as it would re-render the Thought component, messing up typing. `thoughtsRankedLive` reflects the changed value, while `thoughtsRanked` reflects the value when the Thought was first rendered. Bijay pointed out that the editable element should not re-render even if the Thought component re-renders, so long as the React key has not changed. Therefore we should be able to refactor this and consolidate `thoughtsRanked` and `thoughtsRankedLive`. Until then, we have to live with both, and if one doesn't work you may have to try the other.
+
+- **`thoughtsResolved`** - A `Path` that may cross active Context Views. e.g. `a/x/y~/x`. This has the same type as `cursor`. It is usually built up from the `contextChain` which keeps track of multiple `Path` segments that cross Context Views. `thoughtsResolved` is usually needed for `cursor` type calculations, while `thoughtsRanked` is needed for calculations that require a Context, such as `getThoughtsRanked`.
+
+- **`thoughtsResolvedLive`** - The live version of `thoughtsResolved`, as described above.
+
 ## 2.2. Views
 
 ### 2.2.1. Normal View
