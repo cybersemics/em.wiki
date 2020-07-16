@@ -213,6 +213,18 @@ Metaprogramming provides the ability to alter **em**'s behavior from within **em
 
 - `=hidden` The thought is only displayed when `showHiddenThoughts === true`.
 - `=bullets` Hide the bullets of a context. Options: `Bullets`, `None`.
+- `=children` Apply arbitrary attributes to all children. Currently only works with `=style` and `=bullets`.
+    e.g. This would make `b` and `c` the color `tomato`:
+
+    ```
+    - a
+      - =children
+        - =style
+          - color
+            - tomato
+      - b
+      - c
+    ```
 - `=focus` When the cursor is on this thought, hide parent and siblings for additional focus. Options: `Normal`, `Zoom`.
 - `=immovable` The thought cannot be moved.
 - `=label` Display alternative text, but continue using the real text when linking contexts. Hide the real text unless editing.
