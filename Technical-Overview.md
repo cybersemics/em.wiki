@@ -209,7 +209,7 @@ Some of these are works in progress. Exceptions must be well-justified.
 
 # 5. Metaprogramming
 
-Metaprogramming provides the ability to alter **em**'s behavior from within **em** itself through *dynamic thoughts*. Dynamic thoughts begin with `=` and are hidden unless `showHiddenThoughts === true` (toggled in the toolbar). Generally a dynamic thought will affect its parent thought.
+Metaprogramming provides the ability to alter **em**'s behavior from within **em** itself through *metaprogramming attributes*. Metaprogramming attributes begin with `=` and are hidden unless `showHiddenThoughts === true` (toggled in the toolbar). Generally an attribute will affect its parent context.
 
 - `=hidden` The thought is only displayed when `showHiddenThoughts === true`.
 - `=bullets` Hide the bullets of a context. Options: `Bullets`, `None`.
