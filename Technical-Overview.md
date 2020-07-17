@@ -186,6 +186,77 @@ e.g. The contexts for `m` are `[{ context: ['a'], rank: 0 }, { context: ['b'], r
 
 Where do `x` and `y` come from? They are the children of `['a', 'm']`. When the Context View of `m` is activated, and the context `['a']` is selected, it renders the children of `['a', 'm']`.
 
+## 2.2.2.2 contextChain
+
+When working with Context Views, it is necessary at times to switch between the full `Path` that crosses multiple Context Views (transhierarchical), and the separate `Path` segments that make it up (monohierarchical). This is the only way to get from a `Path` that crosses multiple Context Views to a single `Context`.
+
+This more verbose and explicit representation of a transhierarchical `Path` and its different Context View boundaries is called a `contextChain`. `contextChain` is not stored in `state`, but derived from the `cursor` via `splitChain(state, cursor)`. Consider the following:
+
+- a
+  - m
+    - x
+- b
+  - m
+    - y
+
+When `cursor` is `a/m~/b/y`, then `contextChain` is (ranks omitted for readability):
+
+```js
+[
+  ['a', 'm'],
+  ['b', 'y']
+]
+```
+
+That is, the `cursor` consists of the initial segment `a/m`, then we enter the Context View of `m`, then `b/y`.
+
+This allows the `cursor` to move across multiple Context Views. A more complicated example (copy and paste into **em** to test):
+
+```
+  - Books
+    - Read
+      - C. S. Peirce
+        - Philosophical Writings
+          - Three Categories
+          - Philosophy of Math
+          - Philosophy Logic
+          - Semiotics
+  - Personal
+    - Influences
+      - Gregory Bateson
+      - Michael Polanyi
+      - C. S. Peirce
+  - Philosophy
+    - Philosophy of Math
+      - Statistical Inference
+      - Probability as Potential
+    - Philosophy of Science
+    - Metaphysics
+      - Sri Aurobindo
+      - Forrest Landry
+        - Potentiality
+          - Probability as Potential
+            - Potentiality vs Actuality
+```
+
+The `cursor` is `/Books/Read/C.S. Peirce/Philosophical Writings/Philosophy of Math~/Philosophy/Probability as Potential~/Potentiality/Potentiality vs Actuality` has two Context Views (`Philosophy of Math` and `Probability as Potential`) that are crossed, thus there are three segments in the `contextChain`:
+
+```js
+[
+  ['Books', 'Read', 'C. S. Peirce', 'Philosophical Writings', 'Philosophy of Math'],
+  ['Philosophy', 'Probability as Potential'],
+  ['Potentiality', 'Potentiality vs Actuality'],
+]
+```
+
+Other functions related to `contextChain` are:
+
+- [chain](https://github.com/cybersemics/em/blob/dev/src/selectors/chain.ts)
+- [contextChainToPath](https://github.com/cybersemics/em/blob/dev/src/util/contextChainToPath.ts)
+- [lastThoughtsFromContextChain](https://github.com/cybersemics/em/blob/dev/src/selectors/lastThoughtsFromContextChain.ts)
+- [splitChain](https://github.com/cybersemics/em/blob/dev/src/selectors/splitChain.ts)
+- [thoughtsEditingFromChain](https://github.com/cybersemics/em/blob/dev/src/selectors/thoughtsEditingFromChain.ts)
+
 # 3. Data Storage/Persistence
 
 Thoughts are stored in the underlying objects `thoughtIndex` and `contextIndex`, which map hashed values to contexts and hashed contexts to values, respectively. These structures are stored in the following locations:
