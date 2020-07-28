@@ -331,7 +331,7 @@ ngrok http 3000
 
 # 9. Mobile Editing Mode
 
-On mobile, `state.editing` is set to `true` if there is an active browser selection. When the user closes their mobile keyboard, `editing === false`. This allows the user to navigate from thought to thought without opening the keyboard. It is not used on desktop.
+On mobile, `state.editing` is set to `true` if there is an active browser selection. When the user closes their mobile keyboard, `editing` is set to `false`. This allows the user to navigate from thought to thought without opening the keyboard. It is not used on desktop.
 
 - To enter `editing` mode, the user taps on the cursor thought or activates a shortcut that modifies a visible thought, such as `newThought`, `clearText`, `subcategorizeOne`, etc.
 - To close `editing` mode, the user closes the mobile keyboard or navigates to the ROOT context.
