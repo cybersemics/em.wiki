@@ -87,11 +87,25 @@ Child → Context
 { value: 'C', rank: 1 } → [ROOT]
 ```
 
-NOTE: `x` happens to have `rank: 0` in both `['A', 'B']` and `['C']`, but this is not required. A thought may very well have a different rank in a different context. This is why they are written on separate lines here.
-
-The first (chronological) thought in a context has `rank: 0`, but the absolute value does not matter. It is only used to compare with other ranks to determine sort order. Ranks can be negative. For example, creating a new thought before `{ value: 'A', rank: 0 }` will yield `{ value: 'MyThought', rank: -1 }`. Creating a new thought in between two thoughts will result in a rank that is numerically halfway between them (e.g. `-0.5`). The user may change the rank by dragging and dropping the thought. 
-
 **Usage Tip**: Use `getThoughts(State, Context)` or `getThoughtsRanked(State, Context)` to get a list of `Child` thoughts within a given context.
+
+#### 2.1.3.1 Rank
+
+A rank is a `number` used to determine sort order within a context. Rank is also used to differentiate two thoughts with the same value in the same context.
+
+Ranks are unique within a single context. There is no relationship between ranks across contexts. 
+
+Ranks are relative; the absolute value does not matter. What matters is only if a rank is greater than or less than other ranks in the same context. 
+
+A `newThought` will be assigned a rank depending on where it is inserted:
+
+- at the end of a context → rank of last thought + 1
+- at the beginning of a context → rank of first thought - 1 (may be negative!)
+- in the middle of a context → rank halfway between surrounding siblings (may be fractional!)
+
+Fractional ranks allow new thoughts to efficiently be inserted in between siblings without having to modify the ranks of any existing thoughts.
+
+`importHTML` autoincrements the ranks of imported thoughts across contexts for efficiency. This results in ascending ranks within a context, though the starting rank will be different in each context.
 
 ### 2.1.4. Path
 
