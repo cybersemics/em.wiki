@@ -2,6 +2,8 @@
 
 1. [Project Structure](#1-project-structure)
 2. [Understanding the Data Model](#2-understanding-the-data-model)
+<br/>2.1 [Data Types](#21-data-types)
+<br/>2.2 [Views](#22-views)
 3. [Data Storage/Persistence](#3-data-storagepersistence)
 4. [React/Redux Conventions](#4-reactredux-conventions)
 5. [Metaprogramming](#5-metaprogramming)
@@ -89,7 +91,7 @@ Child → Context
 
 **Usage Tip**: Use `getThoughts(State, Context)` or `getThoughtsRanked(State, Context)` to get a list of `Child` thoughts within a given context.
 
-#### 2.1.3.1 Rank
+#### 2.1.3.1. Rank
 
 A rank is a `number` used to determine sort order within a context. Rank is also used to differentiate two thoughts with the same value in the same context.
 
