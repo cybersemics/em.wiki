@@ -103,9 +103,9 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] Google Docs
   - [x] HTML
   - [ ] JSON [#714](https://github.com/cybersemics/em/issues/714)
-    - [ ] Roam JSON [#865](https://github.com/cybersemics/em/issues/865)
   - [ ] Markdown [#867](https://github.com/cybersemics/em/issues/867)
   - [ ] Notion [#868](https://github.com/cybersemics/em/issues/868)
+  - [ ] Roam [#865](https://github.com/cybersemics/em/issues/865)
   - [x] Plaintext
   - [x] WorkFlowy
 - 📎 Linking
