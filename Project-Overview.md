@@ -71,7 +71,7 @@ Since this is such a diverse collection of tasks, issues related to this objecti
 **em** is open to contributors from the open source community. In order to cultivate developer engagement, the codebase should be robust, well-organized, follow best practices, offer an API, and keep up-to-date with relevant new libraries and techniques.
 
 #### Epics
-- 🔀 Refactoring
+- ~🔀 Refactoring~
   - [x] Selectors [#483](https://github.com/cybersemics/em/issues/483)
   - [x] Action-Creators [#511](https://github.com/cybersemics/em/issues/511)
   - [x] Typescript [#519](https://github.com/cybersemics/em/issues/519)
