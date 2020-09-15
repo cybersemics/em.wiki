@@ -74,21 +74,21 @@ Since this is such a diverse collection of tasks, issues related to this objecti
 - 🔀 Refactoring
   - [x] Selectors [#483](https://github.com/cybersemics/em/issues/483)
   - [x] Action-Creators [#511](https://github.com/cybersemics/em/issues/511)
-  - [ ] Typescript [#519](https://github.com/cybersemics/em/issues/519)
-  - [ ] Reselect [#379](https://github.com/cybersemics/em/issues/379)
+  - [x] Typescript [#519](https://github.com/cybersemics/em/issues/519)
+  - [x] Selectors [#379](https://github.com/cybersemics/em/issues/379)
 - ✅ Testing ([Issues](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+test+label%3Atest))
   - [x] Initial [#244](https://github.com/cybersemics/em/issues/244)
   - [ ] Context View [#320](https://github.com/cybersemics/em/issues/320)
-  - [ ] Cursor and Browser Selection [#422](https://github.com/cybersemics/em/issues/230)
+  - [x] Cursor and Browser Selection [#422](https://github.com/cybersemics/em/issues/422)
   - [x] Continuous Integration
 - 🔌 API
-- 📝 Documentation
+- ~📝 [Documentation](https://cybersemics.github.io/em) [#668](https://github.com/cybersemics/em/issues/668)~
 - 🔳 Stand-Alone React Component
 - ~🧮 Metaprogramming [#249](https://github.com/cybersemics/em/issues/249)~
 
 ### 🧠 Full-Featured Sensemaking Experience
 
-Key to **em**'s success is delivering the features and capabilities that afford a compelling sensemaking experience. While many more features have been designed, these are the essential features necessary to use **em** as one's daily sensemaking platform.
+The features and capabilities of a sensemaking tool should be part of an integrated design that affords sensemaking flow. While many more features have been designed, these are the essential features necessary to use **em** as one's daily sensemaking platform.
 
 #### Epics
 - 🏙 Context View
@@ -98,29 +98,27 @@ Key to **em**'s success is delivering the features and capabilities that afford 
   - [ ] Autocomplete [#88](https://github.com/cybersemics/em/issues/88)
 - ↗️ Import/Export
   - [x] Clipboard
+  - [ ] Drag and Drop [#866](https://github.com/cybersemics/em/issues/866)
   - [ ] Evernote
   - [ ] Google Docs
   - [x] HTML
-  - [ ] JSON
+  - [ ] JSON [#714](https://github.com/cybersemics/em/issues/714)
+    - [ ] Roam JSON [#865](https://github.com/cybersemics/em/issues/865)
+  - [ ] Markdown [#867](https://github.com/cybersemics/em/issues/867)
+  - [ ] Notion [#868](https://github.com/cybersemics/em/issues/868)
   - [x] Plaintext
-  - [ ] Roam
   - [x] WorkFlowy
-- 📎 Intrathought Linking [#37](https://github.com/cybersemics/em/issues/37)
+- 📎 Linking
+  - ngrams [#37](https://github.com/cybersemics/em/issues/37)
+  - Inline Links [#869](https://github.com/cybersemics/em/issues/869)
 - ✏️ Recently Edited ~[#180](https://github.com/cybersemics/em/issues/180)~, ~[#323](https://github.com/cybersemics/em/issues/230)~, [#246](https://github.com/cybersemics/em/issues/246)
 - 📖 Split View [#201](https://github.com/cybersemics/em/issues/201)
 - 🛠 Toolbar
   - [x] Initial
   - [ ] Improve help system
-- 🔠 Sorting
-  - [x] Initial
-  - [ ] Sort thought during editing [#540](https://github.com/cybersemics/em/issues/540)
-  - [ ] Sort by `created` [#284](https://github.com/cybersemics/em/issues/284)
-  - [ ] Sort by `lastUpdated`
-  - [ ] Sort direction
-  - [ ] Pin to top/bottom [#537](https://github.com/cybersemics/em/issues/537)
+- ~🔠 Sorting~
 - 🗄 Table View
   - [x] Initial
-  - [ ] 3+ Columns [#334](https://github.com/cybersemics/em/issues/334)
   - [ ] Fix nested table positioning [#467](https://github.com/cybersemics/em/issues/467)
   - [ ] Table descendants are indented too far [#471](https://github.com/cybersemics/em/issues/471)
 - 🗑 Undo/Redo [#105](https://github.com/cybersemics/em/issues/105)
