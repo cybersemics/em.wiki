@@ -109,8 +109,8 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [x] Plaintext
   - [x] WorkFlowy
 - 📎 Linking
-  - ngrams [#37](https://github.com/cybersemics/em/issues/37)
-  - Inline Links [#869](https://github.com/cybersemics/em/issues/869)
+  - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37)
+  - [ ] Inline Links [#869](https://github.com/cybersemics/em/issues/869)
 - ✏️ Recently Edited ~[#180](https://github.com/cybersemics/em/issues/180)~, ~[#323](https://github.com/cybersemics/em/issues/230)~, [#246](https://github.com/cybersemics/em/issues/246)
 - 📖 Split View [#201](https://github.com/cybersemics/em/issues/201)
 - 🛠 Toolbar
