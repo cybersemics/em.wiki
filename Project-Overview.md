@@ -110,7 +110,7 @@ The features and capabilities of a sensemaking tool should be part of an integra
 - 📎 Linking
   - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37) (low priority)
   - [ ] Inline Links [#869](https://github.com/cybersemics/em/issues/869)
-- ➡️ Multi-Device
+- 📱 Multi-Device
   - [ ] Realtime sync
 - ✏️ Recently Edited ~[#180](https://github.com/cybersemics/em/issues/180)~, ~[#323](https://github.com/cybersemics/em/issues/230)~, [#246](https://github.com/cybersemics/em/issues/246)
 - 📖 Split View [#201](https://github.com/cybersemics/em/issues/201)
