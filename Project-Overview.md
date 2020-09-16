@@ -80,7 +80,7 @@ So many bugs must be vanquished before **em** is production ready!
   - [x] Continuous Integration
 - 🔌 API
 - ~📝 [Documentation](https://cybersemics.github.io/em) [#668](https://github.com/cybersemics/em/issues/668)~
-- 🔳 Stand-Alone React Component (low priority)
+- 🔳 Stand-Alone React Component *(low priority)*
 - ~🧮 Metaprogramming [#249](https://github.com/cybersemics/em/issues/249)~
 
 ### 🧠 Full-Featured Sensemaking Experience
@@ -96,8 +96,8 @@ The features and capabilities of a sensemaking tool should be part of an integra
 - ↗️ Import/Export
   - [x] Clipboard
   - [ ] Drag and Drop [#866](https://github.com/cybersemics/em/issues/866)
-  - [ ] Evernote (low priority)
-  - [ ] Google Docs (low priority)
+  - [ ] Evernote *(low priority)*
+  - [ ] Google Docs *(low priority)*
   - [x] HTML
   - [ ] JSON [#714](https://github.com/cybersemics/em/issues/714)
   - [ ] Markdown [#867](https://github.com/cybersemics/em/issues/867)
@@ -106,7 +106,7 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [x] Plaintext
   - [x] WorkFlowy
 - 📎 Linking
-  - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37) (low priority)
+  - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37) *(low priority)*
   - [ ] Inline Links [#869](https://github.com/cybersemics/em/issues/869)
 - 📱 Multi-Device
   - [ ] Realtime sync
