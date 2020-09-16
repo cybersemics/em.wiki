@@ -76,14 +76,13 @@ Since this is such a diverse collection of tasks, issues related to this objecti
   - [x] Action-Creators [#511](https://github.com/cybersemics/em/issues/511)
   - [x] Typescript [#519](https://github.com/cybersemics/em/issues/519)
   - [x] Selectors [#379](https://github.com/cybersemics/em/issues/379)
-- ✅ Testing ([Issues](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+test+label%3Atest))
+- ~✅ Testing ([Issues](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+test+label%3Atest))~
   - [x] Initial [#244](https://github.com/cybersemics/em/issues/244)
-  - [ ] Context View [#320](https://github.com/cybersemics/em/issues/320)
   - [x] Cursor and Browser Selection [#422](https://github.com/cybersemics/em/issues/422)
   - [x] Continuous Integration
 - 🔌 API
 - ~📝 [Documentation](https://cybersemics.github.io/em) [#668](https://github.com/cybersemics/em/issues/668)~
-- 🔳 Stand-Alone React Component
+- 🔳 Stand-Alone React Component (low priority)
 - ~🧮 Metaprogramming [#249](https://github.com/cybersemics/em/issues/249)~
 
 ### 🧠 Full-Featured Sensemaking Experience
@@ -93,14 +92,14 @@ The features and capabilities of a sensemaking tool should be part of an integra
 #### Epics
 - 🏙 Context View
   - [x] Initial
-  - [ ] Commands work across normal and context views
+  - [ ] Commands work across normal and context views [#320](https://github.com/cybersemics/em/issues/320)
   - [ ] Nested context views
   - [ ] Autocomplete [#88](https://github.com/cybersemics/em/issues/88)
 - ↗️ Import/Export
   - [x] Clipboard
   - [ ] Drag and Drop [#866](https://github.com/cybersemics/em/issues/866)
-  - [ ] Evernote
-  - [ ] Google Docs
+  - [ ] Evernote (low priority)
+  - [ ] Google Docs (low priority)
   - [x] HTML
   - [ ] JSON [#714](https://github.com/cybersemics/em/issues/714)
   - [ ] Markdown [#867](https://github.com/cybersemics/em/issues/867)
@@ -109,8 +108,10 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [x] Plaintext
   - [x] WorkFlowy
 - 📎 Linking
-  - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37)
+  - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37) (low priority)
   - [ ] Inline Links [#869](https://github.com/cybersemics/em/issues/869)
+- ➡️ Multi-Device
+  - [ ] Realtime sync
 - ✏️ Recently Edited ~[#180](https://github.com/cybersemics/em/issues/180)~, ~[#323](https://github.com/cybersemics/em/issues/230)~, [#246](https://github.com/cybersemics/em/issues/246)
 - 📖 Split View [#201](https://github.com/cybersemics/em/issues/201)
 - 🛠 Toolbar
