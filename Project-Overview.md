@@ -133,6 +133,6 @@ Personal sensemaking cannot truly be separated from collective sensemaking, and 
   - [ ] Self hosting
   - [ ] Mutable
 - Share
-  - Public
-  - Permissioned
+  - [ ] Public
+  - [ ] Permissioned
 - Collaborative Editing
