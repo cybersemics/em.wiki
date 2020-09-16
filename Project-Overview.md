@@ -55,8 +55,6 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
 So many bugs must be vanquished before **em** is production ready!
 
-Since this is such a diverse collection of tasks, issues related to this objective are tagged [`beta`](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+label%3Abeta).
-
 #### Epics
 - 🐞 Bugs
 - ⛰ Stability
