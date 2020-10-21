@@ -22,7 +22,6 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
 - Raine Revere - Lead Developer
 - Anmol Arora - Developer
-- Arslan Khan - Developer
 - Bijay Shrestha - Developer
 
 ## Status
