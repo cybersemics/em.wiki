@@ -1,16 +1,17 @@
 # Table of Contents
 
 1. [Project Structure](#1-project-structure)
-2. [Understanding the Data Model](#2-understanding-the-data-model)
-<br/>2.1 [Data Types](#21-data-types)
-<br/>2.2 [Views](#22-views)
-3. [Data Storage/Persistence](#3-data-storagepersistence)
-4. [React/Redux Conventions](#4-reactredux-conventions)
-5. [Metaprogramming](#5-metaprogramming)
-6. [Settings](#6-settings)
-7. [Schema Versions](#7-schema-versions)
-8. [Mobile Testing](#8-mobile-testing)
-9. [Mobile Editing Mode](#9-mobile-editing-mode)
+1. [Intro](#1-project-structure)
+1. [Understanding the Data Model](#3-understanding-the-data-model)
+<br/>3.1 [Data Types](#31-data-types)
+<br/>3.2 [Views](#32-views)
+1. [Data Storage/Persistence](#4-data-storagepersistence)
+1. [React/Redux Conventions](#5-reactredux-conventions)
+1. [Metaprogramming](#6-metaprogramming)
+1. [Settings](#7-settings)
+1. [Schema Versions](#8-schema-versions)
+1. [Mobile Testing](#9-mobile-testing)
+1. [Mobile Editing Mode](#10-mobile-editing-mode)
 
 # 1. Project Structure
 
@@ -25,7 +26,71 @@
 - [`/src/shortcuts`](https://github.com/cybersemics/em/tree/dev/src/shortcuts) - Keyboard and gesture shortcuts
 - [`/src/util`](https://github.com/cybersemics/em/tree/dev/src/util) - Miscellaneous
 
-# 2. Understanding the Data Model
+# 2. Intro
+
+It's just a simple note-taking app! So why is it 25,000 lines of code??? 
+
+Let's start with something simple. There are many shortcuts that are available to the user for editing and navigating:
+
+- [bindContext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/bindContext.tsx)
+- [bumpThoughtDown](https://github.com/cybersemics/em/blob/dev/src/shortcuts/bumpThoughtDown.ts)
+- [clearThought](https://github.com/cybersemics/em/blob/dev/src/shortcuts/clearThought.ts)
+- [collapseContext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/collapseContext.tsx)
+- [cursorBack](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorBack.tsx)
+- [cursorDown](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorDown.tsx)
+- [cursorForward](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorForward.tsx)
+- [cursorNext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorNext.tsx)
+- [cursorPrev](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorPrev.tsx)
+- [cursorUp](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorUp.tsx)
+- [delete](https://github.com/cybersemics/em/blob/dev/src/shortcuts/delete.tsx)
+- [deleteEmptyThoughtOrOutdent](https://github.com/cybersemics/em/blob/dev/src/shortcuts/deleteEmptyThoughtOrOutdent.tsx)
+- [exportContext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/exportContext.tsx)
+- [extractThought](https://github.com/cybersemics/em/blob/dev/src/shortcuts/extractThought.ts)
+- [home](https://github.com/cybersemics/em/blob/dev/src/shortcuts/home.tsx)
+- [indent](https://github.com/cybersemics/em/blob/dev/src/shortcuts/indent.tsx)
+- [indentOnSpace](https://github.com/cybersemics/em/blob/dev/src/shortcuts/indentOnSpace.ts)
+- [index](https://github.com/cybersemics/em/blob/dev/src/shortcuts/index.ts)
+- [join](https://github.com/cybersemics/em/blob/dev/src/shortcuts/join.ts)
+- [moveCursorBackward](https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveCursorBackward.ts)
+- [moveCursorForward](https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveCursorForward.ts)
+- [moveThoughtDown](https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveThoughtDown.tsx)
+- [moveThoughtUp](https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveThoughtUp.tsx)
+- [newGrandChild](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newGrandChild.ts)
+- [newSubthought](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newSubthought.tsx)
+- [newSubthoughtTop](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newSubthoughtTop.tsx)
+- [newThoughtAbove](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newThoughtAbove.tsx)
+- [newThoughtOrOutdent](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newThoughtOrOutdent.tsx)
+- [newUncle](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newUncle.tsx)
+- [note](https://github.com/cybersemics/em/blob/dev/src/shortcuts/note.ts)
+- [openShortcutPopup](https://github.com/cybersemics/em/blob/dev/src/shortcuts/openShortcutPopup.tsx)
+- [outdent](https://github.com/cybersemics/em/blob/dev/src/shortcuts/outdent.tsx)
+- [pinOpen](https://github.com/cybersemics/em/blob/dev/src/shortcuts/pinOpen.tsx)
+- [pinSubthoughts](https://github.com/cybersemics/em/blob/dev/src/shortcuts/pinSubthoughts.tsx)
+- [proseView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/proseView.tsx)
+- [redo](https://github.com/cybersemics/em/blob/dev/src/shortcuts/redo.ts)
+- [search](https://github.com/cybersemics/em/blob/dev/src/shortcuts/search.ts)
+- [splitSentences](https://github.com/cybersemics/em/blob/dev/src/shortcuts/splitSentences.tsx)
+- [subcategorizeAll](https://github.com/cybersemics/em/blob/dev/src/shortcuts/subcategorizeAll.tsx)
+- [subcategorizeOne](https://github.com/cybersemics/em/blob/dev/src/shortcuts/subcategorizeOne.tsx)
+- [toggleContextView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleContextView.tsx)
+- [toggleHiddenThoughts](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleHiddenThoughts.tsx)
+- [toggleSidebar](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSidebar.ts)
+- [toggleSort](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSort.tsx)
+- [toggleSplitView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSplitView.tsx)
+- [toggleTableView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleTableView.tsx)
+- [undo](https://github.com/cybersemics/em/blob/dev/src/shortcuts/undo.ts)
+
+Each of these shortcuts has a corresponding action-creator and reducer. So that, along with the large number of `util` functions to make common operations easier, creates a large amount of code.
+
+Then there are a few features of **em** that make it more complex than a simple note-taking app:
+
+- The data representation is not a simple tree structure. It's a contextual graph. That is, parents ("contexts") can have more than one child and children ("thoughts") can have more than one parent. Furthermore, children are not related to their parent through a simple pointer, but rather to a hashed representation of the entire ancestor chain, for example `projects/todo/person` is treated as the same "context"  as `Todo/Project/Person` and automatically contains the same children. That's a very brief and unsatisfying explanation, but it gives you a sense of how the data structure is nontrivial!
+- The app is offline first and supports syncing across multiple devices, including IndexedDB and Firebase. This is done without a library. There is some complex logic for handling push, pull, and reconciliation.
+- The app works as a PWA with a gesture system and detailed control of the caret during editing, which requires some browser-specific code to get right. **em** is one of the only graph-style note-taking apps that's designed specifically for the mobile experience.
+
+Voilà! A simple note-taking app :).
+
+# 3. Understanding the Data Model
 
 If you open up **em** and create some thoughts, it will look like a typical nested hierarchy: parents and children, and children of children, etc. However, although **em** is rendered as a [tree](https://github.com/cybersemics/em/wiki/Glossary#hierarchy), the underlying data structure is a *graph*. The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in multiple *contexts*.
 
@@ -44,15 +109,15 @@ Here is an example thought structure will be used throughout this section:
 
 The following sections will clarify the basic data types and two main views.
 
-## 2.1. Data Types
+## 3.1. Data Types
 
-### 2.1.1. Thought
+### 3.1.1. Thought
 
 Due to the contextual nature of **em**, a *thought* is represented by a few different data types. At the most basic level, a *thought* is simply a string. Sometimes, however, it refers to a `Child`, described below.
 
 **Usage Tip**: Use `getThought(State, string)` to get an object that represents all instances of a thought with the given value. This object contains a list of its `Contexts`.
 
-### 2.1.2. Context
+### 3.1.2. Context
 
 A `Context` is an unordered set of thoughts. It may be designated in set notation, `{ A, B }`, `{ C }`, or array notation, `['A', 'B']`, `['C']`, since it is implemented as an array in the current version of **em**. It is helpful to continue to think of a `Context` as an unordered set so that it is clearly distinguished from a `Path`, which is an ordered list of thoughts, described below. It is admittedly can be confusing to know when to treat a `Context` as ordered or unordered. This is an area of improvement.
 
@@ -73,7 +138,7 @@ C → [ROOT]
 
 This is where the data model of **em** is different than a typical outliner. Always remember that thoughts can be children of contexts, not other thoughts, and everything will flow from there.
 
-### 2.1.3. Child
+### 3.1.3. Child
 
 We can identify a thought in general with its string value, e.g. `C`. When a thought appears in a `Context` however, it needs a `rank` to determine its sort order and differentiate it from duplicate thoughts. A ranked thought is called a `Child`.
 
@@ -91,7 +156,7 @@ Child → Context
 
 **Usage Tip**: Use `getThoughts(State, Context)` or `getThoughtsRanked(State, Context)` to get a list of `Child` thoughts within a given context.
 
-#### 2.1.3.1. Rank
+#### 3.1.3.1. Rank
 
 A rank is a `number` used to determine sort order within a context. Rank is also used to differentiate two thoughts with the same value in the same context.
 
@@ -109,7 +174,7 @@ Fractional ranks allow new thoughts to efficiently be inserted in between siblin
 
 `importHTML` autoincrements the ranks of imported thoughts across contexts for efficiency. This results in ascending ranks within a context, though the starting rank will be different in each context.
 
-### 2.1.4. Path
+### 3.1.4. Path
 
 The thought being edited is tracked by `state.cursor`, which is a [Path](https://github.com/cybersemics/em/wiki/Glossary#path), or an ordered list of `Child` thoughts. When the user clicks on `A` in our example, `state.cursor` will be set to `[{ value: 'A', rank: 0 }]`. Navigating to an adjacent thought will append that thought to the `cursor`. So hitting `ArrowDown` on `A` will set the `cursor` to `[{ value: 'A', rank: 0 }, { value: 'B', rank: 0 }]`.
 
@@ -117,7 +182,7 @@ NOTE: `Child` thoughts within a `Path` may have the same rank, since they belong
 
 NOTE: Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
 
-### 2.1.5. thoughtsRanked, thoughtsRankedLive, and thoughtsResolved
+### 3.1.5. thoughtsRanked, thoughtsRankedLive, and thoughtsResolved
 
 These are instances rather than types, but they deserve some explanation.
 
@@ -129,9 +194,9 @@ These are instances rather than types, but they deserve some explanation.
 
 - **`thoughtsResolvedLive`** - The live version of `thoughtsResolved`, as described above.
 
-## 2.2. Views
+## 3.2. Views
 
-### 2.2.1. Normal View
+### 3.2.1. Normal View
 
 In normal view (default), a `Path` (an ordered sequence of thoughts that the user has navigated) is converted to a `Context` (an unordered set of thoughts that may contain subthoughts). Then the subthoughts of the `Context` are rendered as children in the tree. These subthoughts are retrieved in `O(1)` via `getThoughts`.
 
@@ -150,11 +215,11 @@ e.g. the `Path` `[{ value: 'a', rank: 0 }, { value: 'm', rank: 0 }]` is converte
 
 NOTE: Thoughts are rendered in a tree, but the underlying data structure is *not* a tree. If the underlying data structure were a tree, then we would say that `x` is a child of `m`. This is not exactly correct in **em**! `x` is a child of not just any `m`, but specifically the `Context` `['a', 'm']`. It is not the child of `['b', 'm']`! However it may also be a child of a totally different context, say `['t', 'u', 'v']`, i.e. it may have multiple parents.
 
-### 2.2.1.1. Normal View Subthoughts
+### 3.2.1.1. Normal View Subthoughts
 
 One can imagine rendering thoughts in the Normal View recursively. The `Path` of each `Child` is converted to a `Context`, which is used to determine its own `Child` thoughts. This creates a nested hierarchy of thoughts.
 
-## 2.2.2. Context View
+## 3.2.2. Context View
 
 Enter `Ctrl + Shift + S`, or click the <img width="31" alt="Screen Shot 2020-03-27 at 7 09 58 AM" src="https://user-images.githubusercontent.com/750276/77759260-0edb9480-6ffa-11ea-8656-223550ff4a3f.png"> button in the toolbar to activate the Context View on a given thought. This will show all the contexts that a thought appears in.
 
@@ -177,7 +242,7 @@ NOTE: The ranks of the contexts are autogenerated and do not correspond with the
 
 e.g. The head value 'm' is retrieved from the `Path` `[{ value: 'a', rank: 0 }, { value: 'm', rank: 0 }]`. Then `m` is passed to `getContextsSortedAndRanked` (which calls `getContexts`) and returns a list of contexts: `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. 
 
-### 2.2.2.1. Context View Subthoughts
+### 3.2.2.1. Context View Subthoughts
 
 Again we can imagine rendering thoughts recursively to create a nested hierarchy. The `Child` thoughts that are generated from the list of contexts mentioned above can render their own `Child` thoughts (defaulting to Normal View). But what `Context` to use? When the parent is in Normal View, a `Path` is converted to a `Context`. When the parent, is in Context View, e.g. `['a', 'm']`, we have direct access to the `Context` not from a `Path` but from `getContexts('m')`: `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. We then combine the desired `Context` with the head thought to render the expected `Child` thoughts. See the following example.
 
@@ -202,7 +267,7 @@ e.g. The contexts for `m` are `[{ context: ['a'], rank: 0 }, { context: ['b'], r
 
 Where do `x` and `y` come from? They are the children of `['a', 'm']`. When the Context View of `m` is activated, and the context `['a']` is selected, it renders the children of `['a', 'm']`.
 
-## 2.2.2.2 contextChain
+## 3.2.2.2 contextChain
 
 When working with Context Views, it is necessary at times to switch between the full `Path` that crosses multiple Context Views (transhierarchical), and the separate `Path` segments that make it up (monohierarchical). This is the only way to get from a `Path` that crosses multiple Context Views to a single `Context`.
 
@@ -273,7 +338,7 @@ Other functions related to `contextChain` are:
 - [splitChain](https://github.com/cybersemics/em/blob/dev/src/selectors/splitChain.ts)
 - [thoughtsEditingFromChain](https://github.com/cybersemics/em/blob/dev/src/selectors/thoughtsEditingFromChain.ts)
 
-# 3. Data Storage/Persistence
+# 4. Data Storage/Persistence
 
 Thoughts are stored in the underlying objects `thoughtIndex` and `contextIndex`, which map hashed values to contexts and hashed contexts to values, respectively. These structures are stored in the following locations:
 
@@ -285,7 +350,7 @@ The syncing logic is a bit ad hoc and in need of refactoring. Syncing is complex
 
 *See: [sync.js](https://github.com/cybersemics/em/blob/dev/src/util/sync.js)*
 
-# 4. React/Redux Conventions
+# 5. React/Redux Conventions
 
 Some of these are works in progress. Exceptions must be well-justified.
  
@@ -294,7 +359,7 @@ Some of these are works in progress. Exceptions must be well-justified.
 - Action-creators, components, reducers, and selectors should use default export.
 - Action-creators, components, reducers, and selectors should have filenames that match their function name (or the function name they are typically imported as).
 
-# 5. Metaprogramming
+# 6. Metaprogramming
 
 Metaprogramming provides the ability to alter **em**'s behavior from within **em** itself through *metaprogramming attributes*. Metaprogramming attributes begin with `=` and are hidden unless `showHiddenThoughts === true` (toggled in the toolbar). Generally an attribute will affect its parent context.
 
@@ -325,17 +390,17 @@ Metaprogramming provides the ability to alter **em**'s behavior from within **em
 - `=unextendable` New subthoughts may not be added to the thought.
 - `=view` Controls how the thought and its subthoughts are displayed. Options: `List`, `Table`, `Prose`.
 
-# 6. Settings
+# 7. Settings
 
 User settings are stored as metaprogramming thoughts within `__EM__/Settings/`. See [`INITIAL_SETTINGS`](https://github.com/cybersemics/em/blob/dev/src/constants.js#L168-L269).
 
-# 7. Schema Versions
+# 8. Schema Versions
 
 The version of the data schema is stored in `schemaVersion`, allowing for systematic migrations. 
 
 *See: [`SCHEMA_*` constants](https://github.com/cybersemics/em/blob/dev/src/constants.js#L81)*
 
-# 8. Mobile Testing
+# 9. Mobile Testing
 
 Localhost can be tunneled to a public url for mobile testing purposes using ngrok. This is easy to set up but much slower than using the remote debugging functionality of browsers such as Safari.
 
@@ -345,7 +410,7 @@ To allow logins, the ngrok domain must be added to [Firebase Authorized Domains]
 ngrok http 3000
 ```
 
-# 9. Mobile Editing Mode
+# 10. Mobile Editing Mode
 
 On mobile, `state.editing` is set to `true` if there is an active browser selection. When the user closes their mobile keyboard, `editing` is set to `false`. This allows the user to navigate from thought to thought without opening the keyboard. It is not used on desktop.
 
