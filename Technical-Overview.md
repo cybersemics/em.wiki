@@ -1,7 +1,7 @@
 # Table of Contents
 
 1. [Project Structure](#1-project-structure)
-1. [Intro](#1-project-structure)
+1. [Introduction](#2-introduction)
 1. [Understanding the Data Model](#3-understanding-the-data-model)
 <br/>3.1 [Data Types](#31-data-types)
 <br/>3.2 [Views](#32-views)
@@ -26,7 +26,7 @@
 - [`/src/shortcuts`](https://github.com/cybersemics/em/tree/dev/src/shortcuts) - Keyboard and gesture shortcuts
 - [`/src/util`](https://github.com/cybersemics/em/tree/dev/src/util) - Miscellaneous
 
-# 2. Intro
+# 2. Introduction
 
 It's just a simple note-taking app! So why is it 25,000 lines of code??? 
 
