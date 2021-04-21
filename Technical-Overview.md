@@ -56,8 +56,8 @@ Start with a simple fact. There are at least 50 shortcuts that are available to 
 
 Then there are a few features of **em** that make it more complex than a simple note-taking app:
 
-- The data representation is not a simple tree structure. It's a contextual graph. That is, parents ("contexts") can have more than one child and children ("thoughts") can have more than one parent. Furthermore, children are not related to their parent through a simple pointer, but rather to a hashed representation of the entire ancestor chain, for example `projects/todo/person` is treated as the same "context"  as `Todo/Project/Person` and automatically contains the same children. That's a very brief and unsatisfying explanation, but it gives you a sense of how the data structure is nontrivial!
-- The app is offline first and supports syncing across multiple devices, including IndexedDB and Firebase. This is done without a library. There is some complex logic for handling push, pull, and reconciliation.
+- The data representation is not a simple tree structure. It's a contextual graph. That is, parents can have more than one child, and children can have more than one parent. Furthermore, children are not related to their parent through a simple pointer, but rather through a hashed representation of the entire ancestor chain, for example `projects/todo/person` is treated as the same parent as `project/ToDo/person` since case and plurality is ignored. That's a very brief and unsatisfying explanation, but it gives you a sense of how the data structure is nontrivial!
+- The app is offline first and supports syncing across multiple devices, including IndexedDB and Firebase. For better or worse (mostly worse), this is done without a library. There is some complex logic for handling push, pull, and reconciliation.
 - The app works as a PWA with a gesture system and detailed control of the caret during editing, which requires some browser-specific code to get right. **em** is one of the only graph-style note-taking apps that's designed specifically for the mobile experience.
 
 Voilà! A simple note-taking app :).
