@@ -64,9 +64,9 @@ Voilà! A simple note-taking app :).
 
 # 3. Understanding the Data Model
 
-If you open up **em** and create some thoughts, it will look like a typical nested hierarchy: parents and children, and children of children, etc. However, although **em** is rendered as a [tree](https://github.com/cybersemics/em/wiki/Glossary#hierarchy), the underlying data structure is a *graph*. The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in multiple *contexts*.
+If you open up **em** and create some thoughts, it will look like a typical nested hierarchy: parents and children, and children of children, etc. However, although **em** is rendered as a *tree*, the underlying data structure is a *graph*. The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in multiple *contexts*.
 
-e.g. The thought `'x'` below appears in two different *contexts* `{ A, B }` and `{ C }`. In a tree, the two `x` thoughts would be totally separate and independent. In **em**, they are considered the same thought. The string value of a thought is its identity. This will have implications for adding, editing, and deleting thoughts.
+e.g. The thought `x` below appears in two different *contexts* `A/B` and `C`.
 
 Here is an example thought structure will be used throughout this section:
 
