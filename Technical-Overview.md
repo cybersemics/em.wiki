@@ -15,22 +15,25 @@
 
 # 1. Project Structure
 
-- [`/src/App.css`](https://github.com/cybersemics/em/blob/dev/src/App.css) - Styles
-- [`/src/constants.js`](https://github.com/cybersemics/em/blob/dev/src/constants.js) - Constant values
-- [`/src/globals.js`](https://github.com/cybersemics/em/blob/dev/src/globals.js) - Ugly global variables that should be refactored
-- [`/src/action-creators`](https://github.com/cybersemics/em/tree/dev/src/action-creators) - Redux action creators
-- [`/src/components`](https://github.com/cybersemics/em/tree/dev/src/components) - React components
-- [`/src/hooks`](https://github.com/cybersemics/em/tree/dev/src/hooks) - Custom React hooks
-- [`/src/reducers`](https://github.com/cybersemics/em/tree/dev/src/reducers) - Redux reducers
-- [`/src/selectors`](https://github.com/cybersemics/em/tree/dev/src/selectors) - Select and compute values from state
+Most common source files and folders are shown below. Tests are located in `*/__tests__/` in their respective folders.
+
+- [`/src/App.css`](https://github.com/cybersemics/em/blob/dev/src/App.css) - All the styles. New components should use styled components (particularly [@emotion/styled](https://emotion.sh/docs/styled)), but legacy styles are still kept in one giant stylesheet.
+- [`/src/constants.js`](https://github.com/cybersemics/em/blob/dev/src/constants.js) - Constant values. For constants that are only used in a single module, start by defining them in the module itself. They can be moved to `constants.js` if they need to be used in multiple modules or if there is a strong case to define them separately, e.g. an app-wide configuration that may need to be changed or tweaked.
+- [`/src/action-creators`](https://github.com/cybersemics/em/tree/dev/src/action-creators) - Redux action creators. Prefer reducers; only define an action creator if it requires a side effect. Use strings directly rather than defining an action type; I haven't found any benefit in practice for separate action type definitions as typos are immediately exposed. Use action creators rather than dispatching actions directly in order to gain type safety.
+- [`/src/components`](https://github.com/cybersemics/em/tree/dev/src/components) - React functional components.
+- [`/src/hooks`](https://github.com/cybersemics/em/tree/dev/src/hooks) - Custom React hooks. The project started before hooks were released, so we don't leverage them a lot, but we would like to use them more.
+- [`/src/reducers`](https://github.com/cybersemics/em/tree/dev/src/reducers) - Redux reducers. Use [util/reducerFlow](https://github.com/cybersemics/em/blob/dev/src/util/__tests__/reducerFlow.ts) to compose reducers.
+- [`/src/redux-enhancers`](https://github.com/cybersemics/em/tree/dev/src/redux-enhancers) - Redux enhancers
+- [`/src/redux-middleware`](https://github.com/cybersemics/em/tree/dev/src/redux-middleware) - Redux middleware
+- [`/src/selectors`](https://github.com/cybersemics/em/tree/dev/src/selectors) - Select, compute, and possibly memoize slices from state.
 - [`/src/shortcuts`](https://github.com/cybersemics/em/tree/dev/src/shortcuts) - Keyboard and gesture shortcuts
 - [`/src/util`](https://github.com/cybersemics/em/tree/dev/src/util) - Miscellaneous
 
 # 2. Introduction
 
-It's just a simple note-taking app! So why is it 25,000 lines of code??? 
+It's just a simple note-taking app! So why is it 25,000 lines of code??? Let me try to explain.
 
-Let's start with something simple. There are many shortcuts that are available to the user for editing and navigating:
+Start with a simple fact. There are at least 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test. So that, along with the large number of `util` functions to make common operations easier, creates a large amount of code right off the bat.
 
 - [bindContext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/bindContext.tsx)
 - [bumpThoughtDown](https://github.com/cybersemics/em/blob/dev/src/shortcuts/bumpThoughtDown.ts)
@@ -79,8 +82,6 @@ Let's start with something simple. There are many shortcuts that are available t
 - [toggleSplitView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSplitView.tsx)
 - [toggleTableView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleTableView.tsx)
 - [undo](https://github.com/cybersemics/em/blob/dev/src/shortcuts/undo.ts)
-
-Each of these shortcuts has a corresponding action-creator and reducer. So that, along with the large number of `util` functions to make common operations easier, creates a large amount of code.
 
 Then there are a few features of **em** that make it more complex than a simple note-taking app:
 
