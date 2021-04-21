@@ -35,53 +35,24 @@ It's just a simple note-taking app! So why is it 25,000 lines of code??? Let me 
 
 Start with a simple fact. There are at least 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test. So that, along with the large number of `util` functions to make common operations easier, creates a large amount of code right off the bat.
 
-- [bindContext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/bindContext.tsx)
-- [bumpThoughtDown](https://github.com/cybersemics/em/blob/dev/src/shortcuts/bumpThoughtDown.ts)
-- [clearThought](https://github.com/cybersemics/em/blob/dev/src/shortcuts/clearThought.ts)
-- [collapseContext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/collapseContext.tsx)
-- [cursorBack](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorBack.tsx)
-- [cursorDown](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorDown.tsx)
-- [cursorForward](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorForward.tsx)
-- [cursorNext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorNext.tsx)
-- [cursorPrev](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorPrev.tsx)
-- [cursorUp](https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorUp.tsx)
-- [delete](https://github.com/cybersemics/em/blob/dev/src/shortcuts/delete.tsx)
-- [deleteEmptyThoughtOrOutdent](https://github.com/cybersemics/em/blob/dev/src/shortcuts/deleteEmptyThoughtOrOutdent.tsx)
-- [exportContext](https://github.com/cybersemics/em/blob/dev/src/shortcuts/exportContext.tsx)
-- [extractThought](https://github.com/cybersemics/em/blob/dev/src/shortcuts/extractThought.ts)
-- [home](https://github.com/cybersemics/em/blob/dev/src/shortcuts/home.tsx)
-- [indent](https://github.com/cybersemics/em/blob/dev/src/shortcuts/indent.tsx)
-- [indentOnSpace](https://github.com/cybersemics/em/blob/dev/src/shortcuts/indentOnSpace.ts)
-- [index](https://github.com/cybersemics/em/blob/dev/src/shortcuts/index.ts)
-- [join](https://github.com/cybersemics/em/blob/dev/src/shortcuts/join.ts)
-- [moveCursorBackward](https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveCursorBackward.ts)
-- [moveCursorForward](https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveCursorForward.ts)
-- [moveThoughtDown](https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveThoughtDown.tsx)
-- [moveThoughtUp](https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveThoughtUp.tsx)
-- [newGrandChild](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newGrandChild.ts)
-- [newSubthought](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newSubthought.tsx)
-- [newSubthoughtTop](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newSubthoughtTop.tsx)
-- [newThoughtAbove](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newThoughtAbove.tsx)
-- [newThoughtOrOutdent](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newThoughtOrOutdent.tsx)
-- [newUncle](https://github.com/cybersemics/em/blob/dev/src/shortcuts/newUncle.tsx)
-- [note](https://github.com/cybersemics/em/blob/dev/src/shortcuts/note.ts)
-- [openShortcutPopup](https://github.com/cybersemics/em/blob/dev/src/shortcuts/openShortcutPopup.tsx)
-- [outdent](https://github.com/cybersemics/em/blob/dev/src/shortcuts/outdent.tsx)
-- [pinOpen](https://github.com/cybersemics/em/blob/dev/src/shortcuts/pinOpen.tsx)
-- [pinSubthoughts](https://github.com/cybersemics/em/blob/dev/src/shortcuts/pinSubthoughts.tsx)
-- [proseView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/proseView.tsx)
-- [redo](https://github.com/cybersemics/em/blob/dev/src/shortcuts/redo.ts)
-- [search](https://github.com/cybersemics/em/blob/dev/src/shortcuts/search.ts)
-- [splitSentences](https://github.com/cybersemics/em/blob/dev/src/shortcuts/splitSentences.tsx)
-- [subcategorizeAll](https://github.com/cybersemics/em/blob/dev/src/shortcuts/subcategorizeAll.tsx)
-- [subcategorizeOne](https://github.com/cybersemics/em/blob/dev/src/shortcuts/subcategorizeOne.tsx)
-- [toggleContextView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleContextView.tsx)
-- [toggleHiddenThoughts](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleHiddenThoughts.tsx)
-- [toggleSidebar](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSidebar.ts)
-- [toggleSort](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSort.tsx)
-- [toggleSplitView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSplitView.tsx)
-- [toggleTableView](https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleTableView.tsx)
-- [undo](https://github.com/cybersemics/em/blob/dev/src/shortcuts/undo.ts)
+| | | |
+|-|-|-|
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/bindContext.tsx">bindContext</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/indentOnSpace.ts">indentOnSpace</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/pinOpen.tsx">pinOpen</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/bumpThoughtDown.ts">bumpThoughtDown</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/index.ts">index</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/pinSubthoughts.tsx">pinSubthoughts</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/clearThought.ts">clearThought</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/join.ts">join</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/proseView.tsx">proseView</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/collapseContext.tsx">collapseContext</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveCursorBackward.ts">moveCursorBackward</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/redo.ts">redo</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorBack.tsx">cursorBack</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveCursorForward.ts">moveCursorForward</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/search.ts">search</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorDown.tsx">cursorDown</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveThoughtDown.tsx">moveThoughtDown</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/splitSentences.tsx">splitSentences</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorForward.tsx">cursorForward</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/moveThoughtUp.tsx">moveThoughtUp</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/subcategorizeAll.tsx">subcategorizeAll</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorNext.tsx">cursorNext</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/newGrandChild.ts">newGrandChild</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/subcategorizeOne.tsx">subcategorizeOne</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorPrev.tsx">cursorPrev</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/newSubthought.tsx">newSubthought</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleContextView.tsx">toggleContextView</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/cursorUp.tsx">cursorUp</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/newSubthoughtTop.tsx">newSubthoughtTop</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleHiddenThoughts.tsx">toggleHiddenThoughts</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/delete.tsx">delete</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/newThoughtAbove.tsx">newThoughtAbove</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSidebar.ts">toggleSidebar</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/deleteEmptyThoughtOrOutdent.tsx">deleteEmptyThoughtOrOutdent</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/newThoughtOrOutdent.tsx">newThoughtOrOutdent</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSort.tsx">toggleSort</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/exportContext.tsx">exportContext</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/newUncle.tsx">newUncle</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleSplitView.tsx">toggleSplitView</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/extractThought.ts">extractThought</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/note.ts">note</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleTableView.tsx">toggleTableView</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/home.tsx">home</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/openShortcutPopup.tsx">openShortcutPopup</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/undo.ts">undo</a> |
+| <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/indent.tsx">indent</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/outdent.tsx">outdent</a> |  |
 
 Then there are a few features of **em** that make it more complex than a simple note-taking app:
 
