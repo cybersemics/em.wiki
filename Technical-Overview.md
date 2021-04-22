@@ -6,12 +6,8 @@
 <br/>3.1 [Data Types](#31-data-types)
 <br/>3.2 [Views](#32-views)
 1. [Data Storage/Persistence](#4-data-storagepersistence)
-1. [React/Redux Conventions](#5-reactredux-conventions)
 1. [Metaprogramming](#6-metaprogramming)
-1. [Settings](#7-settings)
-1. [Schema Versions](#8-schema-versions)
-1. [Mobile Testing](#9-mobile-testing)
-1. [Mobile Editing Mode](#10-mobile-editing-mode)
+1. [Mobile](#10-mobile)
 
 # 1. Introduction
 
@@ -64,11 +60,10 @@ Most common source files and folders are shown below. Tests are located in `*/__
 
 # 3. Understanding the Data Model
 
-If you open up **em** and create some thoughts, it will look like a typical nested hierarchy: parents and children, and children of children, etc. However, although **em** is rendered as a *tree*, the underlying data structure is a *graph*. The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in multiple *contexts*.
+If you open up **em** and create some thoughts, it will look like a typical nested hierarchy: parents and children, children of children, etc. Although **em** is rendered as a *tree*, the underlying data structure is a *graph*. The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in multiple *contexts*.
 
-e.g. The thought `x` below appears in two different *contexts* `A/B` and `C`.
+e.g. The thought `x` below appears in two different contexts `A/B` and `C`.
 
-Here is an example thought structure will be used throughout this section:
 
 ```
 - A
@@ -83,54 +78,52 @@ The following sections will clarify the basic data types and two main views.
 
 ## 3.1. Data Types
 
-### 3.1.1. Thought
+### 3.1.0. Thought
 
-Due to the contextual nature of **em**, a *thought* is represented by a few different data types. At the most basic level, a *thought* is simply a string. Sometimes, however, it refers to a `Child`, described below.
-
-**Usage Tip**: Use `getThought(State, string)` to get an object that represents all instances of a thought with the given value. This object contains a list of its `Contexts`.
-
-### 3.1.2. Context
-
-A `Context` is an unordered set of thoughts. It may be designated in set notation, `{ A, B }`, `{ C }`, or array notation, `['A', 'B']`, `['C']`, since it is implemented as an array in the current version of **em**. It is helpful to continue to think of a `Context` as an unordered set so that it is clearly distinguished from a `Path`, which is an ordered list of thoughts, described below. It is admittedly can be confusing to know when to treat a `Context` as ordered or unordered. This is an area of improvement.
-
-Why are `Contexts` important? They serve as the *parents* of thoughts. A thought can only be a child of a `Context`, not another thought!
-
-e.g. The following shows a list of thoughts and the contexts they belong to.
-
-```
-Thought → Context
-A → [ROOT]
-B → ['A']
-x → ['A', 'B'], ['C']
-y → ['A', 'B']
-C → [ROOT]
-```
-
-`y` is *not* a child of `B`. It is a child of `['A', 'B']`. This is because there may be many different `B` thoughts. `y` exists in a specific context. A thought may appear in many contexts, as can be seen by `x`. `x` appears in `['A', 'B']` and `['C']`.
-
-This is where the data model of **em** is different than a typical outliner. Always remember that thoughts can be children of contexts, not other thoughts, and everything will flow from there.
+A "thought" is roughly equivalent to a "node" in a graph. We describe **em** to users in terms of creating, editing, and organizing their thoughts. However a "thought" is not an actual data type in **em**. It is represented by a few different data types, described below, depending on how it is used or stored.
 
 ### 3.1.3. Child
 
-We can identify a thought in general with its string value, e.g. `C`. When a thought appears in a `Context` however, it needs a `rank` to determine its sort order and differentiate it from duplicate thoughts. A ranked thought is called a `Child`.
-
-So the same list of thoughts shown above could be written with their ranks:
-
-```
-Child → Context
-{ value: 'A', rank: 0 } → [ROOT]
-{ value: 'B', rank: 0 } → ['A']
-{ value: 'x', rank: 0 } → ['A', 'B']
-{ value: 'x', rank: 0 } → ['C']
-{ value: 'y', rank: 1 } → ['A', 'B']
-{ value: 'C', rank: 1 } → [ROOT]
+```ts
+/** A thought with a specific rank. */
+export interface Child {
+  id?: string,
+  rank: number,
+  value: string,
+  lastUpdated?: Timestamp,
+  archived?: Timestamp,
+}
 ```
 
-**Usage Tip**: Use `getThoughts(State, Context)` or `getThoughtsRanked(State, Context)` to get a list of `Child` thoughts within a given context.
+A `Child` is a thought with a specific string value and rank, which determines its sort order among siblings.
+
+So this thought structure:
+
+```
+- A
+  - B
+    - x
+    - y
+- C
+  - x
+```
+
+May have `Child` objects that look like the following:
+
+```js
+{ value: 'A', rank: 0 }
+{ value: 'B', rank: 0 }
+{ value: 'x', rank: 0 }
+{ value: 'y', rank: 1 }
+{ value: 'C', rank: 1 }
+{ value: 'x', rank: 0 }
+```
+
+**Usage Tip**: Use `getChildren` or `getChildrenSorted` to get a list of `Child` thoughts within a given context.
 
 #### 3.1.3.1. Rank
 
-A rank is a `number` used to determine sort order within a context. Rank is also used to differentiate two thoughts with the same value in the same context.
+A `rank` is a `number` used to determine a `Child`'s sort order within a `Context`.
 
 Ranks are unique within a single context. There is no relationship between ranks across contexts. 
 
@@ -140,13 +133,58 @@ A `newThought` will be assigned a rank depending on where it is inserted:
 
 - at the end of a context → rank of last thought + 1
 - at the beginning of a context → rank of first thought - 1 (may be negative!)
-- in the middle of a context → rank halfway between surrounding siblings (may be fractional!)
+- in the middle of a context → rank roughly halfway between surrounding siblings (may be fractional!)
 
-Fractional ranks allow new thoughts to efficiently be inserted in between siblings without having to modify the ranks of any existing thoughts.
+Fractional ranks allow new thoughts to efficiently be inserted between two siblings without having to modify the ranks of any other siblings.
 
-`importHTML` autoincrements the ranks of imported thoughts across contexts for efficiency. This results in ascending ranks within a context, though the starting rank will be different in each context.
+`importJSON` autoincrements the ranks of imported thoughts across contexts for efficiency and may result in different ranks that would be produced by manually adding the thoughts, but the *sibling-relative ordering* will be the same.
+
+### 3.1.2. Context
+
+```ts
+/** A sequence of values. */
+export type Context = string[]
+```
+
+A `Context` is an array of thought values.
+
+Why are `Contexts` important? They serve as the *parents* of thoughts. A thought can only be a child of a `Context`, not another thought!
+
+e.g. 
+
+Given this thought structure:
+
+```
+- A
+  - B
+    - x
+    - y
+- C
+  - x
+```
+
+
+Each of the thoughts belong to the following contexts:
+
+```
+Thought → Context
+A → [HOME]
+B → ['A']
+x → ['A', 'B'], ['C']
+y → ['A', 'B']
+C → [HOME]
+```
+
+`y` is *not* a child of `B`! It is a child of `['A', 'B']`. This is necessary because there may be other instances of `B` elsewhere in the graph, but only `['A', 'B']` contains `y`. `y` exists in a specific context. A thought may appear in many contexts, as can be seen by `x`. `x` appears in `['A', 'B']` and `['C']`.
+
+This is where the data model of **em** is different than a typical outliner. Always remember that thoughts can only be children of contexts, not other thoughts.
 
 ### 3.1.4. Path
+
+```ts
+/** A sequence of children with ranks. */
+export type Path = Child[]
+```
 
 The thought being edited is tracked by `state.cursor`, which is a [Path](https://github.com/cybersemics/em/wiki/Glossary#path), or an ordered list of `Child` thoughts. When the user clicks on `A` in our example, `state.cursor` will be set to `[{ value: 'A', rank: 0 }]`. Navigating to an adjacent thought will append that thought to the `cursor`. So hitting `ArrowDown` on `A` will set the `cursor` to `[{ value: 'A', rank: 0 }, { value: 'B', rank: 0 }]`.
 
@@ -165,6 +203,23 @@ These are instances rather than types, but they deserve some explanation.
 - **`thoughtsResolved`** - A `Path` that may cross active Context Views. e.g. `a/x/y~/x`. This has the same type as `cursor`. It is usually built up from the `contextChain` which keeps track of multiple `Path` segments that cross Context Views. `thoughtsResolved` is usually needed for `cursor` type calculations, while `thoughtsRanked` is needed for calculations that require a Context, such as `getThoughtsRanked`.
 
 - **`thoughtsResolvedLive`** - The live version of `thoughtsResolved`, as described above.
+
+### 3.1.1. Lexeme
+
+```ts
+/** An object that contains a list of contexts where a lexeme appears in different word forms (plural, different cases, emojis, etc). */
+export interface Lexeme {
+  id?: string, // db only; not the same as Child id
+  value: string,
+  contexts: ThoughtContext[],
+  created: Timestamp,
+  lastUpdated: Timestamp,
+}
+```
+
+A `Lexeme` stores all instances of a thought across all contexts. Think of these as the inbound links to a node. So instead of all the thoughts within a context, a `Lexeme` stores all the contexts in which a thought appears. In the last example, the `Lexeme` for `x` would have two contexts: `['A', 'B']` and `['C']`. Furthermore, a `Lexeme` includes linguistically-related forms of a thought, e.g. "cat", "cats", and "Cats" are all stored in the same `Lexeme`. 
+
+**Usage Tip**: Use `getThought(State, string)` to get an object that represents all instances of a thought with the given value. This object contains a list of its `Contexts`.
 
 ## 3.2. Views
 
@@ -235,7 +290,7 @@ NOTE: The `cursor` here is *circular*. Thus the underlying data structure allows
     - z
 ```
 
-e.g. The contexts for `m` are `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. Since the `cursor` is on ['a', 'm', `a`], only the subthoughts of `{ context: ['a'], rank: 0 }` need to be rendered (not the other context: `{ context: ['b'], rank: 0 }`). Take the `Context` `['a']` and add the head thought 'm' to get a new `Context` `['a', 'm']`. Then the `Child` thoughts to render are retrieved from `getThoughts(['a', 'm'])`.
+e.g. The contexts for `m` are `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. Since the `cursor` is on `['a', 'm', 'a']`, only the subthoughts of `{ context: ['a'], rank: 0 }` need to be rendered (not the other context: `{ context: ['b'], rank: 0 }`). Take the `Context` `['a']` and add the head thought 'm' to get a new `Context` `['a', 'm']`. Then the `Child` thoughts to render are retrieved from `getThoughts(['a', 'm'])`.
 
 Where do `x` and `y` come from? They are the children of `['a', 'm']`. When the Context View of `m` is activated, and the context `['a']` is selected, it renders the children of `['a', 'm']`.
 
@@ -322,18 +377,11 @@ The syncing logic is a bit ad hoc and in need of refactoring. Syncing is complex
 
 *See: [sync.js](https://github.com/cybersemics/em/blob/dev/src/util/sync.js)*
 
-# 5. React/Redux Conventions
-
-Some of these are works in progress. Exceptions must be well-justified.
- 
-- Fat reducers, thin action-creators. Reducers are easier to compose, test, and allow hot reloading.
-- Action-creators should return an object or thunk that can be dispatched.
-- Action-creators, components, reducers, and selectors should use default export.
-- Action-creators, components, reducers, and selectors should have filenames that match their function name (or the function name they are typically imported as).
-
 # 6. Metaprogramming
 
 Metaprogramming provides the ability to alter **em**'s behavior from within **em** itself through *metaprogramming attributes*. Metaprogramming attributes begin with `=` and are hidden unless `showHiddenThoughts === true` (toggled in the toolbar). Generally an attribute will affect its parent context.
+
+User settings are stored as metaprogramming thoughts within `[EM, 'Settings']`. See [INITIAL_SETTINGS](https://github.com/cybersemics/em/blob/dev/src/constants.js#L168-L269) for defaults.
 
 - `=hidden` The thought is only displayed when `showHiddenThoughts === true`.
 - `=bullets` Hide the bullets of a context. Options: `Bullets`, `None`.
@@ -362,29 +410,11 @@ Metaprogramming provides the ability to alter **em**'s behavior from within **em
 - `=unextendable` New subthoughts may not be added to the thought.
 - `=view` Controls how the thought and its subthoughts are displayed. Options: `List`, `Table`, `Prose`.
 
-# 7. Settings
+# 10. Mobile
 
-User settings are stored as metaprogramming thoughts within `__EM__/Settings/`. See [`INITIAL_SETTINGS`](https://github.com/cybersemics/em/blob/dev/src/constants.js#L168-L269).
-
-# 8. Schema Versions
-
-The version of the data schema is stored in `schemaVersion`, allowing for systematic migrations. 
-
-*See: [`SCHEMA_*` constants](https://github.com/cybersemics/em/blob/dev/src/constants.js#L81)*
-
-# 9. Mobile Testing
-
-Localhost can be tunneled to a public url for mobile testing purposes using ngrok. This is easy to set up but much slower than using the remote debugging functionality of browsers such as Safari.
-
-To allow logins, the ngrok domain must be added to [Firebase Authorized Domains](https://console.firebase.google.com/u/0/project/em-proto/authentication/providers).
-
-```sh
-ngrok http 3000
-```
-
-# 10. Mobile Editing Mode
+## 10.1 Editing Mode
 
 On mobile, `state.editing` is set to `true` if there is an active browser selection. When the user closes their mobile keyboard, `editing` is set to `false`. This allows the user to navigate from thought to thought without opening the keyboard. It is not used on desktop.
 
 - To enter `editing` mode, the user taps on the cursor thought or activates a shortcut that modifies a visible thought, such as `newThought`, `clearText`, `subcategorizeOne`, etc.
-- To close `editing` mode, the user closes the mobile keyboard or navigates to the ROOT context.
+- To close `editing` mode, the user closes the mobile keyboard or navigates to the HOME context.
