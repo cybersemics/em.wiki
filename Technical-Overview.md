@@ -269,7 +269,7 @@ e.g. Given a normal view...
     - z
 ```
 
-Activating the context view (indicated by `~`) renders:
+Activating the context view on `m` (indicated by `~`) renders:
 
 ```
 - a
@@ -283,7 +283,7 @@ Activating the context view (indicated by `~`) renders:
     - z
 ```
 
-e.g. The head value 'm' is retrieved from the `Path` `[{ value: 'a', rank: 0 }, { value: 'm', rank: 0 }]`. Then `m` is passed to `getContextsSortedAndRanked` (which calls `getContexts`) and returns a list of contexts: `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. 
+`a` and `b` are listed under `a/m~` because they are the contexts that `m` appears in. They are the inbound links to `m`, which is the opposite of rendering the outbound links from a context to a child.
 
 ### 3.2.2.1. Context View Subthoughts
 
