@@ -82,7 +82,7 @@ The following sections will clarify the basic data types.
 
 We describe **em** to users in terms of creating, editing, and organizing their thoughts. However a "thought" is not an actual data type in **em**. It is represented by a few different data types, described below, depending on how it is used or stored.
 
-### 3.1.2. Context
+### 3.1.1. Context
 
 ```ts
 /** A sequence of values. */
@@ -122,7 +122,7 @@ C → [HOME]
 
 This is where the data model of **em** is different than a typical outliner. Always remember that thoughts can only be children of contexts, not other thoughts.
 
-### 3.1.3. Child
+### 3.1.2. Child
 
 ```ts
 /** A thought with a specific rank. */
@@ -161,7 +161,7 @@ e.g. this thought structure...
 
 **Usage Tip**: Use `getChildren` or `getChildrenSorted` to get a list of `Child` thoughts within a given context.
 
-#### 3.1.3.1. Rank
+#### 3.1.2.1. Rank
 
 A `rank` is a `number` used to determine a `Child`'s sort order within a `Context`.
 
@@ -179,7 +179,7 @@ Fractional ranks allow new thoughts to efficiently be inserted between any two s
 
 `importJSON` autoincrements the ranks of imported thoughts across contexts for efficiency and may result in different ranks that would be produced by manually adding the thoughts, but the *sibling-relative ordering* will be the same.
 
-### 3.1.4. Path
+### 3.1.3. Path
 
 ```ts
 /** A sequence of children from contiguous contexts. */
@@ -194,7 +194,7 @@ Notice that `Child` thoughts within a `Path` may have the same rank, since they 
 
 Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
 
-### 3.? SimplePath
+### 3.1.4. SimplePath
 
 ```ts
 /** A contiguous Path with no cycles. */
@@ -203,7 +203,7 @@ export type SimplePath = Child[] & Brand<'SimplePath'>
 
 A `SimplePath` is a `Path` that has not crossed any Context Views, and thus has no cycles. Typescript is not expressive enough to capture this property in a type, but we can use *brand* types to require explicit casting, thus minimizing the chance of using a `Path` with cycles when a `SimplePath` is required. A Brand type is a nominal type that disallows implicit conversion. See: https://spin.atomicobject.com/2018/01/15/typescript-flexible-nominal-typing/.
 
-### 3.1.1. Lexeme
+### 3.1.5. Lexeme
 
 ```ts
 /** An object that contains a list of contexts where a lexeme appears in 
