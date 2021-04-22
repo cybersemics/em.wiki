@@ -135,9 +135,9 @@ export interface Child {
 }
 ```
 
-A `Child` is a thought with a specific string value and rank, which determines its sort order among siblings.
+A `Child` is a thought with a specific string `value` and `rank`, which determines its sort order within a `Context`.
 
-So this thought structure...
+e.g. this thought structure...
 
 ```
 - A
@@ -182,34 +182,34 @@ Fractional ranks allow new thoughts to efficiently be inserted between any two s
 ### 3.1.4. Path
 
 ```ts
-/** A sequence of children with ranks. */
+/** A sequence of children from contiguous contexts. */
 export type Path = Child[]
 ```
 
-The thought being edited is tracked by `state.cursor`, which is a [Path](https://github.com/cybersemics/em/wiki/Glossary#path), or an ordered list of `Child` thoughts. When the user clicks on `A` in our example, `state.cursor` will be set to `[{ value: 'A', rank: 0 }]`. Navigating to an adjacent thought will append that thought to the `cursor`. So hitting `ArrowDown` on `A` will set the `cursor` to `[{ value: 'A', rank: 0 }, { value: 'B', rank: 0 }]`.
+e.g. `[{ value: 'A', rank: 0 }, { value: 'B', rank: 0 }, { value: 'y', rank: 1 }]`
 
-NOTE: `Child` thoughts within a `Path` may have the same rank, since they belong to different `Contexts`. For example, `A` and `B` above both have `rank: 0` in their respective `Context`. Duplicate ranks are only disallowed for two thoughts within the same `Context`.
+The most important `Path` in **em** is the thought that is being edited: `state.cursor`. When the user clicks on `A` in the example above, `state.cursor` will be set to `[{ value: 'A', rank: 0 }]`. Navigating to a child thought will append that thought to the `cursor`. So hitting `ArrowDown` on `A` will set the cursor to `[{ value: 'A', rank: 0 }, { value: 'B', rank: 0 }]`, etc.
 
-NOTE: Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
+Notice that `Child` thoughts within a `Path` may have the same rank, since they belong to different `Contexts`. For example, `A` and `B` above both have `rank: 0` in their respective `Context`. Duplicate ranks are only disallowed for two thoughts within the same `Context`.
 
-### 3.1.5. thoughtsRanked, thoughtsRankedLive, and thoughtsResolved
+Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
 
-These are instances rather than types, but they deserve some explanation.
+### 3.? SimplePath
 
-- **`thoughtsRanked`** - A "simple" `Path`, i.e. a `Path` with no Context Views. e.g. `a/x/y`
+```ts
+/** A contiguous Path with no cycles. */
+export type SimplePath = Child[] & Brand<'SimplePath'>
+```
 
-- **`thoughtsRankedLive`** - When the cursor thought is edited, its value changes. Due to the rendering logic, we cannot change `thoughtsRanked` during editing, as it would re-render the Thought component, messing up typing. `thoughtsRankedLive` reflects the changed value, while `thoughtsRanked` reflects the value when the Thought was first rendered. Bijay pointed out that the editable element should not re-render even if the Thought component re-renders, so long as the React key has not changed. Therefore we should be able to refactor this and consolidate `thoughtsRanked` and `thoughtsRankedLive`. Until then, we have to live with both, and if one doesn't work you may have to try the other.
-
-- **`thoughtsResolved`** - A `Path` that may cross active Context Views. e.g. `a/x/y~/x`. This has the same type as `cursor`. It is usually built up from the `contextChain` which keeps track of multiple `Path` segments that cross Context Views. `thoughtsResolved` is usually needed for `cursor` type calculations, while `thoughtsRanked` is needed for calculations that require a Context, such as `getThoughtsRanked`.
-
-- **`thoughtsResolvedLive`** - The live version of `thoughtsResolved`, as described above.
+A `SimplePath` is a `Path` that has not crossed any Context Views, and thus has no cycles. Typescript is not expressive enough to capture this property in a type, but we can use *brand* types to require explicit casting, thus minimizing the chance of using a `Path` with cycles when a `SimplePath` is required. A Brand type is a nominal type that disallows implicit conversion. See: https://spin.atomicobject.com/2018/01/15/typescript-flexible-nominal-typing/.
 
 ### 3.1.1. Lexeme
 
 ```ts
-/** An object that contains a list of contexts where a lexeme appears in different word forms (plural, different cases, emojis, etc). */
+/** An object that contains a list of contexts where a lexeme appears in 
+    different word forms (plural, different cases, emojis, etc). */
 export interface Lexeme {
-  id?: string, // db only; not the same as Child id
+  id?: string,
   value: string,
   contexts: ThoughtContext[],
   created: Timestamp,
@@ -217,9 +217,9 @@ export interface Lexeme {
 }
 ```
 
-A `Lexeme` stores all instances of a thought across all contexts. Think of these as the inbound links to a node. So instead of all the thoughts within a context, a `Lexeme` stores all the contexts in which a thought appears. In the last example, the `Lexeme` for `x` would have two contexts: `['A', 'B']` and `['C']`. Furthermore, a `Lexeme` includes linguistically-related forms of a thought, e.g. "cat", "cats", and "Cats" are all stored in the same `Lexeme`. 
+A `Lexeme` stores all the contexts that a thought appears in. Think of these as the inbound links to a thought. So instead of all the thoughts within a context, a `Lexeme` stores all the contexts in which a thought appears. In the examples used above, the `Lexeme` for `x` would have two contexts: `['A', 'B']` and `['C']`. Furthermore, a `Lexeme` includes linguistically-related forms of a thought, e.g. "cat", "cats", and "Cats" are all stored in the same `Lexeme`. 
 
-**Usage Tip**: Use `getThought(State, string)` to get an object that represents all instances of a thought with the given value. This object contains a list of its `Contexts`.
+**Usage Tip**: Use `getThought` to get the `Lexeme` for a thought value.
 
 ## 3.2. Views
 
