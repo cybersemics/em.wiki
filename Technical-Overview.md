@@ -74,70 +74,13 @@ e.g. The thought `x` below appears in two different contexts `A/B` and `C`.
   - x
 ```
 
-The following sections will clarify the basic data types and two main views.
+The following sections will clarify the basic data types.
 
 ## 3.1. Data Types
 
 ### 3.1.0. Thought
 
-A "thought" is roughly equivalent to a "node" in a graph. We describe **em** to users in terms of creating, editing, and organizing their thoughts. However a "thought" is not an actual data type in **em**. It is represented by a few different data types, described below, depending on how it is used or stored.
-
-### 3.1.3. Child
-
-```ts
-/** A thought with a specific rank. */
-export interface Child {
-  id?: string,
-  rank: number,
-  value: string,
-  lastUpdated?: Timestamp,
-  archived?: Timestamp,
-}
-```
-
-A `Child` is a thought with a specific string value and rank, which determines its sort order among siblings.
-
-So this thought structure:
-
-```
-- A
-  - B
-    - x
-    - y
-- C
-  - x
-```
-
-May have `Child` objects that look like the following:
-
-```js
-{ value: 'A', rank: 0 }
-{ value: 'B', rank: 0 }
-{ value: 'x', rank: 0 }
-{ value: 'y', rank: 1 }
-{ value: 'C', rank: 1 }
-{ value: 'x', rank: 0 }
-```
-
-**Usage Tip**: Use `getChildren` or `getChildrenSorted` to get a list of `Child` thoughts within a given context.
-
-#### 3.1.3.1. Rank
-
-A `rank` is a `number` used to determine a `Child`'s sort order within a `Context`.
-
-Ranks are unique within a single context. There is no relationship between ranks across contexts. 
-
-Ranks are relative; the absolute value does not matter. What matters is only if a rank is greater than or less than other ranks in the same context. 
-
-A `newThought` will be assigned a rank depending on where it is inserted:
-
-- at the end of a context → rank of last thought + 1
-- at the beginning of a context → rank of first thought - 1 (may be negative!)
-- in the middle of a context → rank roughly halfway between surrounding siblings (may be fractional!)
-
-Fractional ranks allow new thoughts to efficiently be inserted between two siblings without having to modify the ranks of any other siblings.
-
-`importJSON` autoincrements the ranks of imported thoughts across contexts for efficiency and may result in different ranks that would be produced by manually adding the thoughts, but the *sibling-relative ordering* will be the same.
+We describe **em** to users in terms of creating, editing, and organizing their thoughts. However a "thought" is not an actual data type in **em**. It is represented by a few different data types, described below, depending on how it is used or stored.
 
 ### 3.1.2. Context
 
@@ -164,7 +107,7 @@ Given this thought structure:
 ```
 
 
-Each of the thoughts belong to the following contexts:
+Each of the thoughts belongs to the following contexts:
 
 ```
 Thought → Context
@@ -178,6 +121,63 @@ C → [HOME]
 `y` is *not* a child of `B`! It is a child of `['A', 'B']`. This is necessary because there may be other instances of `B` elsewhere in the graph, but only `['A', 'B']` contains `y`. `y` exists in a specific context. A thought may appear in many contexts, as can be seen by `x`. `x` appears in `['A', 'B']` and `['C']`.
 
 This is where the data model of **em** is different than a typical outliner. Always remember that thoughts can only be children of contexts, not other thoughts.
+
+### 3.1.3. Child
+
+```ts
+/** A thought with a specific rank. */
+export interface Child {
+  id?: string,
+  rank: number,
+  value: string,
+  lastUpdated?: Timestamp,
+  archived?: Timestamp,
+}
+```
+
+A `Child` is a thought with a specific string value and rank, which determines its sort order among siblings.
+
+So this thought structure...
+
+```
+- A
+  - B
+    - x
+    - y
+- C
+  - x
+```
+
+...has the following `Child` objects:
+
+```js
+{ value: 'A', rank: 0 }
+{ value: 'B', rank: 0 }
+{ value: 'x', rank: 0 }
+{ value: 'y', rank: 1 }
+{ value: 'C', rank: 1 }
+{ value: 'x', rank: 0 }
+```
+
+**Usage Tip**: Use `getChildren` or `getChildrenSorted` to get a list of `Child` thoughts within a given context.
+
+#### 3.1.3.1. Rank
+
+A `rank` is a `number` used to determine a `Child`'s sort order within a `Context`.
+
+Ranks are unique within a single context. There is no relationship between ranks across contexts. 
+
+Ranks are relative; the absolute value does not matter. What matters is only if a rank is greater than or less than other ranks in the same context. 
+
+A new thought will be assigned a rank depending on where it is inserted:
+
+- at the end of a context → rank of last thought + 1
+- at the beginning of a context → rank of first thought - 1 (may be negative!)
+- in the middle of a context → rank roughly halfway between surrounding siblings (may be fractional!)
+
+Fractional ranks allow new thoughts to efficiently be inserted between any two siblings without having to modify the ranks of other siblings.
+
+`importJSON` autoincrements the ranks of imported thoughts across contexts for efficiency and may result in different ranks that would be produced by manually adding the thoughts, but the *sibling-relative ordering* will be the same.
 
 ### 3.1.4. Path
 
