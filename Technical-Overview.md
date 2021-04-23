@@ -6,8 +6,8 @@
 <br/>3.1 [Data Types](#31-data-types)
 <br/>3.2 [Views](#32-views)
 1. [Data Storage/Persistence](#4-data-storagepersistence)
-1. [Metaprogramming](#6-metaprogramming)
-1. [Mobile](#10-mobile)
+1. [Metaprogramming](#5-metaprogramming)
+1. [Mobile](#6-mobile)
 
 # 1. Introduction
 
