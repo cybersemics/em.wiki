@@ -238,11 +238,11 @@ In normal view (default), a `Path` (an ordered sequence of thoughts that the use
     - z
 ```
 
-e.g. the `Path` `[{ value: 'a', rank: 0 }, { value: 'm', rank: 0 }]` is converted to the `Context` `['a', m']`. Then the `Context` is passed to `getChildren` which returns a list of `Child` thoughts: `[{ value: 'x', rank: 0 }, { value: 'y', rank: 1 }]`.
+The `Path` `[{ value: 'a', rank: 0 }, { value: 'm', rank: 0 }]` is converted to the `Context` `['a', m']`. Then the `Context` is passed to `getChildren` which returns a list of `Child` thoughts: `[{ value: 'x', rank: 0 }, { value: 'y', rank: 1 }]`.
 
 **Note**: Thoughts are rendered in a tree, but the underlying data structure is *not* a tree. If the underlying data structure were a tree, then we would say that `x` is a child of `m`. This is not the case in **em**! `x` is a child of not just any `m`, but specifically the `Context` `['a', 'm']`. It is not the child of `['b', 'm']`. However it may also be a child of a totally different context, say `['t', 'u', 'v']`, i.e. it may have multiple parents.
 
-### 3.2.1.1. Normal View Nesting
+### 3.2.1.1. Normal View Recursion
 
 Thoughts in the Normal View are rendered recursively. The full `Path` of each `Child` is converted to a `Context`, which is used to determine its own `Child` thoughts. This creates a nested hierarchy of thoughts.
 
@@ -286,7 +286,7 @@ Activating the context view on `m` (indicated by `~`) renders:
 
 **Usage Tip**: Use `getContexts()` or `getThought(...).contexts` to get the contexts for a thought value.
 
-### 3.2.2.1. Context View Subthoughts
+### 3.2.2.1. Context View Recursion
 
 Descendants of contexts within a context view are rendered recursively. The `Child` thoughts that are generated from the list of contexts mentioned above can render their own `Child` thoughts (defaulting to Normal View). But what `Context` to use? When the parent is in Normal View, a `Path` is converted to a `Context`. When the parent, is in Context View, e.g. `['a', 'm']`, we have direct access to the `Context` not from a `Path` but from `getContexts('m')`: `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. We then combine the desired `Context` with the head thought to render the expected `Child` thoughts. See the following example.
 
@@ -309,7 +309,7 @@ Descendants of contexts within a context view are rendered recursively. The `Chi
 
 The `ThoughtContexts` for `m` are `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. Where do `x` and `y` come from? They are the children of `['a', 'm']`. When the Context View of `m` is activated, and the context `['a']` is selected, it renders the children of `['a', 'm']`.
 
-## 3.2.2.2 contextChain
+## 3.2.2.2. contextChain
 
 When working with Context Views, it is necessary to switch between the full `Path` that crosses multiple Context Views, and the contiguous `SimplePath` segments that make it up. This is the only way to get from a `Path` that crosses multiple Context Views to a single `Context`, which does not allow cycles.
 
@@ -362,7 +362,7 @@ This allows the `cursor` to move across multiple Context Views. A more complicat
             - Potentiality vs Actuality
 ```
 
-The `cursor` is `/Books/Read/C.S. Peirce/Philosophical Writings/Philosophy of Math~/Philosophy/Probability as Potential~/Potentiality/Potentiality vs Actuality` has two Context Views (`Philosophy of Math` and `Probability as Potential`) that are crossed, thus there are three segments in the `contextChain`:
+The cursor `/Books/Read/C.S. Peirce/Philosophical Writings/Philosophy of Math~/Philosophy/Probability as Potential~/Potentiality/Potentiality vs Actuality` spans two Context Views (`Philosophy of Math` and `Probability as Potential`), thus there are three segments in the `contextChain`:
 
 ```js
 [
@@ -382,27 +382,25 @@ Other functions related to `contextChain` are:
 
 # 4. Data Storage/Persistence
 
-Thoughts are stored in the underlying objects `thoughtIndex` and `contextIndex`, which map hashed values to contexts and hashed contexts to values, respectively. These structures are stored in the following locations:
+Thoughts are stored in the underlying objects `thoughtIndex` and `contextIndex`, which map hashed values to `Lexemes` and hashed contexts to `Parents`, respectively. Only visible thoughts are loaded into state. The `pullQueue` is responsible for loading additional thoughts into state that need to be rendered.
 
 - state (Redux)
 - local (IndexedDB via Dexie)
 - remote (Firebase) [optional; if user is logged in]
 
-The syncing logic is a bit ad hoc and in need of refactoring. Syncing is complex due to offline mode.
+The syncing and reconciliation logic is done by `pull`, `push`, `reconcile`, and `updateThoughts`. 
 
-*See: [sync.js](https://github.com/cybersemics/em/blob/dev/src/util/sync.js)*
+# 5. Metaprogramming
 
-# 6. Metaprogramming
+Metaprogramming provides the ability to alter **em**'s behavior from within **em** itself through hidden subthoughts called *metaprogramming attributes*. Metaprogramming attributes begin with `=` and are hidden unless `showHiddenThoughts` is toggled on from the toolbar. Generally an attribute will affect only its parent context.
 
-Metaprogramming provides the ability to alter **em**'s behavior from within **em** itself through *metaprogramming attributes*. Metaprogramming attributes begin with `=` and are hidden unless `showHiddenThoughts === true` (toggled in the toolbar). Generally an attribute will affect its parent context.
+**Note**: User settings are stored as metaprogramming thoughts within `[EM, 'Settings']`. See [INITIAL_SETTINGS](https://github.com/cybersemics/em/blob/dev/src/constants.js#L168-L269) for defaults.
 
-User settings are stored as metaprogramming thoughts within `[EM, 'Settings']`. See [INITIAL_SETTINGS](https://github.com/cybersemics/em/blob/dev/src/constants.js#L168-L269) for defaults.
+List of possible metaprogramming attributes:
 
-- `=hidden` The thought is only displayed when `showHiddenThoughts === true`.
 - `=bullets` Hide the bullets of a context. Options: `Bullets`, `None`.
-- `=children` Apply arbitrary attributes to all children. Currently only works with `=style` and `=bullets`.
+- `=children` Apply attributes to all children. Currently only works with `=style` and `=bullets`.
     e.g. This would make `b` and `c` the color `tomato`:
-
     ```
     - a
       - =children
@@ -413,6 +411,7 @@ User settings are stored as metaprogramming thoughts within `[EM, 'Settings']`. 
       - c
     ```
 - `=focus` When the cursor is on this thought, hide parent and siblings for additional focus. Options: `Normal`, `Zoom`.
+- `=hidden` The thought is only displayed when `showHiddenThoughts === true`.
 - `=immovable` The thought cannot be moved.
 - `=label` Display alternative text, but continue using the real text when linking contexts. Hide the real text unless editing.
 - `=note` Display a note in smaller text underneath the thought.
@@ -425,9 +424,9 @@ User settings are stored as metaprogramming thoughts within `[EM, 'Settings']`. 
 - `=unextendable` New subthoughts may not be added to the thought.
 - `=view` Controls how the thought and its subthoughts are displayed. Options: `List`, `Table`, `Prose`.
 
-# 10. Mobile
+# 6. Mobile
 
-## 10.1 Editing Mode
+## 6.1 Editing Mode
 
 On mobile, `state.editing` is set to `true` if there is an active browser selection. When the user closes their mobile keyboard, `editing` is set to `false`. This allows the user to navigate from thought to thought without opening the keyboard. It is not used on desktop.
 
