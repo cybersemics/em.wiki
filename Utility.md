@@ -1,6 +1,4 @@
-# DEPRECATED
-
-> TODO: Build [documentation](https://documentation.js.org/).
+# OUT-OF-DATE
 
 # Data Types
 
