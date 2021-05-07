@@ -13,12 +13,12 @@
 - [x] Enter edit mode
 - [x] Preserve editing: false
 - [x] Preserve editing: true
-- [x] cursorBack on hidden element (#1029)
-- [x] Preserve editing clicking on child edge (#946, this issue)
-- [x] Preserve editing on switch app (#940)
-- [x] No uncle loop (#908)
-- [x] Auto-Capitalization on Enter (#999)
-- [x] Scrolling/Gesture does not trigger cursorBack (#1054)
+- [x] cursorBack on hidden element ([#1029](https://github.com/cybersemics/em/issues/1029))
+- [x] Preserve editing clicking on child edge ([#946](https://github.com/cybersemics/em/issues/949))
+- [x] Preserve editing on switch app ([#940](https://github.com/cybersemics/em/issues/940))
+- [x] No uncle loop ([#908](https://github.com/cybersemics/em/issues/908))
+- [x] Auto-Capitalization on Enter ([#999](https://github.com/cybersemics/em/issues/999))
+- [x] Scrolling/Gesture does not trigger cursorBack ([#1054](https://github.com/cybersemics/em/issues/1054))
 
 # Render
 
