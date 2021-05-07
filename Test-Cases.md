@@ -14,7 +14,7 @@
 - [x] Preserve editing: false
 - [x] Preserve editing: true
 - [x] cursorBack on hidden element ([#1029](https://github.com/cybersemics/em/issues/1029))
-- [x] Preserve editing clicking on child edge ([#946](https://github.com/cybersemics/em/issues/949))
+- [x] Preserve editing clicking on child edge ([#946](https://github.com/cybersemics/em/issues/946))
 - [x] Preserve editing on switch app ([#940](https://github.com/cybersemics/em/issues/940))
 - [x] No uncle loop ([#908](https://github.com/cybersemics/em/issues/908))
 - [x] Auto-Capitalization on Enter ([#999](https://github.com/cybersemics/em/issues/999))
