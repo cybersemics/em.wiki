@@ -1,3 +1,27 @@
+# Caret
+
+## Regression prevention checklist:
+
+**Desktop:**
+
+- [x] Set selection on click from null cursor
+- [x] Set selection on cursorDown from null cursor
+- [x] Set selection clicking on empty space
+
+**Mobile:**
+
+- [x] Enter edit mode
+- [x] Preserve editing: false
+- [x] Preserve editing: true
+- [x] cursorBack on hidden element (#1029)
+- [x] Preserve editing clicking on child edge (#946, this issue)
+- [x] Preserve editing on switch app (#940)
+- [x] No uncle loop (#908)
+- [x] Auto-Capitalization on Enter (#999)
+- [x] Scrolling/Gesture does not trigger cursorBack (#1054)
+
+# Render
+
 These are informal tests cases that can be used to confirm render and animations are working correctly.
 
 In general `enter` and `leave` should be tested on each. 
