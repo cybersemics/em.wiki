@@ -11,13 +11,13 @@
 1. Enter edit mode
 2. Preserve editing: false
 3. Preserve editing: true
-4. cursorBack on hidden element ([#1029](https://github.com/cybersemics/em/issues/1029))
-5. Preserve editing clicking on child edge ([#946](https://github.com/cybersemics/em/issues/946))
-6. Preserve editing on switch app ([#940](https://github.com/cybersemics/em/issues/940))
-7. No uncle loop ([#908](https://github.com/cybersemics/em/issues/908))
-8. Auto-Capitalization on Enter ([#999](https://github.com/cybersemics/em/issues/999))
-9. Scrolling/Gesture does not trigger cursorBack ([#1054](https://github.com/cybersemics/em/issues/1054))
-10. Tap hidden thought ([#1128-1](https://github.com/cybersemics/em/pull/1128#pullrequestreview-654800218))
+4. Preserve editing clicking on child edge ([#946](https://github.com/cybersemics/em/issues/946))
+5. Preserve editing on switch app ([#940](https://github.com/cybersemics/em/issues/940))
+6. No uncle loop ([#908](https://github.com/cybersemics/em/issues/908))
+7. Auto-Capitalization on Enter ([#999](https://github.com/cybersemics/em/issues/999))
+8. Scrolling/Gesture does not trigger cursorBack ([#1054](https://github.com/cybersemics/em/issues/1054))
+9. Tap hidden root thought ([#1029](https://github.com/cybersemics/em/issues/1029))
+10. Tap hidden uncle ([#1128-1](https://github.com/cybersemics/em/pull/1128#pullrequestreview-654800218))
 11. Tap empty Content ([#1128-2](https://github.com/cybersemics/em/pull/1128#pullrequestreview-656073834))
 12. Swipe over cursor ([#1029-1](https://github.com/cybersemics/em/issues/1029#issuecomment-839718995))
 13. Swipe over hidden thought ([#1147](https://github.com/cybersemics/em/issues/1147))
