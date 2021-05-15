@@ -15,7 +15,7 @@
 5. Preserve editing on switch app ([#940](https://github.com/cybersemics/em/issues/940))
 6. No uncle loop ([#908](https://github.com/cybersemics/em/issues/908))
 7. Auto-Capitalization on Enter ([#999](https://github.com/cybersemics/em/issues/999))
-8. Scroll empty space ([#1054](https://github.com/cybersemics/em/issues/1054))
+8. Scroll ([#1054](https://github.com/cybersemics/em/issues/1054))
 9. Tap hidden root thought ([#1029](https://github.com/cybersemics/em/issues/1029))
 10. Tap hidden uncle ([#1128-1](https://github.com/cybersemics/em/pull/1128#pullrequestreview-654800218))
 11. Tap empty Content ([#1128-2](https://github.com/cybersemics/em/pull/1128#pullrequestreview-656073834))
