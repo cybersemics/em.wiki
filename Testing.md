@@ -57,6 +57,6 @@ E2E, or End-to-End, tests involve running a real browser or device and controlli
 
 *Requires a browserstack account.
 
-To run WebdriverIO tests, add `BROWSERSTACK_USERNAME` and `BROWSERSTACK_ACCESS_KEY` to `.env.test.local` in the project root and run `npm run test:e2e:ios`.
+To run WebdriverIO tests, add `BROWSERSTACK_USERNAME=your_username` and `BROWSERSTACK_ACCESS_KEY=your_access_key` to `.env.test.local` in the project root and run `npm run test:e2e:ios`.
 
 Related tests: `e2e`
