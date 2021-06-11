@@ -4,7 +4,7 @@ Read below to learn about what testing frameworks and platforms we use. You can 
 
 # Run the tests
 
-```
+```sh
 npm run test          # normal tests
 npm run test:e2e      # puppeteer tests
 npm run test:e2e:ios  # webdriverio tests (browserstack account required)
