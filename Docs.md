@@ -11,7 +11,7 @@
 
 # 1. Introduction
 
-It's just a simple note-taking app! So why is it 25,000 lines of code??? Let me try to explain.
+It's just a simple note-taking app! So why are there 35,000 lines of code??? Let me try to explain.
 
 Start with a simple fact. There are at least 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test. So that, along with the large number of `util` functions to make common operations easier, creates a large amount of code right off the bat.
 
