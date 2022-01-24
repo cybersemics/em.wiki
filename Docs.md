@@ -75,7 +75,9 @@ The word *context* refers to the ancestor path of a thought. e.g. `c` is in the 
 
 The data type `Context` is deprecated, but the common usage of *context* is still useful for explanatory purposes.
 
-### 3.1.2. Child [DEPRECATED]
+### 3.1.2. Parent
+
+COMING SOON: `Parent` will be renamed to `Thought`.
 
 #### 3.1.2.1. Rank
 
