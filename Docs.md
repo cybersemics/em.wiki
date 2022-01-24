@@ -77,7 +77,7 @@ The data type `Context` is deprecated, but the common usage of *context* is stil
 
 ### 3.1.2. Parent
 
-COMING SOON: `Parent` will be renamed to `Thought`.
+**COMING SOON**: `Parent` will be renamed to `Thought`.
 
 #### 3.1.2.1. Rank
 
