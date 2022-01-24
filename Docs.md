@@ -11,9 +11,9 @@
 
 # 1. Introduction
 
-It's just a simple note-taking app! So why are there 35,000 lines of code??? Let me try to explain.
+It's just a simple note-taking app! So why are there 45,000 lines of code???
 
-Start with a simple fact. There are at least 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test. So that, along with the large number of `util` functions to make common operations easier, creates a large amount of code right off the bat.
+There are at least 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test. So that, along with the large number of `util` functions to make common operations easier, creates a large amount of code right off the bat.
 
 | | | |
 |-|-|-|
@@ -36,11 +36,8 @@ Start with a simple fact. There are at least 50 shortcuts that are available to 
 
 Then there are a few features of **em** that make it more complex than a simple note-taking app:
 
-- The data representation is not a simple tree structure. It's a contextual graph. That is, parents can have more than one child, and children can have more than one parent. Furthermore, children are not related to their parent through a simple pointer, but rather through a hashed representation of the entire ancestor chain, for example `projects/todo/person` is treated as the same parent as `project/ToDo/person` since case and plurality is ignored. That's a very brief and unsatisfying explanation, but it gives you a sense of how the data structure is nontrivial!
-- The app is offline first and supports syncing across multiple devices, including IndexedDB and Firebase. For better or worse (mostly worse), this is done without a library. There is some complex logic for handling push, pull, and reconciliation.
-- The app works as a PWA with a gesture system and detailed control of the caret during editing, which requires some browser-specific code to get right. **em** is one of the only graph-style note-taking apps that's designed specifically for the mobile experience.
-
-Voilà! A simple note-taking app :).
+- **em** is offline first and supports syncing across multiple devices, including IndexedDB and Firebase. For better or worse (mostly worse), the syncing mechanism is hand-rolled with no 3rd party dependencies. There is some complex logic for handling push, pull, and reconciliation.
+- **em** works as a [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) with a gesture system and detailed control of the caret during editing, which requires some browser-specific code to get right. **em** is one of the only graph-style note-taking apps that's designed specifically for the mobile experience.
 
 # 2. Project Structure
 
@@ -60,112 +57,31 @@ Most common source files and folders are shown below. Tests are located in `*/__
 
 # 3. Understanding the Data Model
 
-If you open up **em** and create some thoughts, it will look like a typical nested hierarchy: parents and children, children of children, etc. Although **em** is rendered as a *tree*, the underlying data structure is a *graph*. The main difference from a tree is that nodes may have multiple parents, or in **em** terminology, *thoughts* may appear in multiple *contexts*.
-
-e.g. The thought `x` below appears in two different contexts `A/B` and `C`.
-
-
-```
-- A
-  - B
-    - x
-    - y
-- C
-  - x
-```
-
-The following sections will clarify the basic data types.
-
 ## 3.1. Data Types
 
 ### 3.1.0. Thought
 
 We describe **em** to users in terms of creating, editing, and organizing their thoughts. However a "thought" is not an actual data type in **em**. It is represented by a few different data types, described below, depending on how it is used or stored.
 
-### 3.1.1. Context
+### 3.1.1. Context [DEPRECATED]
 
-```ts
-/** A sequence of values. */
-export type Context = string[]
-```
-
-A `Context` is an array of thought values.
-
-Why are `Contexts` important? They serve as the *parents* of thoughts. A thought can only be a child of a `Context`, not another thought!
-
-e.g. 
-
-Given this thought structure:
+The word *context* refers to the ancestor path of a thought. e.g. `c` is in the *context* `a/b`:
 
 ```
-- A
-  - B
-    - x
-    - y
-- C
-  - x
+- a
+  - b
+    - c
 ```
 
+The data type `Context` is deprecated, but the common usage of *context* is still useful for explanatory purposes.
 
-Each of the thoughts belongs to the following contexts:
-
-```
-Thought → Context
-A → [HOME]
-B → ['A']
-x → ['A', 'B'], ['C']
-y → ['A', 'B']
-C → [HOME]
-```
-
-`y` is *not* a child of `B`! It is a child of `['A', 'B']`. This is necessary because there may be other instances of `B` elsewhere in the graph, but only `['A', 'B']` contains `y`. `y` exists in a specific context. A thought may appear in many contexts, as can be seen by `x`. `x` appears in `['A', 'B']` and `['C']`.
-
-This is where the data model of **em** is different than a typical outliner. Always remember that thoughts can only be children of contexts, not other thoughts.
-
-### 3.1.2. Child
-
-```ts
-/** A thought with a specific rank. */
-export interface Child {
-  id?: string,
-  rank: number,
-  value: string,
-  lastUpdated?: Timestamp,
-  archived?: Timestamp,
-}
-```
-
-A `Child` is a thought with a specific string `value` and `rank`, which determines its sort order within a `Context`.
-
-e.g. this thought structure...
-
-```
-- A
-  - B
-    - x
-    - y
-- C
-  - x
-```
-
-...has the following `Child` objects:
-
-```js
-{ value: 'A', rank: 0 }
-{ value: 'B', rank: 0 }
-{ value: 'x', rank: 0 }
-{ value: 'y', rank: 1 }
-{ value: 'C', rank: 1 }
-{ value: 'x', rank: 0 }
-```
-
-**Usage Tip**: Use `getChildren` or `getChildrenSorted` to get a list of `Child` thoughts within a given context.
+### 3.1.2. Child [DEPRECATED]
 
 #### 3.1.2.1. Rank
 
-A `rank` is a `number` used to determine a `Child`'s sort order within a `Context`.
+A `rank` is a `number` used to determine a thought's sort order among its sibling thoughts.
 
-Ranks are unique within a single context. There is no relationship between ranks across contexts. 
+Ranks are unique within a single context. There is no relationship between ranks across contexts.
 
 Ranks are relative; the absolute value does not matter. What matters is only if a rank is greater than or less than other ranks in the same context. 
 
@@ -173,24 +89,24 @@ A new thought will be assigned a rank depending on where it is inserted:
 
 - at the end of a context → rank of last thought + 1
 - at the beginning of a context → rank of first thought - 1 (may be negative!)
-- in the middle of a context → rank roughly halfway between surrounding siblings (may be fractional!)
+- in the middle of a context → rank halfway between surrounding siblings (may be fractional!)
 
-Fractional ranks allow new thoughts to efficiently be inserted between any two siblings without having to modify the ranks of other siblings.
+Negative ranks allow new thoughts to be efficiently inserted at the beginning of a context without having to modify the ranks of all other siblings. e.g. If a thought is placed before a thought with ranks `0`, it will be assigned a rank of `-1`. 
+
+Fractional ranks allow new thoughts to efficiently be inserted between any two siblings without having to modify the ranks of other siblings. e.g. If a thought is placed between thoughts with ranks `5` and `6`, it will be assigned a rank of `5.5`. 
 
 `importJSON` autoincrements the ranks of imported thoughts across contexts for efficiency and may result in different ranks that would be produced by manually adding the thoughts, but the *sibling-relative ordering* will be the same.
 
 ### 3.1.3. Path
 
 ```ts
-/** A sequence of children from contiguous contexts. */
-export type Path = Child[]
+/** A sequence of thoughts from contiguous contexts. */
+type Path = ThoughtId[]
 ```
 
-e.g. `[{ value: 'A', rank: 0 }, { value: 'B', rank: 0 }, { value: 'y', rank: 1 }]`
+e.g. `['kv9a-vzva-ac4n', '2mv0-atk3-tjlw', 'vkwt-ftz1-094z']`
 
-The most important `Path` in **em** is the thought that is being edited: `state.cursor`. When the user clicks on `A` in the example above, `state.cursor` will be set to `[{ value: 'A', rank: 0 }]`. Navigating to a child thought will append that thought to the `cursor`. So hitting `ArrowDown` on `A` will set the cursor to `[{ value: 'A', rank: 0 }, { value: 'B', rank: 0 }]`, etc.
-
-Notice that `Child` thoughts within a `Path` may have the same rank, since they belong to different `Contexts`. For example, `A` and `B` above both have `rank: 0` in their respective `Context`. Duplicate ranks are only disallowed for two thoughts within the same `Context`.
+The most important `Path` in **em** is the thought that is being edited: `state.cursor`. When the user clicks on thought `A`, `state.cursor` will be set to `[idOfA]`. Navigating to a subthought will append the child's id to the `cursor`. So hitting `ArrowDown` on `A` will set the cursor to `[idOfA, idOfB]`, etc.
 
 Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
 
@@ -198,7 +114,7 @@ Circular `Paths` *are* allowed. This is possible because of the Context View, de
 
 ```ts
 /** A contiguous Path with no cycles. */
-export type SimplePath = Child[] & Brand<'SimplePath'>
+export type SimplePath = Path & Brand<'SimplePath'>
 ```
 
 A `SimplePath` is a `Path` that has not crossed any Context Views, and thus has no cycles. Typescript is not expressive enough to capture this property in a type, but we can use *brand* types to require explicit casting, thus minimizing the chance of using a `Path` with cycles when a `SimplePath` is required. A Brand type is a nominal type that disallows implicit conversion. See: https://spin.atomicobject.com/2018/01/15/typescript-flexible-nominal-typing/.
@@ -211,21 +127,30 @@ A `SimplePath` is a `Path` that has not crossed any Context Views, and thus has 
 export interface Lexeme {
   id?: string,
   value: string,
-  contexts: ThoughtContext[],
+  contexts: ThoughtId[],
   created: Timestamp,
   lastUpdated: Timestamp,
 }
 ```
 
-A `Lexeme` stores all the contexts that a thought appears in. Think of these as the inbound links to a thought. So instead of all the thoughts within a context, a `Lexeme` stores all the contexts in which a thought appears. In the examples used above, the `Lexeme` for `x` would have two contexts: `['A', 'B']` and `['C']`. Furthermore, a `Lexeme` includes linguistically-related forms of a thought, e.g. "cat", "cats", and "Cats" are all stored in the same `Lexeme`. 
+A `Lexeme` stores all the contexts where a thought appears in identical and near-identical word forms (ignoring case, plurality, emojis, etc). Think of these as the inbound links to a thought. e.g. The `Lexeme` for *cat* contains two contexts: `Animals` and `Socrates`.
 
-**Usage Tip**: Use `getThought` to get the `Lexeme` for a thought value.
+```
+- Animals
+  - Cats
+  - Dogs
+- My Pets
+  - Socrates
+    - cat
+```
+
+**Usage Tip**: Use `getLexeme` to get the `Lexeme` for a thought value.
 
 ## 3.2. Views
 
 ### 3.2.1. Normal View
 
-In normal view (default), a `Path` (an ordered sequence of thoughts that the user has navigated) is converted to a `Context` (a list of thought values). Then the children of the `Context` are rendered in a collapsible tree. 
+In normal view (default), a thought's children are rendered in a collapsible tree. 
 
 ```
 - a
@@ -238,17 +163,11 @@ In normal view (default), a `Path` (an ordered sequence of thoughts that the use
     - z
 ```
 
-The `Path` `[{ value: 'a', rank: 0 }, { value: 'm', rank: 0 }]` is converted to the `Context` `['a', m']`. Then the `Context` is passed to `getChildren` which returns a list of `Child` thoughts: `[{ value: 'x', rank: 0 }, { value: 'y', rank: 1 }]`.
-
-**Note**: Thoughts are rendered in a tree, but the underlying data structure is *not* a tree. If the underlying data structure were a tree, then we would say that `x` is a child of `m`. This is not the case in **em**! `x` is a child of not just any `m`, but specifically the `Context` `['a', 'm']`. It is not the child of `['b', 'm']`. However it may also be a child of a totally different context, say `['t', 'u', 'v']`, i.e. it may have multiple parents.
-
-### 3.2.1.1. Normal View Recursion
-
-Thoughts in the Normal View are rendered recursively. The full `Path` of each `Child` is converted to a `Context`, which is used to determine its own `Child` thoughts. This creates a nested hierarchy of thoughts.
+### 3.2.1.1. Normal View Recursion [DEPRECATED]
 
 ## 3.2.2. Context View
 
-**Warning: Context View functionality is currently very buggy.**
+**Warning: Context View functionality is currently disabled and under redesign.**
 
 Enter `Ctrl + Shift + S`, or click the <img width="31" alt="Screen Shot 2020-03-27 at 7 09 58 AM" src="https://user-images.githubusercontent.com/750276/77759260-0edb9480-6ffa-11ea-8656-223550ff4a3f.png"> button in the toolbar to activate the Context View on a given thought. This will show all the contexts that a thought appears in.
 
