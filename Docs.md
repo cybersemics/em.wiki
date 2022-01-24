@@ -63,7 +63,7 @@ Most common source files and folders are shown below. Tests are located in `*/__
 
 We describe **em** to users in terms of creating, editing, and organizing their thoughts. However a "thought" is not an actual data type in **em**. It is represented by a few different data types, described below, depending on how it is used or stored.
 
-### 3.1.1. Context [DEPRECATED]
+### 3.1.1. Context
 
 The word *context* refers to the ancestor path of a thought. e.g. `c` is in the *context* `a/b`:
 
