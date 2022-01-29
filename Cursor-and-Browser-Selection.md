@@ -4,6 +4,4 @@
 
 ## Caret / Browser Selection
 
-Caret position is set by `selection.set`. Each Editable component checks if the caret should be active on that thought when it is rendered. This involves a fairly number of checks related to edit mode on mobile, drag-and-drop, etc. 
-
-https://github.com/cybersemics/em/blob/8962a674749b0be57449af83a44573d533dff473/src/components/Editable.tsx#L395-L417
+Caret position is set by `selection.set`. Each Editable component checks if the caret should be active on that thought when it is rendered. This involves a [large number of checks](https://github.com/cybersemics/em/blob/8962a674749b0be57449af83a44573d533dff473/src/components/Editable.tsx#L395-L417) related to edit mode on mobile, drag-and-drop, etc. 
