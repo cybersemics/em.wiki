@@ -12,7 +12,13 @@ The caret is the native browser selection, i.e. `window.getSelection()`. We use 
 
 Caret position is set by `selection.set(...)`. This is typically handled automatically by the `Editable` component. Each `Editable` instance checks if the caret should be active on that thought when it is rendered. That is, it maintains the browser selection even when thoughts are re-rendered during navigation. There are [other checks](https://github.com/cybersemics/em/blob/8962a674749b0be57449af83a44573d533dff473/src/components/Editable.tsx#L395-L417) related to edit mode on mobile, drag-and-drop, etc. 
 
-On desktop, the caret is always on the cursor thought. On mobile, the caret is only set when in edit mode. Otherwise the `cursor` changes without any browser selection. This allows the user to navigate thoughts without opening the virtual keyboard. Edit mode is stored in `state.editing`. When the user closes their mobile keyboard, `state.editing` is set to false.
+### Desktop
+
+On desktop, the caret is always on the cursor thought. 
+
+### Mobile
+
+On mobile, the caret is only set when in edit mode. Otherwise the `cursor` changes without any browser selection. This allows the user to navigate thoughts without opening the virtual keyboard. Edit mode is stored in `state.editing`. When the user closes their mobile keyboard, `state.editing` is set to false.
 
 - To enter `editing` mode, the user taps on the *cursor* thought or activates a shortcut that modifies a visible thought, such as `newThought`, `clearText`, `subcategorizeOne`, etc.
 - Tapping on a non-cursor thought while not in edit mode will not activate edit mode.
