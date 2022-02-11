@@ -104,7 +104,7 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] Persistence
   - [ ] History
 
-## Some day
+## Future
 - Collaboration
   - Publish
     - [x] ~Initial~
