@@ -21,8 +21,6 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 ## Core Team
 
 - Raine Revere - Lead Developer
-- Anmol Arora - Developer
-- Bijay Shrestha - Developer
 
 ## Status
 
@@ -43,8 +41,8 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
   There are several architectural upgrades that involve refactoring the codebase into more "independent" pieces. Tight coupling in these areas represents a significant impediment to the goal of supporting 100,000 thoughts. Creating a solid architecture that can grow is essential to scaling thought capacity and achieving production-level performance.
 
-  - Independent Edit [#495](https://github.com/cybersemics/em/issues/495)
-    - Changing a thought currently requires changing the context of all its descendants. This could involve hundreds or thousands of thoughts. Instead, changing a thought should only change its immediate connections.
+  - ~Independent Edit [#495](https://github.com/cybersemics/em/issues/495)~
+    - ~Changing a thought currently requires changing the context of all its descendants. This could involve hundreds or thousands of thoughts. Instead, changing a thought should only change its immediate connections.~
   - Independent Render [#188](https://github.com/cybersemics/em/issues/188)
     - Thoughts are currently rendered in the DOM as nested elements. Since ancestors are containers of descendants, they cannot be removed, even when they are no longer visible, as that would also remove all of their descendants. Instead, thoughts should be rendered as siblings and their x position controlled programmatically. This will not only allow hidden thoughts to not be rendered, but also more complex animations and transitions.
   - Independent Update [#304](https://github.com/cybersemics/em/issues/304), [#230](https://github.com/cybersemics/em/issues/230)
