@@ -89,6 +89,27 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] Persistence
   - [ ] History
 
+### 📱 Native Mobile
+
+**em** has been built mobile-first, offline-first from the start. However, significant work is required to adapt the codebase to work as a native app. The current plan is to use Expo + React Native Web to create a (mostly) shared codebase between native and web.
+
+### 🏆 Trophy Codebase
+
+**em** is open to contributors from the open source community. In order to cultivate developer engagement, the codebase should be robust, well-organized, follow best practices, offer an API, and keep up-to-date with relevant new libraries and techniques.
+
+#### Epics
+- ~🔀 Refactoring~
+  - [x] ~Selectors [#483](https://github.com/cybersemics/em/issues/483)~
+  - [x] ~Action-Creators [#511](https://github.com/cybersemics/em/issues/511)~
+  - [x] ~Typescript [#519](https://github.com/cybersemics/em/issues/519)~
+- ~✅ Testing ([Issues](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+test+label%3Atest))~
+  - [x] ~Initial [#244](https://github.com/cybersemics/em/issues/244)~
+  - [x] ~Cursor and Browser Selection [#422](https://github.com/cybersemics/em/issues/422)~
+  - [x] ~Continuous Integration~
+- ~📝 [Documentation](https://cybersemics.github.io/em) [#668](https://github.com/cybersemics/em/issues/668)~
+- ~🧮 Metaprogramming [#249](https://github.com/cybersemics/em/issues/249)~
+
+
 ## Future
 - Collaboration
   - Publish
@@ -111,23 +132,3 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37)
   - [ ] Autocomplete [#88](https://github.com/cybersemics/em/issues/88)
   - [ ] Split View [#201](https://github.com/cybersemics/em/issues/201)
-
-### 📱 Native Mobile
-
-**em** has been built mobile-first, offline-first from the start. However, significant work is required to adapt the codebase to work as a native app. The current plan is to use Expo + React Native Web to create a (mostly) shared codebase between native and web.
-
-### 🏆 Trophy Codebase
-
-**em** is open to contributors from the open source community. In order to cultivate developer engagement, the codebase should be robust, well-organized, follow best practices, offer an API, and keep up-to-date with relevant new libraries and techniques.
-
-#### Epics
-- ~🔀 Refactoring~
-  - [x] ~Selectors [#483](https://github.com/cybersemics/em/issues/483)~
-  - [x] ~Action-Creators [#511](https://github.com/cybersemics/em/issues/511)~
-  - [x] ~Typescript [#519](https://github.com/cybersemics/em/issues/519)~
-- ~✅ Testing ([Issues](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+test+label%3Atest))~
-  - [x] ~Initial [#244](https://github.com/cybersemics/em/issues/244)~
-  - [x] ~Cursor and Browser Selection [#422](https://github.com/cybersemics/em/issues/422)~
-  - [x] ~Continuous Integration~
-- ~📝 [Documentation](https://cybersemics.github.io/em) [#668](https://github.com/cybersemics/em/issues/668)~
-- ~🧮 Metaprogramming [#249](https://github.com/cybersemics/em/issues/249)~
