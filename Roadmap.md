@@ -1,5 +1,3 @@
-# em
-
 **em** is a process-oriented note-taking app that facilitates sensemaking flow.
 
 > A flow state... is the mental state in which a person performing an activity is fully immersed in a feeling of energized focus, full involvement, and enjoyment in the process of the activity. <sup>[[1]](https://en.wikipedia.org/wiki/Flow_(psychology))</sup>
