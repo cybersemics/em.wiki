@@ -48,7 +48,7 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
   Standard performance measurements and optimizations are needed to ensure a smooth and snappy user experience.
 
-### 🔐 Data Integrity
+### ⚖️ Data Integrity
 
 The user's data is sacred. Any risk of data loss or corruption is the highest priority. There are extensive unit tests for the front-end state (reducers), but data integrity issues can be introduced through timing issues with sync, multi-client interaction, undo/redo consistency, and local storage persistence.
 
