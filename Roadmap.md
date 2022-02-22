@@ -24,7 +24,7 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
 ## Objectives
 
-**em** development is currently guided by four major objectives. Within the objectives, epics represent groups of related tasks that require significant development effort.
+**em** development is currently guided by five major objectives. Within the objectives, epics represent groups of related tasks that require significant development effort. Some of the key issues are included below, but please view the [Milestones](https://github.com/cybersemics/em/milestones) for an up-to-date list.
 
 ### ⚡️ 100k
 
@@ -44,27 +44,15 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
   - Independent Update [#304](https://github.com/cybersemics/em/issues/304), [#230](https://github.com/cybersemics/em/issues/230)
     - There are known syncing issues when editing on multiple devices that result in modified or even deleted thoughts. This is likely due to update collisions, as both `thoughtIndex[].contexts` and `contextIndex` use arrays which are not easily merged. Instead, thoughts and contexts should be stored as objects so that individual thoughts can be added/removed without potentially overwriting the other thoughts with a state that has been updated on another device. There may be other syncing issues, but this is a known problem that must be addressed first.
 
-### 📱 Native Mobile
+- 📉 Front-End Optimization
 
-**em** has been built mobile-first, offline-first from the start. However, significant work is required to adapt the codebase to work as a native app. The current plan is to use Expo + React Native Web to create a (mostly) shared codebase between native and web.
+  Standard performance measurements and optimizations are needed to ensure a smooth and snappy user experience.
 
-### 🏆 Trophy Codebase
+### 🔐 Data Integrity
 
-**em** is open to contributors from the open source community. In order to cultivate developer engagement, the codebase should be robust, well-organized, follow best practices, offer an API, and keep up-to-date with relevant new libraries and techniques.
+The user's data is sacred. Any risk of data loss or corruption is the highest priority. There are extensive unit tests for the front-end state (reducers), but data integrity issues can be introduced through timing issues with sync, multi-client interaction, undo/redo consistency, and local storage persistence.
 
-#### Epics
-- ~🔀 Refactoring~
-  - [x] ~Selectors [#483](https://github.com/cybersemics/em/issues/483)~
-  - [x] ~Action-Creators [#511](https://github.com/cybersemics/em/issues/511)~
-  - [x] ~Typescript [#519](https://github.com/cybersemics/em/issues/519)~
-- ~✅ Testing ([Issues](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+test+label%3Atest))~
-  - [x] ~Initial [#244](https://github.com/cybersemics/em/issues/244)~
-  - [x] ~Cursor and Browser Selection [#422](https://github.com/cybersemics/em/issues/422)~
-  - [x] ~Continuous Integration~
-- ~📝 [Documentation](https://cybersemics.github.io/em) [#668](https://github.com/cybersemics/em/issues/668)~
-- ~🧮 Metaprogramming [#249](https://github.com/cybersemics/em/issues/249)~
-
-### 🧠 Full-Featured Sensemaking Experience
+### 🧠 Fluid Sensemaking
 
 The features and capabilities of a sensemaking tool should be part of an integrated design that affords sensemaking flow. While many more features have been designed, these are the essential features necessary to use **em** as one's daily sensemaking platform.
 
@@ -123,3 +111,23 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37)
   - [ ] Autocomplete [#88](https://github.com/cybersemics/em/issues/88)
   - [ ] Split View [#201](https://github.com/cybersemics/em/issues/201)
+
+### 📱 Native Mobile
+
+**em** has been built mobile-first, offline-first from the start. However, significant work is required to adapt the codebase to work as a native app. The current plan is to use Expo + React Native Web to create a (mostly) shared codebase between native and web.
+
+### 🏆 Trophy Codebase
+
+**em** is open to contributors from the open source community. In order to cultivate developer engagement, the codebase should be robust, well-organized, follow best practices, offer an API, and keep up-to-date with relevant new libraries and techniques.
+
+#### Epics
+- ~🔀 Refactoring~
+  - [x] ~Selectors [#483](https://github.com/cybersemics/em/issues/483)~
+  - [x] ~Action-Creators [#511](https://github.com/cybersemics/em/issues/511)~
+  - [x] ~Typescript [#519](https://github.com/cybersemics/em/issues/519)~
+- ~✅ Testing ([Issues](https://github.com/cybersemics/em/issues?q=is%3Aissue+is%3Aopen+test+label%3Atest))~
+  - [x] ~Initial [#244](https://github.com/cybersemics/em/issues/244)~
+  - [x] ~Cursor and Browser Selection [#422](https://github.com/cybersemics/em/issues/422)~
+  - [x] ~Continuous Integration~
+- ~📝 [Documentation](https://cybersemics.github.io/em) [#668](https://github.com/cybersemics/em/issues/668)~
+- ~🧮 Metaprogramming [#249](https://github.com/cybersemics/em/issues/249)~
