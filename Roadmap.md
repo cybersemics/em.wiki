@@ -4,13 +4,13 @@
 
 > A flow state... is the mental state in which a person performing an activity is fully immersed in a feeling of energized focus, full involvement, and enjoyment in the process of the activity. <sup>[[1]](https://en.wikipedia.org/wiki/Flow_(psychology))</sup>
 
-We can experience flow states with anything when the conditions are right. Athletes, musicians, programmers all experience flow. Why not also with sensemaking in our everyday lives? This includes journaling, note-taking, planning, outlining, analyzing, synthesizing, brainstorming, distilling, summarizing, consolidating... any cognitive-linguistic conceptual activity. Pen and paper has allowed these activities to flourish and grow in modern society. Yet digital technology enables more than simulated paper. We can leverage virtuality to extend our symbolic processing capacities and enable highly functional, connected, and powerful sensemaking experiences. As social systems collapse, environmental threats heighten, and cultural change speeds up, we need good sensemaking and good sensemaking tools more than ever before.
+We can experience flow states with anything when the conditions are right. Athletes, musicians, programmers all experience flow. Why not also with sensemaking in our everyday lives? This includes journaling, note-taking, planning, outlining, analyzing, synthesizing, brainstorming, distilling, summarizing, consolidating... any cognitive-linguistic conceptual activity. Pen and paper have always enabled these activities. Yet digital technology is more than simulated paper. We can leverage virtuality to extend our symbolic processing capacities and enable more powerful and fluid sensemaking experiences. As social systems collapse, environmental threats heighten, and cultural change speeds up, we need good sensemaking and good sensemaking tools more than ever before.
 
 **em** provides a personal thoughtspace coupled with interactive controls that facilitate the emergence of a conceptual flow state. **em** maps shortcuts and mobile gestures to semantic operations (what your mind is doing) rather than mechanical operations (what the computer is doing), creating a tight feedback loop between thinking and writing. 
 
 ## Vision
 
-An embodied, cybernetic relationship with technology that extends our collective cognitive, linguistic, symbolic, and conceptual capacities so that we may more thoughtfully, accurately, and wisely make sense of ourselves and the world we live in.
+An embodied, cybernetic relationship with technology that extends our collective cognitive, linguistic, symbolic, and conceptual capacities so that we may more deeply, thoughtfully, and wisely make sense of ourselves and the world we live in.
 
 ## Ownership
 
@@ -18,17 +18,13 @@ An embodied, cybernetic relationship with technology that extends our collective
 
 Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c)(3) nonprofit founded by Raine Revere.
 
-## Core Team
-
-- Raine Revere - Lead Developer
-
 ## Status
 
 **em** is in alpha status.
 
 ## Objectives
 
-**em** development is currently guided by four major objectives. Within objectives, epics represent groups of related tasks that require significant development effort.
+**em** development is currently guided by four major objectives. Within the objectives, epics represent groups of related tasks that require significant development effort.
 
 ### ⚡️ 100k
 
@@ -92,6 +88,7 @@ The features and capabilities of a sensemaking tool should be part of an integra
 - 🙂 Onboarding Experience
   - [ ] Test tutorial
   - [ ] Improve help system
+- Search [#317](https://github.com/cybersemics/em/issues/317) [#318](https://github.com/cybersemics/em/issues/318) [#874](https://github.com/cybersemics/em/issues/874)
 - ~🛠 Toolbar~
   - [x] ~Initial~
 - ~🔠 Sorting~
@@ -99,8 +96,8 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [x] ~Initial~
   - [ ] Fix nested table positioning [#467](https://github.com/cybersemics/em/issues/467)
   - [ ] Table descendants are indented too far [#471](https://github.com/cybersemics/em/issues/471)
-- 🗑 Undo/Redo [#105](https://github.com/cybersemics/em/issues/105)
-  - [x] ~Basic~
+- 🗑 Undo/Redo
+  - [x] ~Basic [#105](https://github.com/cybersemics/em/issues/105)~
   - [ ] Persistence
   - [ ] History
 
@@ -117,7 +114,8 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - Collaborative Editing
 - Import/Export
   - [ ] Google Docs import
-  - [ ] Evernote import
+  - [ ] Notion import
+  - [ ] Roam import
 - Integrations
   - [ ] API
   - [ ] Stand-Alone React Component
