@@ -61,7 +61,9 @@ Most common source files and folders are shown below. Tests are located in `*/__
 
 ### 3.1.0. Thought
 
-We describe **em** to users in terms of creating, editing, and organizing their thoughts. However a "thought" is not an actual data type in **em**. It is represented by a few different data types, described below, depending on how it is used or stored.
+We describe **em** to users in terms of creating, editing, and organizing their thoughts. 
+
+`Thought` is ths data type for a specific thought in the tree. Thoughts are stored in `state.thoughts.thoughtIndex` and retrieved with `getThoughtById`.
 
 ### 3.1.1. Context
 
@@ -75,11 +77,7 @@ The word *context* refers to the ancestor path of a thought. e.g. `c` is in the 
 
 The data type `Context` is deprecated, but the common usage of *context* is still useful for explanatory purposes.
 
-### 3.1.2. Parent
-
-**COMING SOON**: `Parent` will be renamed to `Thought`.
-
-#### 3.1.2.1. Rank
+#### 3.1.2. Rank
 
 A `rank` is a `number` used to determine a thought's sort order among its sibling thoughts.
 
@@ -303,7 +301,7 @@ Other functions related to `contextChain` are:
 
 # 4. Data Storage/Persistence
 
-Thoughts are stored in the underlying objects `thoughtIndex` and `contextIndex`, which map hashed values to `Lexemes` and hashed contexts to `Parents`, respectively. Only visible thoughts are loaded into state. The `pullQueue` is responsible for loading additional thoughts into state that need to be rendered.
+Thoughts are stored in the underlying objects `lexemeIndex` and `thoughtIndex`, which map hashed values to `Lexemes` and ids to `Thoughts`, respectively. Only visible thoughts are loaded into state. The `pullQueue` is responsible for loading additional thoughts into state that need to be rendered.
 
 - state (Redux)
 - local (IndexedDB via Dexie)
