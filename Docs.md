@@ -160,14 +160,14 @@ A `Lexeme` stores all the contexts where a thought appears in identical and near
 
 There are several common selectors that are used to access a parent, child, or sibling of a thought. Consider the following thought structure:
 
+```
 - a
   - b
     - c
       - x
       - y
       - z
-
-<span></span>
+```
 
 - To get the **parent** `Thought` of `Thought` `c`: `thoughtB ≅ getThoughtById(state, thoughtC.parentId)`. See: [getThoughtById](https://github.com/cybersemics/em/blob/dev/src/selectors/getThoughtById.ts).
 - To get the **parent** `Path` of `Path` `a/b/c`: `pathAB ≅ rootedParentOf(state, pathABC)`. See: [rootedParentOf](https://github.com/cybersemics/em/blob/dev/src/selectors/rootedParentOf.ts).
