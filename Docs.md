@@ -4,7 +4,8 @@
 1. [Project Structure](#2-project-structure)
 1. [Understanding the Data Model](#3-understanding-the-data-model)
 <br/>3.1 [Data Types](#31-data-types)
-<br/>3.2 [Views](#32-views)
+<br/>3.2 [Working with the Data Types](#32-working-with-the-data-types)
+<br/>3.3 [Views](#33-views)
 1. [Data Storage/Persistence](#4-data-storagepersistence)
 1. [Metaprogramming](#5-metaprogramming)
 1. [Cursor and Caret](#6-cursor-and-caret)
@@ -119,10 +120,6 @@ An important `Path` in **em** is the thought that is being edited: `state.cursor
 
 Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
 
-#### Working with Paths
-
-
-
 ### 3.1.3. SimplePath
 
 ```ts
@@ -159,9 +156,85 @@ A `Lexeme` stores all the contexts where a thought appears in identical and near
 
 **Usage Tip**: Use `getLexeme` to get the `Lexeme` for a thought value.
 
-## 3.2. Views
+## 3.2 Working with the Data Types
 
-### 3.2.1. Normal View
+There are several common selectors that are used to access a parent, child, or sibling of a thought. Consider the following thought structure:
+
+- a
+  - b
+    - c
+      - x
+      - y
+      - z
+
+<span></span>
+
+- To get the **parent** `Thought` of `Thought` `c`: `thoughtB ≅ getThoughtById(state, thoughtC.parentId)`. See: [getThoughtById](https://github.com/cybersemics/em/blob/dev/src/selectors/getThoughtById.ts).
+- To get the **parent** `Path` of `Path` `a/b/c`: `pathAB ≅ rootedParentOf(state, pathABC)`. See: [rootedParentOf](https://github.com/cybersemics/em/blob/dev/src/selectors/rootedParentOf.ts).
+  - Note: `rootedParentOf` always return a valid `Path`. If passed a child of the ROOT context, `rootedParentOf` returns `[HOME_TOKEN]`. If [parentOf](https://github.com/cybersemics/em/blob/dev/src/util/parentOf.ts) is passed a child of the ROOT context, it returns an empty array, which is not a valid `Path`. `parentOf` should only be used if one or more additional thoughts are immediately appended, e.g. `appendToPath(parentOf(path), thoughtId)`. This is not currently reflected in the return type of `parentOf`.
+- To get the **children** of `Thought` `c`: `childrenOfC ≅ getAllChildrenAsThoughtsById(state, thoughtC.id)`. If you have the `Context` of `c` rather than its ID, you can use: `childrenOfC ≅ getAllChildren(state, contextABC)`. See: [getChildren.ts](https://github.com/cybersemics/em/blob/dev/src/selectors/getChildren.ts).
+- To get the **next sibling** of `Thought` y: `thoughtZ ≅ nextSibling(state, 'y', contextABC)`. See: [nextSibling](https://github.com/cybersemics/em/blob/dev/src/selectors/nextSibling).
+- To get the **previous sibling** of `Thought` y: `thoughtX ≅ prevSibling(state, 'y', contextABC)`. See: [prevSibling](https://github.com/cybersemics/em/blob/dev/src/selectors/prevSibling).
+
+Those are just the most basic. There are many selectors and util functions which can be used to traverse, navigate, and convert between `Thought`, `ThoughtId`, `Context`, and `Path`:
+
+- basic traversal
+  - [parentOfThought](https://github.com/cybersemics/em/blob/dev/src/selectors/parentOfThought.ts) - Returns the parent Thought of a given ThoughtId.
+  - [nextSibling](https://github.com/cybersemics/em/blob/dev/src/selectors/nextSibling.ts)/[prevSibling](https://github.com/cybersemics/em/blob/dev/src/selectors/prevSibling.ts) - Gets the next/previous sibling of a thought, according to its parent's sort preference.
+  - [rootedParentOf](https://github.com/cybersemics/em/blob/dev/src/selectors/rootedParentOf.ts) - Gets the parent Context/Path of a given Context/Path. If passed a child of the root thought, returns `[HOME_TOKEN]` or `[ABSOLUTE_TOKEN]` as appropriate.
+  - [parentOf](https://github.com/cybersemics/em/blob/dev/src/util/parentOf.ts) - Gets the parent of a Context or Path. Use [rootedParentOf](https://github.com/cybersemics/em/blob/dev/src/selectors/rootedParentOf.ts) instead unless you are immediately appending an additional thoughtnn
+  - [appendToPath](https://github.com/cybersemics/em/blob/dev/src/util/appendToPath.ts) - Appends one or more child nodes to a `Path` or SimplePath. Ensures the root thought is removed.
+- children
+  - [getChildren](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getChildren.ts#L73-L74) - Gets all visible children of a Context, unordered.
+  - [getAllChildren](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getChildren.ts#L46-L50) - Returns the subthoughts (as ThoughtIds) of the given context unordered. If the subthoughts have not changed, returns the same object reference. 
+  - [getAllChildrenAsThoughts](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getChildren.ts#L38-L40) - Returns the subthoughts (as Thoughts) of the given context unordered.
+  - [getAllChildrenAsThoughtsById](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getChildren.ts#L42-L44) - Returns the subthoughts (as Thoughts) of the given ThoughtId unordered. 
+  - [getAllChildrenSorted](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getChildren.ts#L76-L81) - Gets all children of a Context sorted by rank or sort preference.
+  - [getChildrenRanked](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getChildren.ts#L162-L164) - Gets all children of a Context sorted by their ranking. Returns a new object reference even if the children have not changed.
+  - [getChildrenRankedById](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getChildren.ts#L166-L171)  - Gets all children of a ThoughtId sorted by their ranking. Returns a new object reference even if the children have not changed.
+  - [getChildrenSorted](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getChildren.ts#L83-L86) - Gets all visible children of a Context sorted by rank or sort preference.
+- lookup/conversion
+  - [getThoughtById](https://github.com/cybersemics/em/blob/dev/src/selectors/getThoughtById.ts) - Gets a Thought by its ThoughtId.
+  - [pathToThought](https://github.com/cybersemics/em/blob/dev/src/selectors/pathToThought.ts) - Gets the head Thought of a path.
+  - [pathToContext](https://github.com/cybersemics/em/blob/dev/src/util/pathToContext.ts) - Converts a Path to a Context.
+  - [contextToPath](https://github.com/cybersemics/em/blob/dev/src/selectors/contextToPath.ts) - DEPRECATED: Converts a Context to a Path. This is a lossy function! If there is a duplicate thought in the same context, it takes the first. It should be removed.
+  - [head](https://github.com/cybersemics/em/blob/dev/src/util/head.ts) - Gets the last ThoughtId or value in a Path or Context.
+  - [childIdsToThoughts](https://github.com/cybersemics/em/blob/dev/src/selectors/childIdsToThoughts.ts) - Converts a list of ThoughtIds to a list of Thoughts. If any one of the thoughts are not found, returns null.
+  - [thoughtToContext](https://github.com/cybersemics/em/blob/dev/src/selectors/thoughtToContext.ts) - Generates the Context for a Thought by traversing upwards to the ROOT thought.
+  - [contextToThought](https://github.com/cybersemics/em/blob/dev/src/selectors/contextToThought.ts) - Gets the head Thought of a context.
+  - [contextToThoughtId](https://github.com/cybersemics/em/blob/dev/src/util/contextToThoughtId.ts) - Recursively finds the thought represented by the context and returns the id. This is the part of the independent migration strategy. Will likely be changed to some other name later.
+  - [unroot](https://github.com/cybersemics/em/blob/dev/src/util/unroot.ts) - Removes the root token from the beginning of a Context or Path.
+- ancestors/descendants
+  - [getAncestorBy](https://github.com/cybersemics/em/blob/dev/src/selectors/getAncestorBy.ts) - Traverses the thought tree upwards from the given thought and returns the first ancestor that passes the check function.
+  - [getDescendantContexts](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getDescendants.ts#L29-L44) - Generates a flat list of all descendant Contexts. If a filterFunction is provided, descendants of thoughts that are filtered out are not traversed.
+  - [getDescendantThoughtIds](https://github.com/cybersemics/em/blob/ae4a381efe08316e2dbc4554a7c217b22103c70e/src/selectors/getDescendants.ts#L46-L70) - Generates a flat list of all descendant Paths. If a filterFunction is provided, descendants of thoughts that are filtered out are not traversed.
+  - [ancestors](https://github.com/cybersemics/em/blob/dev/src/util/ancestors.ts) - Returns a subpath of ancestor children up to the given thought (inclusive).
+  - [isDescendant](https://github.com/cybersemics/em/blob/dev/src/util/isDescendant.ts)
+  - [isDescendantPath](https://github.com/cybersemics/em/blob/dev/src/util/isDescendantPath.ts)
+- predicates
+  - [isHome](https://github.com/cybersemics/em/blob/dev/src/util/isHome.ts) - Returns true if the Thoughts or Path is the home context.
+  - [isRoot](https://github.com/cybersemics/em/blob/dev/src/util/isRoot.ts) - Returns true if the Thoughts or Path is the one of the root contexts.
+  - [hasChild](https://github.com/cybersemics/em/blob/dev/src/selectors/hasChild.ts)
+  - [hasLexeme](https://github.com/cybersemics/em/blob/dev/src/selectors/hasLexeme.ts)
+  - [equalPath](https://github.com/cybersemics/em/blob/dev/src/util/equalPath.ts)
+  - [equalThoughtRanked](https://github.com/cybersemics/em/blob/dev/src/util/equalThoughtRanked.ts)
+  - [equalThoughtSorted](https://github.com/cybersemics/em/blob/dev/src/util/equalThoughtSorted.ts)
+  - [equalThoughtValue](https://github.com/cybersemics/em/blob/dev/src/util/equalThoughtValue.ts)
+- attributes
+  - [attribute](https://github.com/cybersemics/em/blob/dev/src/selectors/attribute.ts)
+  - [attributeEquals](https://github.com/cybersemics/em/blob/dev/src/selectors/attributeEquals.ts)
+- lexemes
+  - [getLexeme](https://github.com/cybersemics/em/blob/dev/src/selectors/getLexeme.ts) - Gets the Lexeme of a given value.
+  - [getLexemeById](https://github.com/cybersemics/em/blob/dev/src/selectors/getLexeme.ts) - Gets the Lexeme at the given lexemeIndex key.
+  - [getContexts](https://github.com/cybersemics/em/blob/dev/src/selectors/getContexts.ts) - Returns all of the Thoughts of a thought's Lexeme.
+- context view
+  - [appendChildToPath](https://github.com/cybersemics/em/blob/dev/src/selectors/appendChildToPath.ts) - Appends the head of a child `SimplePath` to a parent `Path`. In case of a parent with an active context view, it appends the head of the parent of the childPath.
+  - [getChildPath](https://github.com/cybersemics/em/blob/dev/src/selectors/getChildPath.ts)
+  - [simplifyPath](https://github.com/cybersemics/em/blob/dev/src/selectors/simplifyPath.ts) - Infers the path from a path that may cross one or more context views.
+
+## 3.3. Views
+
+### 3.3.1. Normal View
 
 In normal view (default), a thought's children are rendered in a collapsible tree. 
 
@@ -176,9 +249,9 @@ In normal view (default), a thought's children are rendered in a collapsible tre
     - z
 ```
 
-### 3.2.1.1. Normal View Recursion [DEPRECATED]
+### 3.3.1.1. Normal View Recursion [DEPRECATED]
 
-## 3.2.2. Context View
+## 3.3.2. Context View
 
 **Warning: Context View functionality is currently disabled and under redesign.**
 
@@ -218,7 +291,7 @@ Activating the context view on `m` (indicated by `~`) renders:
 
 **Usage Tip**: Use `getContexts()` or `getThought(...).contexts` to get the contexts for a thought value.
 
-### 3.2.2.1. Context View Recursion
+### 3.3.2.1. Context View Recursion
 
 Descendants of contexts within a context view are rendered recursively. The `Child` thoughts that are generated from the list of contexts mentioned above can render their own `Child` thoughts (defaulting to Normal View). But what `Context` to use? When the parent is in Normal View, a `Path` is converted to a `Context`. When the parent, is in Context View, e.g. `['a', 'm']`, we have direct access to the `Context` not from a `Path` but from `getContexts('m')`: `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. We then combine the desired `Context` with the head thought to render the expected `Child` thoughts. See the following example.
 
@@ -241,7 +314,7 @@ Descendants of contexts within a context view are rendered recursively. The `Chi
 
 The `ThoughtContexts` for `m` are `[{ context: ['a'], rank: 0 }, { context: ['b'], rank: 1 }]`. Where do `x` and `y` come from? They are the children of `['a', 'm']`. When the Context View of `m` is activated, and the context `['a']` is selected, it renders the children of `['a', 'm']`.
 
-## 3.2.2.2. contextChain
+## 3.3.2.2. contextChain
 
 When working with Context Views, it is necessary to switch between the full `Path` that crosses multiple Context Views, and the contiguous `SimplePath` segments that make it up. This is the only way to get from a `Path` that crosses multiple Context Views to a single `Context`, which does not allow cycles.
 
