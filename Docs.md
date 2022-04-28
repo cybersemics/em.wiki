@@ -104,11 +104,24 @@ The data type `Context` is deprecated, but the common usage of *context* is stil
 type Path = ThoughtId[]
 ```
 
-e.g. `['kv9a-vzva-ac4n', '2mv0-atk3-tjlw', 'vkwt-ftz1-094z']`
+e.g. `['kv9a-vzva-ac4n', '2mv0-atk3-tjlw', 'vkwt-ftz1-094z']` may represent the `Path` for `a/b/c`:
 
-The most important `Path` in **em** is the thought that is being edited: `state.cursor`. When the user clicks on thought `A`, `state.cursor` will be set to `[idOfA]`. Navigating to a subthought will append the child's id to the `cursor`. So hitting `ArrowDown` on `A` will set the cursor to `[idOfA, idOfB]`, etc.
+```
+- a
+  - b
+    - c
+  - d
+```
+
+A `Path` always starts at the ROOT thought. The ROOT thought is not part of the `Path` itself, but is implied as the starting point. i.e. The first id of a `Path` (e.g. `kv9a-vzva-ac4n`) is a child of the ROOT thought. The `Path` representing the ROOT thought itself is a special case defined as `[HOME_TOKEN]`.
+
+An important `Path` in **em** is the thought that is being edited: `state.cursor`. When the user clicks on thought `A`, `state.cursor` will be set to `[idOfA]`. Navigating to a subthought will append the child's id to the `cursor`. So hitting `ArrowDown` on `A` will set the cursor to `[idOfA, idOfB]`, etc.
 
 Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
+
+#### Working with Paths
+
+
 
 ### 3.1.3. SimplePath
 
