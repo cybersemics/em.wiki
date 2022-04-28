@@ -63,23 +63,11 @@ Most common source files and folders are shown below. Tests are located in `*/__
 
 We describe **em** to users in terms of creating, editing, and organizing their thoughts. 
 
-`Thought` is ths data type for a specific thought in the tree. Thoughts are stored in `state.thoughts.thoughtIndex` and retrieved with `getThoughtById`.
+`Thought` is the data type for a specific thought in the tree. Thoughts are stored in `state.thoughts.thoughtIndex` and retrieved with `getThoughtById`.
 
-### 3.1.1. Context
+#### rank
 
-The word *context* refers to the ancestor path of a thought. e.g. `c` is in the *context* `a/b`:
-
-```
-- a
-  - b
-    - c
-```
-
-The data type `Context` is deprecated, but the common usage of *context* is still useful for explanatory purposes.
-
-#### 3.1.2. Rank
-
-A `rank` is a `number` used to determine a thought's sort order among its sibling thoughts.
+The `rank` of a `Thought` is a `number` used to determine the thought's sort order among its siblings.
 
 Ranks are unique within a single context. There is no relationship between ranks across contexts.
 
@@ -97,7 +85,19 @@ Fractional ranks allow new thoughts to efficiently be inserted between any two s
 
 `importJSON` autoincrements the ranks of imported thoughts across contexts for efficiency and may result in different ranks that would be produced by manually adding the thoughts, but the *sibling-relative ordering* will be the same.
 
-### 3.1.3. Path
+### 3.1.1. Context
+
+The word *context* refers to the ancestor path of a thought. e.g. `c` is in the *context* `a/b`:
+
+```
+- a
+  - b
+    - c
+```
+
+The data type `Context` is deprecated, but the common usage of *context* is still useful for explanatory purposes.
+
+### 3.1.2. Path
 
 ```ts
 /** A sequence of thoughts from contiguous contexts. */
@@ -110,7 +110,7 @@ The most important `Path` in **em** is the thought that is being edited: `state.
 
 Circular `Paths` *are* allowed. This is possible because of the Context View, described below, which allows jumping across the [hierarchy](https://github.com/cybersemics/em/wiki/Glossary#hierarchy).
 
-### 3.1.4. SimplePath
+### 3.1.3. SimplePath
 
 ```ts
 /** A contiguous Path with no cycles. */
@@ -119,7 +119,7 @@ export type SimplePath = Path & Brand<'SimplePath'>
 
 A `SimplePath` is a `Path` that has not crossed any Context Views, and thus has no cycles. Typescript is not expressive enough to capture this property in a type, but we can use *brand* types to require explicit casting, thus minimizing the chance of using a `Path` with cycles when a `SimplePath` is required. A Brand type is a nominal type that disallows implicit conversion. See: https://spin.atomicobject.com/2018/01/15/typescript-flexible-nominal-typing/.
 
-### 3.1.5. Lexeme
+### 3.1.4. Lexeme
 
 ```ts
 /** An object that contains a list of contexts where a lexeme appears in 
