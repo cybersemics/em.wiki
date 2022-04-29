@@ -197,7 +197,8 @@ Those are just the most basic. There are many selectors and util functions which
   - [getThoughtById](https://github.com/cybersemics/em/blob/dev/src/selectors/getThoughtById.ts) - Gets a Thought by its ThoughtId.
   - [pathToThought](https://github.com/cybersemics/em/blob/dev/src/selectors/pathToThought.ts) - Gets the head Thought of a path.
   - [pathToContext](https://github.com/cybersemics/em/blob/dev/src/util/pathToContext.ts) - Converts a Path to a Context.
-  - [contextToPath](https://github.com/cybersemics/em/blob/dev/src/selectors/contextToPath.ts) - DEPRECATED: Converts a Context to a Path. This is a lossy function! If there is a duplicate thought in the same context, it takes the first. It should be removed.
+  - [contextToPath](https://github.com/cybersemics/em/blob/dev/src/selectors/contextToPath.ts) - DEPRECATED: Converts a Context to a Path. This is a lossy function! If there is a duplicate thought in the same context, it takes the first. It should be removed. Build up the `Path` from information that is already in scope, or use [thoughtToPath](https://github.com/cybersemics/em/blob/dev/src/selectors/thoughtToPath.ts) instead.
+  - [thoughtToPath](https://github.com/cybersemics/em/blob/dev/src/selectors/thoughtToPath.ts) - Generates the Path for a Thought by traversing upwards to the root thought.
   - [head](https://github.com/cybersemics/em/blob/dev/src/util/head.ts) - Gets the last ThoughtId or value in a Path or Context.
   - [childIdsToThoughts](https://github.com/cybersemics/em/blob/dev/src/selectors/childIdsToThoughts.ts) - Converts a list of ThoughtIds to a list of Thoughts. If any one of the thoughts are not found, returns null.
   - [thoughtToContext](https://github.com/cybersemics/em/blob/dev/src/selectors/thoughtToContext.ts) - Generates the Context for a Thought by traversing upwards to the ROOT thought.
