@@ -68,6 +68,7 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [x] ~Roam [#865](https://github.com/cybersemics/em/issues/865)~
   - [x] ~Plaintext~
   - [x] ~WorkFlowy~
+  - [ ] Evernote
 - 📎 Linking
   - [ ] Inline Links [#869](https://github.com/cybersemics/em/issues/869)
 - 📱 Multi-Device
@@ -76,10 +77,14 @@ The features and capabilities of a sensemaking tool should be part of an integra
 - 🙂 Onboarding Experience
   - [ ] Test tutorial
   - [ ] Improve help system
-- Search [#317](https://github.com/cybersemics/em/issues/317) [#318](https://github.com/cybersemics/em/issues/318) [#874](https://github.com/cybersemics/em/issues/874)
-- ~🛠 Toolbar~
-  - [x] ~Initial~
+- Search 
+  - [ ] [#317](https://github.com/cybersemics/em/issues/317) 
+  - [ ] [#318](https://github.com/cybersemics/em/issues/318) 
+  - [ ] [#874](https://github.com/cybersemics/em/issues/874)
 - ~🔠 Sorting~
+- Stand-Alone React Component
+  - Licensing
+- ~🛠 Toolbar~
 - 🗄 Table View
   - [x] ~Initial~
   - [ ] Fix nested table positioning [#467](https://github.com/cybersemics/em/issues/467)
@@ -87,7 +92,7 @@ The features and capabilities of a sensemaking tool should be part of an integra
 - 🗑 Undo/Redo
   - [x] ~Basic [#105](https://github.com/cybersemics/em/issues/105)~
   - [ ] Persistence
-  - [ ] History
+  - [ ] View History
 
 ### 📱 Native Mobile
 
@@ -127,7 +132,6 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] Roam import
 - Integrations
   - [ ] API
-  - [ ] Stand-Alone React Component
 - UI
   - [ ] ngrams [#37](https://github.com/cybersemics/em/issues/37)
   - [ ] Autocomplete [#88](https://github.com/cybersemics/em/issues/88)
