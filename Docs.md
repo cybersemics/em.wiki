@@ -1,7 +1,7 @@
 # Table of Contents
 
-1. [Introduction](#1-introduction)
-1. [Project Structure](#2-project-structure)
+1. [Project Structure](#1-project-structure)
+1. [Shortcuts](#2-shortcuts)
 1. [Understanding the Data Model](#3-understanding-the-data-model)
 <br/>3.1 [Data Types](#31-data-types)
 <br/>3.2 [Working with the Data Types](#32-working-with-the-data-types)
@@ -10,11 +10,25 @@
 1. [Metaprogramming](#5-metaprogramming)
 1. [Cursor and Caret](#6-cursor-and-caret)
 
-# 1. Introduction
+# 1. Project Structure
 
-It's just a simple note-taking app! So why are there 45,000 lines of code???
+The main directory structure is organized as follows. Tests are located in a subdirectory named `__tests__` in in each directory.
 
-There are at least 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test. So that, along with the large number of `util` functions to make common operations easier, creates a large amount of code right off the bat.
+- [`/src/App.css`](https://github.com/cybersemics/em/blob/dev/src/App.css) - All the styles. New components should use styled components (particularly [@emotion/styled](https://emotion.sh/docs/styled)), but legacy styles are still kept in one giant stylesheet.
+- [`/src/constants.js`](https://github.com/cybersemics/em/blob/dev/src/constants.js) - Constant values. For constants that are only used in a single module, start by defining them in the module itself. They can be moved to `constants.js` if they need to be used in multiple modules or if there is a strong case to define them separately, e.g. an app-wide configuration that may need to be changed or tweaked.
+- [`/src/action-creators`](https://github.com/cybersemics/em/tree/dev/src/action-creators) - Redux action creators. Prefer reducers; only define an action creator if it requires a side effect. Use strings directly rather than defining an action type; I haven't found any benefit in practice for separate action type definitions as typos are immediately exposed. Use action creators rather than dispatching actions directly in order to gain type safety.
+- [`/src/components`](https://github.com/cybersemics/em/tree/dev/src/components) - React functional components.
+- [`/src/hooks`](https://github.com/cybersemics/em/tree/dev/src/hooks) - Custom React hooks. The project started before hooks were released, so we don't leverage them a lot, but we would like to use them more.
+- [`/src/reducers`](https://github.com/cybersemics/em/tree/dev/src/reducers) - Redux reducers. Use [util/reducerFlow](https://github.com/cybersemics/em/blob/dev/src/util/__tests__/reducerFlow.ts) to compose reducers.
+- [`/src/redux-enhancers`](https://github.com/cybersemics/em/tree/dev/src/redux-enhancers) - Redux enhancers
+- [`/src/redux-middleware`](https://github.com/cybersemics/em/tree/dev/src/redux-middleware) - Redux middleware
+- [`/src/selectors`](https://github.com/cybersemics/em/tree/dev/src/selectors) - Select, compute, and possibly memoize slices from state.
+- [`/src/shortcuts`](https://github.com/cybersemics/em/tree/dev/src/shortcuts) - Keyboard and gesture shortcuts
+- [`/src/util`](https://github.com/cybersemics/em/tree/dev/src/util) - Miscellaneous
+
+# 2. Shortcuts
+
+There are at least 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test.
 
 | | | |
 |-|-|-|
@@ -34,27 +48,6 @@ There are at least 50 shortcuts that are available to the user for editing and n
 | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/extractThought.ts">extractThought</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/note.ts">note</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/toggleTableView.tsx">toggleTableView</a> |
 | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/home.tsx">home</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/openShortcutPopup.tsx">openShortcutPopup</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/undo.ts">undo</a> |
 | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/indent.tsx">indent</a> | <a href="https://github.com/cybersemics/em/blob/dev/src/shortcuts/outdent.tsx">outdent</a> |  |
-
-Then there are a few features of **em** that make it more complex than a simple note-taking app:
-
-- **em** is offline first and supports syncing across multiple devices, including IndexedDB and Firebase. For better or worse (mostly worse), the syncing mechanism is hand-rolled with no 3rd party dependencies. There is some complex logic for handling push, pull, and reconciliation.
-- **em** works as a [PWA](https://en.wikipedia.org/wiki/Progressive_web_application) with a gesture system and detailed control of the caret during editing, which requires some browser-specific code to get right. **em** is one of the only graph-style note-taking apps that's designed specifically for the mobile experience.
-
-# 2. Project Structure
-
-Most common source files and folders are shown below. Tests are located in `*/__tests__/` in their respective folders.
-
-- [`/src/App.css`](https://github.com/cybersemics/em/blob/dev/src/App.css) - All the styles. New components should use styled components (particularly [@emotion/styled](https://emotion.sh/docs/styled)), but legacy styles are still kept in one giant stylesheet.
-- [`/src/constants.js`](https://github.com/cybersemics/em/blob/dev/src/constants.js) - Constant values. For constants that are only used in a single module, start by defining them in the module itself. They can be moved to `constants.js` if they need to be used in multiple modules or if there is a strong case to define them separately, e.g. an app-wide configuration that may need to be changed or tweaked.
-- [`/src/action-creators`](https://github.com/cybersemics/em/tree/dev/src/action-creators) - Redux action creators. Prefer reducers; only define an action creator if it requires a side effect. Use strings directly rather than defining an action type; I haven't found any benefit in practice for separate action type definitions as typos are immediately exposed. Use action creators rather than dispatching actions directly in order to gain type safety.
-- [`/src/components`](https://github.com/cybersemics/em/tree/dev/src/components) - React functional components.
-- [`/src/hooks`](https://github.com/cybersemics/em/tree/dev/src/hooks) - Custom React hooks. The project started before hooks were released, so we don't leverage them a lot, but we would like to use them more.
-- [`/src/reducers`](https://github.com/cybersemics/em/tree/dev/src/reducers) - Redux reducers. Use [util/reducerFlow](https://github.com/cybersemics/em/blob/dev/src/util/__tests__/reducerFlow.ts) to compose reducers.
-- [`/src/redux-enhancers`](https://github.com/cybersemics/em/tree/dev/src/redux-enhancers) - Redux enhancers
-- [`/src/redux-middleware`](https://github.com/cybersemics/em/tree/dev/src/redux-middleware) - Redux middleware
-- [`/src/selectors`](https://github.com/cybersemics/em/tree/dev/src/selectors) - Select, compute, and possibly memoize slices from state.
-- [`/src/shortcuts`](https://github.com/cybersemics/em/tree/dev/src/shortcuts) - Keyboard and gesture shortcuts
-- [`/src/util`](https://github.com/cybersemics/em/tree/dev/src/util) - Miscellaneous
 
 # 3. Understanding the Data Model
 
