@@ -15,7 +15,7 @@
 The main directory structure is organized as follows. Tests are located in a subdirectory named `__tests__` in in each directory.
 
 - [`/src/App.css`](https://github.com/cybersemics/em/blob/dev/src/App.css) - All the styles. New components should use styled components (particularly [@emotion/styled](https://emotion.sh/docs/styled)), but legacy styles are still kept in one giant stylesheet.
-- [`/src/constants.js`](https://github.com/cybersemics/em/blob/dev/src/constants.js) - Constant values. For constants that are only used in a single module, start by defining them in the module itself. They can be moved to `constants.js` if they need to be used in multiple modules or if there is a strong case to define them separately, e.g. an app-wide configuration that may need to be changed or tweaked.
+- [`/src/constants.ts`](https://github.com/cybersemics/em/blob/dev/src/constants.ts) - Constant values. For constants that are only used in a single module, start by defining them in the module itself. They can be moved to `constants.js` if they need to be used in multiple modules or if there is a strong case to define them separately, e.g. an app-wide configuration that may need to be changed or tweaked.
 - [`/src/action-creators`](https://github.com/cybersemics/em/tree/dev/src/action-creators) - Redux action creators. Prefer reducers; only define an action creator if it requires a side effect. Use strings directly rather than defining an action type; I haven't found any benefit in practice for separate action type definitions as typos are immediately exposed. Use action creators rather than dispatching actions directly in order to gain type safety.
 - [`/src/components`](https://github.com/cybersemics/em/tree/dev/src/components) - React functional components.
 - [`/src/hooks`](https://github.com/cybersemics/em/tree/dev/src/hooks) - Custom React hooks. The project started before hooks were released, so we don't leverage them a lot, but we would like to use them more.
@@ -28,7 +28,7 @@ The main directory structure is organized as follows. Tests are located in a sub
 
 # 2. Shortcuts
 
-There are at least 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test.
+There are more than 50 shortcuts that are available to the user for editing and navigating. Each of these shortcuts has a corresponding action-creator, reducer, and unit test.
 
 | | | |
 |-|-|-|
@@ -57,7 +57,7 @@ There are at least 50 shortcuts that are available to the user for editing and n
 
 We describe **em** to users in terms of creating, editing, and organizing their thoughts. 
 
-`Thought` is the data type for a specific thought in the tree. Thoughts are stored in `state.thoughts.thoughtIndex` and retrieved with `getThoughtById`.
+`Thought` is the data type for a specific thought in the tree. Thoughts are stored in the Redux state as `state.thoughts.thoughtIndex`. Individual thoughts can be retrieved with the selector `getThoughtById`.
 
 #### rank
 
@@ -88,8 +88,6 @@ The word *context* refers to the ancestor path of a thought. e.g. `c` is in the 
   - b
     - c
 ```
-
-The data type `Context` is deprecated, but the common usage of *context* is still useful for explanatory purposes.
 
 ### 3.1.2. Path
 
@@ -128,15 +126,16 @@ A `SimplePath` is a `Path` that has not crossed any Context Views, and thus has 
 /** An object that contains a list of contexts where a lexeme appears in 
     different word forms (plural, different cases, emojis, etc). */
 export interface Lexeme {
-  id?: string,
-  value: string,
   contexts: ThoughtId[],
   created: Timestamp,
   lastUpdated: Timestamp,
+  updatedBy: string
 }
 ```
 
-A `Lexeme` stores all the contexts where a thought appears in identical and near-identical word forms (ignoring case, plurality, emojis, etc). Think of these as the inbound links to a thought. e.g. The `Lexeme` for *cat* contains two contexts: `Animals` and `Socrates`.
+A `Lexeme` stores all the contexts where a thought appears in identical and near-identical word forms (ignoring case, plurality, emojis, etc). Lexemes are stored in `state.thoughts.lexemeIndex` and keyed by a hash of the thought value. Think of these as the inbound links to a thought. 
+
+e.g. The `Lexeme` for *cat* contains two contexts, `Animals` and `Socrates`:
 
 ```
 - Animals
@@ -147,7 +146,7 @@ A `Lexeme` stores all the contexts where a thought appears in identical and near
     - cat
 ```
 
-**Usage Tip**: Use `getLexeme` to get the `Lexeme` for a thought value.
+**Usage Tip**: Use the `getLexeme` selector to get the `Lexeme` for a thought value.
 
 ## 3.2 Working with the Data Types
 
