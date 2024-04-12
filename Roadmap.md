@@ -24,9 +24,9 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
 **em** development is guided by several major objectives.
 
-### ⚖️ 1. Sync & Persist
+### 🔁 1. Sync & Persist
 
-- 🔃 Sync database
+- 🔌 Sync database
 - 📱 Multi-Device Support
 
 ### ⚡️ 2. Performance
@@ -43,6 +43,7 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 - [ ] Node v18
 - [ ] Node v20
 - [ ] Restore GitHub Actions
+- [ ] Render tests
 - [ ] Upgrade react-dnd
 - [ ] Upgrade dependencies
 
@@ -101,7 +102,6 @@ The features and capabilities of a sensemaking tool should be part of an integra
     - [ ] Public
     - [ ] Permissioned
   - Collaborative Editing
-- Import/Export
 - Import/Export
   - [x] ~Clipboard~
   - [x] ~HTML~
