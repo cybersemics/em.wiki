@@ -22,20 +22,17 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
 ## Objectives
 
-**em** development is guided by four major objectives.
+**em** development is guided by several major objectives.
 
-### ⚡️ 1. 100k
-
-**em** must be speedy and smooth up to 100,000 thoughts. This would allow a reasonably prolific thinker to use the app for 2-3 years.
-
-(For a lifetime of sensemaking, **em** should eventually support 1,000,000+ thoughts.)
-
-### ⚖️ 2. Sync & Persist
-
-The user's data is sacred. Any risk of data loss or corruption is the highest priority. There are extensive unit tests for the front-end state (reducers), but data integrity issues can be introduced through timing issues with sync, multi-client interaction, undo/redo consistency, and local storage persistence.
+### ⚖️ 1. Sync & Persist
 
 - 🔃 Sync database
 - 📱 Multi-Device Support
+
+### ⚡️ 2. Performance
+
+- Render
+- Sync - **em** must be speedy and smooth up to at least 100,000 thoughts. This would allow a reasonably prolific thinker to use the app for 2-3 years. For a lifetime of sensemaking, **em** should support 1,000,000+ thoughts.
 
 ### ✅ 3. Code Quality & Testing
 
