@@ -10,12 +10,12 @@ npm run test:e2e:ios  # webdriverio tests (browserstack account required)
 
 # Stack
 
-- Github Actions
 - Jest
 - Enzyme (*DEPRECATED*)
 - React Testing Library
 - Puppeteer
 - WebdriverIO
+- Github Actions
 
 # Test Levels
 
