@@ -57,19 +57,18 @@ The features and capabilities of a sensemaking tool should be part of an integra
 
 - 🏙 Context View
   - [x] ~Initial implementation~
-  - [ ] Re-enable with independent editing
+  - [x] ~Re-enable with independent editing~
   - [ ] Decouple context chain
   - [ ] Commands work across normal and context views [#320](https://github.com/cybersemics/em/issues/320)
   - [ ] Nested context views
 - 🗽 Independent Render [#188](https://github.com/cybersemics/em/issues/188)
-    - [ ] Thoughts are currently rendered in the DOM as nested elements. Since ancestors are containers of descendants, they cannot be removed, even when they are no longer visible, as that would also remove all of their descendants. Instead, thoughts should be rendered as siblings and their x position controlled programmatically. This will not only allow hidden thoughts to not be rendered, but also more complex animations and transitions.
+    - [x] ~Thoughts are currently rendered in the DOM as nested elements. Since ancestors are containers of descendants, they cannot be removed, even when they are no longer visible, as that would also remove all of their descendants. Instead, thoughts should be rendered as siblings and their x position controlled programmatically. This will not only allow hidden thoughts to not be rendered, but also more complex animations and transitions.~
 - 🙂 Onboarding Experience
   - [ ] Test tutorial
   - [ ] Improve help system
 - ✏️ Recently Edited
-  - [ ] Initial implementation ~[#180](https://github.com/cybersemics/em/issues/180)~ 
-  - [ ] ~Not fully merged [#323](https://github.com/cybersemics/em/issues/323)~ 
-  - [ ] Re-enable after independent editing
+  - [x] ~Initial implementation [#180](https://github.com/cybersemics/em/issues/180)~ 
+  - [x] ~Not fully merged [#323](https://github.com/cybersemics/em/issues/323)~ 
   - [ ] v3 [#729](https://github.com/cybersemics/em/issues/729)
   - [ ] Dynamic context [#246](https://github.com/cybersemics/em/issues/246)
 - 🔍 Search 
