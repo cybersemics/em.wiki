@@ -30,19 +30,30 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
 (For a lifetime of sensemaking, **em** should eventually support 1,000,000+ thoughts.)
 
-### ⚖️ 2. Data Integrity
+### ⚖️ 2. Sync & Persist
 
 The user's data is sacred. Any risk of data loss or corruption is the highest priority. There are extensive unit tests for the front-end state (reducers), but data integrity issues can be introduced through timing issues with sync, multi-client interaction, undo/redo consistency, and local storage persistence.
 
-- 🔑 Encryption
 - 🔃 Sync database
 - 📱 Multi-Device Support
 
-### 📱 3. Mobile App
+### ✅ 3. Code Quality & Testing
 
-**em** has been built mobile-first, offline-first from the start. However, significant work is required to adapt the codebase to work as a native app. The current plan is to use Expo + React Native Web to create a (mostly) shared codebase between native and web.
+- [x] ~Restore unit and jsdom tests~
+- [ ] Restore Puppeteer tests
+- [ ] Restore e2e tests
+- [ ] Restore skipped tests
+- [ ] Node v18
+- [ ] Node v20
+- [ ] Restore GitHub Actions
+- [ ] Upgrade react-dnd
+- [ ] Upgrade dependencies
 
-### 🧠 4. Fluid Sensemaking
+### 📱 4. Mobile App
+
+- Capacitor
+
+### 🧠 5. Fluid Sensemaking
 
 The features and capabilities of a sensemaking tool should be part of an integrated design that affords sensemaking flow. While many more features have been designed, these are the essential features necessary to use **em** as one's daily sensemaking platform.
 
@@ -71,20 +82,14 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [x] ~Initial implementation~
   - [ ] Fix nested table positioning [#467](https://github.com/cybersemics/em/issues/467)
   - [ ] Table descendants are indented too far [#471](https://github.com/cybersemics/em/issues/471)
-- ✅ Code Quality & Testing
-  - [x] ~Restore unit and jsdom tests~
-  - [ ] Restore Puppeteer tests
-  - [ ] Restore e2e tests
-  - [ ] Restore skipped tests
-  - [ ] Node v18
-  - [ ] Node v20
-  - [ ] Restore GitHub Actions
-  - [ ] Upgrade react-dnd
-  - [ ] Upgrade dependencies
 - 🗑 Undo/Redo
   - [x] ~Initial implementation [#105](https://github.com/cybersemics/em/issues/105)~
   - [ ] Persistence
   - [ ] View History
+
+### 6. Security
+
+- 🔑 Encryption
 
 ## Future
 - Linking
