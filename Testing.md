@@ -1,6 +1,4 @@
-Welcome to **em**'s testing documentation. **em** is a powerful editor with precise behavior across platforms. Automated testing helps to maintain this precise behavior, prevents regressions, makes refactoring easier, and facilitates code reviews. But you already knew that.
-
-Read below to learn about what testing frameworks and platforms we use. You can find tests spread throughout the project in `__test__` directories, per Jest convention.
+You can find tests spread throughout the project in `__test__` directories, per Jest convention.
 
 # Run the tests
 
@@ -23,7 +21,7 @@ npm run test:e2e:ios  # webdriverio tests (browserstack account required)
 
 The project has multiple "levels" of automated testing, from single function unit tests up to realistic end-to-end (E2E) tests that run tests against an actual device or browser.
 
-Use the lowest level that is sufficient for your test case. If your test case does not require a DOM, use a unit test. If it requires a DOM but is not a browser or device-specific issue, use an RTL test. Higher level tests may provide a more realistic testing environment, but they are slower and, in the case of webdriverio on browserstack, cost per minute of usage.
+Use the lowest level that is sufficient for your test case. If your test case does not require a DOM, use a unit test. If it requires a DOM but is not browser or device-specific, use an RTL test. Higher level tests may provide a more realistic testing environment, but they are slower and, in the case of webdriverio on browserstack, cost per minute of usage.
 
 ### 1. Unit Tests
 
