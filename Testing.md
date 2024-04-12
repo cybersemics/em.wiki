@@ -27,13 +27,13 @@ Use the lowest level that is sufficient for your test case. If your test case do
 
 Basic unit tests are great for testing pure functions directly.
 
-Related tests: `reducers`, `selectors`, `util`
+Related tests: [reducers](https://github.com/cybersemics/em/tree/main/src/reducers/__tests__), [selectors](https://github.com/cybersemics/em/tree/main/src/selectors/__tests__), [util](https://github.com/cybersemics/em/tree/main/src/util/__tests__)
 
 ### 2. Store Tests
 
 The shortcut tests require dispatching Redux actions but do not need a DOM. You can use the helpers `createTestStore` and `executeShortcut` to operate directly on a Redux store, then make assertions about `store.getState()`. This allows shortcuts to be tested independently of the user device.
 
-Related tests: `shortcuts`
+Related tests: [shortcuts](https://github.com/cybersemics/em/tree/main/src/shortcuts/__tests__)
 
 ### 3. DOM Tests
 
@@ -44,7 +44,7 @@ There are two types of DOM tests:
 - [Enzyme](https://github.com/enzymejs/enzyme) (*DEPRECATED*)
 - [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) (RTL)
 
-Related tests: `components`
+Related tests: [components](https://github.com/cybersemics/em/tree/main/src/components/__tests__)
 
 ### 4. E2E Tests
 
@@ -57,4 +57,4 @@ E2E, or End-to-End, tests involve running a real browser or device and controlli
 
 To run WebdriverIO tests, add `BROWSERSTACK_USERNAME=your_username` and `BROWSERSTACK_ACCESS_KEY=your_access_key` to `.env.test.local` in the project root and run `npm run test:e2e:ios`.
 
-Related tests: `e2e`
+Related tests: [e2e](https://github.com/cybersemics/em/tree/main/src/e2e)
