@@ -85,9 +85,9 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] Persistence
   - [ ] View History
 
-### 6. Security
+### 6. 🔑 Security
 
-- 🔑 Encryption
+- Encryption
 
 ## Future
 - Linking
