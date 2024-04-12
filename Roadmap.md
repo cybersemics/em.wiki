@@ -67,9 +67,6 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] [#317](https://github.com/cybersemics/em/issues/317) 
   - [ ] [#318](https://github.com/cybersemics/em/issues/318) 
   - [ ] [#874](https://github.com/cybersemics/em/issues/874)
-- 🍱 Stand-Alone React Component
-  - Factor out editor
-  - Licensing
 - 🗄 Table View
   - [x] ~Initial implementation~
   - [ ] Fix nested table positioning [#467](https://github.com/cybersemics/em/issues/467)
