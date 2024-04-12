@@ -17,9 +17,9 @@ npm run test:e2e:ios  # webdriverio tests (browserstack account required)
 - WebdriverIO
 - Github Actions
 
-# Test Levels
+# Tests
 
-The project has multiple "levels" of automated testing, from single function unit tests up to realistic end-to-end (E2E) tests that run tests against an actual device or browser.
+The project has multiple levels of automated testing, from single function unit tests up to realistic end-to-end (E2E) tests that run tests against an actual device or browser.
 
 Use the lowest level that is sufficient for your test case. If your test case does not require a DOM, use a unit test. If it requires a DOM but is not browser or device-specific, use an RTL test. Higher level tests may provide a more realistic testing environment, but they are slower and, in the case of webdriverio on browserstack, cost per minute of usage.
 
