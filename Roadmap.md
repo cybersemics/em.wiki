@@ -24,17 +24,17 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
 **em** development is guided by several major objectives.
 
-## 🔁 1. Sync & Persist
+## 🔁 Sync & Persist
 
 - 🔌 Sync database
 - 📱 Multi-Device Support
 
-## ⚡️ 2. Performance
+## ⚡️ Performance
 
 - Render
 - Sync - **em** must be speedy and smooth up to at least 100,000 thoughts. This would allow a reasonably prolific thinker to use the app for 2-3 years. For a lifetime of sensemaking, **em** should support 1,000,000+ thoughts.
 
-## ✅ 3. Code Quality & Testing
+## ✅ Code Quality & Testing
 
 - [x] ~Restore unit and jsdom tests~
 - [ ] Restore Puppeteer tests
@@ -47,11 +47,11 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 - [ ] Upgrade react-dnd
 - [ ] Upgrade dependencies
 
-## 📱 4. Mobile App
+## 📱 Mobile App
 
 - Capacitor
 
-## 🧠 5. Fluid Sensemaking
+## 🧠 Fluid Sensemaking
 
 The features and capabilities of a sensemaking tool should be part of an integrated design that affords sensemaking flow. While many more features have been designed, these are the essential features necessary to use **em** as one's daily sensemaking platform.
 
@@ -84,7 +84,7 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] Persistence
   - [ ] View History
 
-## 6. 🔑 Security
+## 🔑 Security
 
 - Encryption
 
