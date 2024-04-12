@@ -6,35 +6,35 @@ We can experience flow states with anything when the conditions are right. Athle
 
 **em** provides a personal thoughtspace coupled with interactive controls that facilitate the emergence of a conceptual flow state. **em** maps shortcuts and mobile gestures to semantic operations (what your mind is doing) rather than mechanical operations (what the computer is doing), creating a tight feedback loop between thinking and writing. 
 
-## Vision
+# Vision
 
 An embodied, cybernetic relationship with technology that extends our collective cognitive, linguistic, symbolic, and conceptual capacities so that we may more deeply, thoughtfully, and wisely make sense of ourselves and the world we live in.
 
-## Ownership
+# Ownership
 
 **em** is released as public source under the [Do No Harm License](https://github.com/cybersemics/em/blob/dev/LICENSE.md). 
 
 Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c)(3) nonprofit founded by Raine Revere.
 
-## Status
+# Status
 
 **em** is in alpha status.
 
-## Objectives
+# Objectives
 
 **em** development is guided by several major objectives.
 
-### 🔁 1. Sync & Persist
+## 🔁 1. Sync & Persist
 
 - 🔌 Sync database
 - 📱 Multi-Device Support
 
-### ⚡️ 2. Performance
+## ⚡️ 2. Performance
 
 - Render
 - Sync - **em** must be speedy and smooth up to at least 100,000 thoughts. This would allow a reasonably prolific thinker to use the app for 2-3 years. For a lifetime of sensemaking, **em** should support 1,000,000+ thoughts.
 
-### ✅ 3. Code Quality & Testing
+## ✅ 3. Code Quality & Testing
 
 - [x] ~Restore unit and jsdom tests~
 - [ ] Restore Puppeteer tests
@@ -47,11 +47,11 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 - [ ] Upgrade react-dnd
 - [ ] Upgrade dependencies
 
-### 📱 4. Mobile App
+## 📱 4. Mobile App
 
 - Capacitor
 
-### 🧠 5. Fluid Sensemaking
+## 🧠 5. Fluid Sensemaking
 
 The features and capabilities of a sensemaking tool should be part of an integrated design that affords sensemaking flow. While many more features have been designed, these are the essential features necessary to use **em** as one's daily sensemaking platform.
 
@@ -84,11 +84,11 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [ ] Persistence
   - [ ] View History
 
-### 6. 🔑 Security
+## 6. 🔑 Security
 
 - Encryption
 
-## Future
+# Future
 - Linking
   - [ ] Inline Links [#869](https://github.com/cybersemics/em/issues/869)
 - Collaboration
