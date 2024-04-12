@@ -71,6 +71,16 @@ The features and capabilities of a sensemaking tool should be part of an integra
   - [x] ~Initial implementation~
   - [ ] Fix nested table positioning [#467](https://github.com/cybersemics/em/issues/467)
   - [ ] Table descendants are indented too far [#471](https://github.com/cybersemics/em/issues/471)
+- ✅ Code Quality & Testing
+  - [x] ~Restore unit and jsdom tests~
+  - [ ] Restore Puppeteer tests
+  - [ ] Restore e2e tests
+  - [ ] Restore skipped tests
+  - [ ] Node v18
+  - [ ] Node v20
+  - [ ] Restore GitHub Actions
+  - [ ] Upgrade react-dnd
+  - [ ] Upgrade dependencies
 - 🗑 Undo/Redo
   - [x] ~Initial implementation [#105](https://github.com/cybersemics/em/issues/105)~
   - [ ] Persistence
