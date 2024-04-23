@@ -31,8 +31,11 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 
 ## ⚡️ Performance
 
-- Render
-- Sync - **em** must be speedy and smooth up to at least 100,000 thoughts. This would allow a reasonably prolific thinker to use the app for 2-3 years. For a lifetime of sensemaking, **em** should support 1,000,000+ thoughts.
+- Load time
+- Render performance 
+- Memory usage
+- Sync 
+   - **em** must be speedy and smooth up to at least 100,000 thoughts. This would allow a reasonably prolific thinker to use the app for 2-3 years. For a lifetime of sensemaking, **em** should support 1,000,000+ thoughts.
 
 ## ✅ Code Quality & Testing
 
