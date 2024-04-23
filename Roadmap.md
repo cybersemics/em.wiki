@@ -37,15 +37,18 @@ Development of **em** is funded by the Cybersemics Institute, a U.S.-based 501(c
 ## ✅ Code Quality & Testing
 
 - [x] ~Restore unit and jsdom tests~
-- [ ] Restore Puppeteer tests
+- [x] Restore Puppeteer tests
+- [ ] Fix async generators
+- [ ] Vite
 - [ ] Restore e2e tests
 - [ ] Restore skipped tests
-- [ ] Node v18
-- [ ] Node v20
-- [ ] Restore GitHub Actions
-- [ ] Render tests
+- [x] Node v18
+- [x] Node v20
+- [x] Restore GitHub Actions
+- [ ] Render count tests
 - [ ] Upgrade react-dnd
 - [ ] Upgrade dependencies
+- [ ] Replace mui swipeabledrawer
 
 ## 📱 Mobile App
 
