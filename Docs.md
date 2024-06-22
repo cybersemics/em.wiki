@@ -483,7 +483,7 @@ https://github.com/cybersemics/em/assets/750276/5127e543-26d7-434e-8166-d6f26e44
 
 [DropUncle](https://github.com/cybersemics/em/blob/main/src/components/DropUncle.tsx) - Allows a thought to be dropped before the next hidden parent.
 
-[Video needed]
+https://github.com/cybersemics/em/assets/750276/4f6b0fec-c230-46a1-acfa-40932160ac62
 
 [Favorites](https://github.com/cybersemics/em/blob/main/src/components/Favorites.tsx) (also contains a drop target) - Defines `canDrag`, `beginDrag`, `endDrag`, `canDrop` and `drop` for dragging or dropping a thought within the favorites panel.
 
