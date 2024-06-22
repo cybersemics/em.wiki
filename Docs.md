@@ -477,9 +477,13 @@ https://github.com/cybersemics/em/assets/750276/93ff603d-31fa-409c-baa4-5c6dabe5
 
 https://github.com/cybersemics/em/assets/750276/4f2049b3-1599-4ada-a203-c7ebb0941240
 
-[DropUncle](https://github.com/cybersemics/em/blob/main/src/components/DropUncle.tsx) - Allows a thought to be dropped before the next hidden parent.
+Many DropEnd components can be rendered consecutively when there is a cliff, i.e. the depth decreases by more than 1:
 
 https://github.com/cybersemics/em/assets/750276/5127e543-26d7-434e-8166-d6f26e4424e1
+
+[DropUncle](https://github.com/cybersemics/em/blob/main/src/components/DropUncle.tsx) - Allows a thought to be dropped before the next hidden parent.
+
+[Video needed]
 
 [Favorites](https://github.com/cybersemics/em/blob/main/src/components/Favorites.tsx) (also contains a drop target) - Defines `canDrag`, `beginDrag`, `endDrag`, `canDrop` and `drop` for dragging or dropping a thought within the favorites panel.
 
