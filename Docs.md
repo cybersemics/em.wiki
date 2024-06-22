@@ -469,7 +469,7 @@ https://github.com/cybersemics/em/assets/750276/4950d843-1a12-4647-a511-5625def7
 
 https://github.com/cybersemics/em/assets/750276/2d6c967c-8cb6-484e-ad66-9cc50cfdd35d
 
-[DropEmpty](https://github.com/cybersemics/em/blob/main/src/components/DropEmpty.tsx) - Allows a thought to be dropped as a subthought of a thought that is empty, i.e. a leaf.
+[DropChild](https://github.com/cybersemics/em/blob/main/src/components/DropChild.tsx) - Allows a thought to be dropped as a subthought of a thought that is empty or collapsed.
 
 https://github.com/cybersemics/em/assets/750276/93ff603d-31fa-409c-baa4-5c6dabe5887c
 
@@ -505,4 +505,4 @@ https://github.com/cybersemics/em/assets/750276/0f94caa1-db57-4d2b-b732-4a96d277
 
 [DropHover](https://github.com/cybersemics/em/blob/main/src/components/DropHover.tsx) - Renders a blue bar at the insertion point when a valid drop target is being hovered over.
 
-[DragAndDropSubthoughts](https://github.com/cybersemics/em/blob/main/src/components/DragAndDropSubthoughts.tsx) - Defines `canDrop` and `drop` for dropping a thought as a subthought (i.e. child). Used by `DropEmpty` and `DropEnd` since they both involve dropping a thought as a subthought.
+[DragAndDropSubthoughts](https://github.com/cybersemics/em/blob/main/src/components/DragAndDropSubthoughts.tsx) - Defines `canDrop` and `drop` for dropping a thought as a subthought (i.e. child). Used by `DropChild` and `DropEnd` since they both involve dropping a thought as a subthought.
