@@ -477,7 +477,7 @@ https://github.com/cybersemics/em/assets/750276/93ff603d-31fa-409c-baa4-5c6dabe5
 
 https://github.com/cybersemics/em/assets/750276/4f2049b3-1599-4ada-a203-c7ebb0941240
 
-[DropBefore](https://github.com/cybersemics/em/blob/main/src/components/DropBefore.tsx) - Allows a thought to be dropped after an ancestor when there is a steep "cliff". The number of `DropBefore` components that are rendered is equal to the height of the cliff, i.e. the difference in depths between two thoughts rendered next to each other. For example, if `a/b/c/d` is followed by `e`, then three `DropBefore` components will be rendered to allow a thought to be dropped after `a`, `a/b`, or `a/b/c`.
+[DropUncle](https://github.com/cybersemics/em/blob/main/src/components/DropUncle.tsx) - Allows a thought to be dropped before the next hidden parent.
 
 https://github.com/cybersemics/em/assets/750276/5127e543-26d7-434e-8166-d6f26e4424e1
 
