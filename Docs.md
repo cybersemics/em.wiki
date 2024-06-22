@@ -9,6 +9,7 @@
 1. [Data Storage/Persistence](#4-data-storagepersistence)
 1. [Metaprogramming](#5-metaprogramming)
 1. [Cursor and Caret](#6-cursor-and-caret)
+1. [Drag and Drop](#7-drag-and-drop)
 
 # 1. Project Structure
 
@@ -449,3 +450,59 @@ On mobile, the caret is only set when in edit mode. Otherwise the `cursor` chang
 - To enter `editing` mode, the user taps on the *cursor* thought or activates a shortcut that modifies a visible thought, such as `newThought`, `clearText`, `subcategorizeOne`, etc.
 - Tapping on a non-cursor thought while not in edit mode will not activate edit mode.
 - To close `editing` mode, the user closes the virtual keyboard or navigates to the root.
+
+# 7. Drag and drop
+
+em uses the [react-dnd](https://github.com/react-dnd/react-dnd) library for drag-and-drop functionality.
+
+There there a variety of components that utilize drag-and-drop.
+
+## Toolbar
+
+[DragAndDropToolbarButton](https://github.com/cybersemics/em/blob/main/src/components/DragAndDropToolbarButton.tsx) - Defines `canDrag`, `beginDrag`, `endDrag`, `canDrop` and `drop` for dragging or dropping a toolbar button when customizing the toolbar.
+
+https://github.com/cybersemics/em/assets/750276/4950d843-1a12-4647-a511-5625def7311c
+
+## Thoughts
+
+[DragAndDropThought](https://github.com/cybersemics/em/blob/main/src/components/DragAndDropThought.tsx) - Defines `canDrag`, `beginDrag`, `endDrag`, `canDrop` and `drop` for dragging or dropping a thought. Used by the `Thought` component so that every thought can be dragged, and every thought can serve as a drop target (inserted before, i.e. as the previous sibling).
+
+https://github.com/cybersemics/em/assets/750276/2d6c967c-8cb6-484e-ad66-9cc50cfdd35d
+
+[DropEmpty](https://github.com/cybersemics/em/blob/main/src/components/DropEmpty.tsx) - Allows a thought to be dropped as a subthought of a thought that is empty, i.e. a leaf.
+
+https://github.com/cybersemics/em/assets/750276/93ff603d-31fa-409c-baa4-5c6dabe5887c
+
+[DropEnd](https://github.com/cybersemics/em/blob/main/src/components/DropEnd.tsx) - Allows a thought to be dropped at the end of a list of subthoughts.
+
+https://github.com/cybersemics/em/assets/750276/4f2049b3-1599-4ada-a203-c7ebb0941240
+
+[DropBefore](https://github.com/cybersemics/em/blob/main/src/components/DropBefore.tsx) - Allows a thought to be dropped after an ancestor when there is a steep "cliff". The number of `DropBefore` components that are rendered is equal to the height of the cliff, i.e. the difference in depths between two thoughts rendered next to each other. For example, if `a/b/c/d` is followed by `e`, then three `DropBefore` components will be rendered to allow a thought to be dropped after `a`, `a/b`, or `a/b/c`.
+
+https://github.com/cybersemics/em/assets/750276/5127e543-26d7-434e-8166-d6f26e4424e1
+
+[Favorites](https://github.com/cybersemics/em/blob/main/src/components/Favorites.tsx) (also contains a drop target) - Defines `canDrag`, `beginDrag`, `endDrag`, `canDrop` and `drop` for dragging or dropping a thought within the favorites panel.
+
+https://github.com/cybersemics/em/assets/750276/6f631b27-738b-4716-8bb0-8f73bcd23836
+
+## Quick drops
+
+These drop targets slide out from the right side of the screen as soon as a drag begins, providing an alternative means of executing a command on a thought.
+
+[QuickDropIcon](https://github.com/cybersemics/em/blob/main/src/components/QuickDropIcon.tsx) 
+
+https://github.com/cybersemics/em/assets/750276/0f94caa1-db57-4d2b-b732-4a96d2779cd3
+
+- [DeleteDrop](https://github.com/cybersemics/em/blob/main/src/components/DeleteDrop.tsx) 
+- [CopyOneDrop](https://github.com/cybersemics/em/blob/main/src/components/CopyOneDrop.tsx) 
+- [ExportDrop](https://github.com/cybersemics/em/blob/main/src/components/ExportDrop.tsx) 
+
+## Drag-and-drop helper components
+
+[DragAndDropContext](https://github.com/cybersemics/em/blob/main/src/components/DragAndDropContext.tsx) - Provide drag-and-drop context to the entire component hierarchy.
+
+[DragOnly](https://github.com/cybersemics/em/blob/main/src/components/DragOnly.tsx) - A container fragment that only renders its children when `state.dragInProgress` is true. Strictly performance related. Useful for short circuiting child components with expensive selectors.
+
+[DropHover](https://github.com/cybersemics/em/blob/main/src/components/DropHover.tsx) - Renders a blue bar at the insertion point when a valid drop target is being hovered over.
+
+[DragAndDropSubthoughts](https://github.com/cybersemics/em/blob/main/src/components/DragAndDropSubthoughts.tsx) - Defines `canDrop` and `drop` for dropping a thought as a subthought (i.e. child). Used by `DropEmpty` and `DropEnd` since they both involve dropping a thought as a subthought.
