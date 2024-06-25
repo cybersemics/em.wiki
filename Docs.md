@@ -481,7 +481,7 @@ Many DropEnd components can be rendered consecutively when there is a cliff, i.e
 
 https://github.com/cybersemics/em/assets/750276/5127e543-26d7-434e-8166-d6f26e4424e1
 
-[DropUncle](https://github.com/cybersemics/em/blob/main/src/components/DropUncle.tsx) - Allows a thought to be dropped before the next hidden parent.
+[DropUncle](https://github.com/cybersemics/em/blob/main/src/components/DropUncle.tsx) - Allows a thought to be dropped before the next hidden uncle. For example, in the video below, the thought `c` is dragged onto a `DropUncle` drop target that allows the user to drop the thought before the next hidden uncle `e` (after the hidden parent `a`).
 
 https://github.com/cybersemics/em/assets/750276/4f6b0fec-c230-46a1-acfa-40932160ac62
 
