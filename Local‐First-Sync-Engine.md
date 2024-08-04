@@ -1,0 +1,149 @@
+**em** is designed to be *local-first*, allowing the user to work fully offline without giving up collaborative editing and multi-device use. As it turns out, this is a harder problem than one might expect! After failed attempts with Firebase and YJS, it's time to take a step back and evaluate the available options based on lessons learned and a clarification of requirements. There have been fundamental advancements in CRDT and related technology since 2018, when the project started. A [new movement](https://localfirstweb.dev/) has been catalyzed to solve the challenges of local-first.
+
+This document describes the requirements for local-first functionality in **em**, and contains notes on several existing local-first sync engines. The goal is to identify the sync engine that can best support the desired functionality.
+
+# Background
+
+Read an introduction to the philosophy of [local-first software](https://www.inkandswitch.com/local-first/).
+
+Additional resources:
+
+- https://localfirstweb.dev/
+- https://electric-sql.com/docs/reference/alternatives
+- https://rxdb.info/alternatives.html
+
+# Requirements
+
+1. Replication
+    - Full replica on every device (not just a cache).
+    - Partial replication: Share a subtree.
+    - Replication progress: Provide user with % completed.
+2. Consistency
+    - Maintain the same data across clients (eventual consistency).
+    - Update multiple docs atomically (transactions), or have a way to repair the tree if it becomes invalid.
+    - Conflict resolution: Unobtrusively handle conflicts if two nodes are edited concurrently.
+3. Validity
+    - Prevent subtrees becoming orphaned and inaccessible from the root node.
+    - Prevent cycles.
+    - e.g.
+        - Deleted parent
+            - Client A: Adds `y` as a child of `x`
+            - Client B: Deletes `x`
+            - When synced, either `x` needs to be undeleted, or `y` needs to be moved to a new parent
+        - Merging children
+            - Client A: Adds child `a` to `x`
+            - Client B: Adds child `b` into `x`
+            - When synced, parent `x` needs to contain both `a` and `b`
+        - Divergent move
+            - Client A moves `x` into `a`
+                - `x.parentId = a`
+                - `a.children = [x, ...]`
+            - Client B moves `x` into `b`
+                - `x.parentId = b`
+                - `b.children = [x, ...]`
+            - Either operation is valid, *as long as the parentId and children remain consistent*.
+            - `x` should *not* end up in both `a` and `b`'s children.
+            - If `x` ends up in `a`, then `x.parentId = a`.
+            - If `x` ends up in `b`, then `x.parentId = b`.
+
+4. Efficiency
+    - getById
+        - Efficiently access a document by id.
+    - getByProp
+        - Efficiently access a document by an indexed property.
+    - delete
+        - Efficiently delete a large subtree.
+    - import
+        - Efficiently import 100k+ nodes.
+    - replicate
+        - Efficiently replicate 100k+ nodes to a new device.
+5. Reactive
+    - Subscribe to remote changes over websocket
+6. Offline storage
+    - Web: IndexedDB
+    - Mobile: SQLite (capacitor app)
+7. Auth
+    - Per document permissions
+8. Full text search
+
+# Sync Engines
+
+- Ditto
+    - Control replication with queries
+    - No built-in synced event or progress %
+- DXOS
+- ElectricSQL
+    - **Basically deprecated as they transition to electric-next**
+    - Sync required before query
+        - *Once the initial data has synced, queries can run against it.*
+        - But shapes can be subscribed and unsubscribed on the fly.
+    - Dynamic partial replication
+        - *There is no support for where clauses to filter the initial target rows or select clauses to filter the include tree. As a result, current calls to db.tablename.sync({...}) will "over sync" additional data onto the device.*
+            - https://electric-sql.com/docs/reference/roadmap#shapes
+    - Capacity
+        - *thousands of rows are definitely viable, and we have that working with our own internal development tests. Hundreds of thousands or millions may cause issues right now, but are something we do want to support.*
+            - https://news.ycombinator.com/item?id=37584555
+    - Size
+        - ~1.1MB WASM Download
+            - https://news.ycombinator.com/item?id=37584522
+            - Faster than 1MB JS since no parsing
+- Fireproof
+- Jazz
+- Liveblocks
+- Partykit
+- PowerSync
+    - **Partial replication provided at compile-time on the server**
+        - But can a change be requested by the client?
+    - Partial replication
+        - Sync buckets
+    - E2E Encryption
+        - *For end-to-end encryption, the encrypted data can be synced using PowerSync. The data can then either be encrypted and decrypted directly in memory by the application, or a separate local-only table can be used to persist the decrypted data — allowing querying the data directly.*
+- RxDB
+    - No transactions
+    - Conflict resolution through revisions
+    - SQLite plugin
+- SyncProxy
+- Tinybase
+- Triplit
+- WatermelonDB
+
+## ❌
+
+- Evolu
+    - **Too alpha**
+- Gun.js
+    - **No full replica**
+        - *The local instance only replicates the parts of the graph that you’ve accessed, so when you’re offline you can only read things you’ve already read. But you can update & add things without limit.*
+            - Jared Forsyth
+            - https://jaredforsyth.com/posts/local-first-database-gun-js/
+    - **Known syncing issues**
+    - **Known codebase quality issues**
+- Instant
+    - **No full replica**
+    - **More offline-cached than offline-first**
+- levelgraph
+    - *Levelgraph itself does not support replication in any way, as that is not part of the scope of the library (triple storage and queries).*
+        - https://github.com/levelgraph/levelgraph/issues/195#issuecomment-997205147
+- Loro
+    - **Entire Doc loaded into memory**
+    - For applications requiring directory-like data manipulation, Loro utilizes the algorithm fro*m A Highly-Available Move Operation for Replicated Trees*, simplifying moving and reorganizing hierarchical data structures.
+    - Alpha software
+    - Similar to YJS
+- Replicache
+    - **To be replaced by ZeroSync, which is cache-based**
+    - Downloads everything
+- SurrealDB
+    - **Not offline-first**
+        - https://github.com/orgs/surrealdb/discussions/107
+        - As of 2024
+    - surrealdb.wasm
+    - Replication bridge?
+        - Need conflict resolution
+- Verdant
+    - **No partial replication**
+    - **Too alpha**
+    - **No encryption**
+- YJS
+    - **Entire DB loaded into memory**
+- ZeroSync
+    - **No full replica (cache-based)**
