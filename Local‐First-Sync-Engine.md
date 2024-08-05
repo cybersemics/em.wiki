@@ -1,78 +1,129 @@
-**em** is designed to be *local-first*, allowing the user to work fully offline without giving up collaborative editing and multi-device use. As it turns out, this is a harder problem than one might expect! After failed attempts with Firebase and YJS, it's time to take a step back and evaluate the available options based on lessons learned and a clarification of requirements. There have been fundamental advancements in CRDT and related technology since 2018, when the project started. A [new movement](https://localfirstweb.dev/) has been catalyzed to solve the challenges of local-first.
+**em** is designed to be *local-first*, allowing the user to work fully offline, without giving up collaborative editing and multi-device use when they are online. As it turns out, this is a harder problem than one might expect! After failed attempts with Firebase and YJS, it's time to take a step back and evaluate the available options based on lessons learned and a clarification of requirements. There have been fundamental advancements in CRDT and related technology since 2018, when the project started. A [new movement](https://localfirstweb.dev/) has been catalyzed to solve the challenges of local-first.
 
-This document describes the requirements for local-first functionality in **em**, and contains notes on several existing local-first sync engines. The goal is to identify the sync engine that can best support the desired functionality.
+This document describes the requirements for local-first functionality in **em**, and contains notes on several existing local-first sync engines. The goal is to identify the sync engine that can best support the desired functionality, and craft a plan to implement it.
 
 # Background
 
 Read an introduction to the philosophy of [local-first software](https://www.inkandswitch.com/local-first/).
 
-Additional resources:
-
-- https://localfirstweb.dev/
-- https://electric-sql.com/docs/reference/alternatives
-- https://rxdb.info/alternatives.html
-
 # Requirements
 
-1. Replication
-    - Full replica on every device (not just a cache).
-    - Partial replication: Share a subtree.
-    - Replication progress: Provide user with % completed.
-2. Consistency
-    - Maintain the same data across clients (eventual consistency).
-    - Update multiple docs atomically (transactions), or have a way to repair the tree if it becomes invalid.
-    - Conflict resolution: Unobtrusively handle conflicts if two nodes are edited concurrently.
-3. Validity
-    - Prevent subtrees becoming orphaned and inaccessible from the root node.
-    - Prevent cycles.
-    - e.g.
-        - Deleted parent
-            - Client A: Adds `y` as a child of `x`
-            - Client B: Deletes `x`
-            - When synced, either `x` needs to be undeleted, or `y` needs to be moved to a new parent
-        - Merging children
-            - Client A: Adds child `a` to `x`
-            - Client B: Adds child `b` into `x`
-            - When synced, parent `x` needs to contain both `a` and `b`
-        - Divergent move
-            - Client A moves `x` into `a`
-                - `x.parentId = a`
-                - `a.children = [x, ...]`
-            - Client B moves `x` into `b`
-                - `x.parentId = b`
-                - `b.children = [x, ...]`
-            - Either operation is valid, *as long as the parentId and children remain consistent*.
-            - `x` should *not* end up in both `a` and `b`'s children.
-            - If `x` ends up in `a`, then `x.parentId = a`.
-            - If `x` ends up in `b`, then `x.parentId = b`.
+### 1. Replication
 
-4. Efficiency
-    - getById
-        - Efficiently access a document by id.
-    - getByProp
-        - Efficiently access a document by an indexed property.
-    - delete
-        - Efficiently delete a large subtree.
-    - import
-        - Efficiently import 100k+ nodes.
-    - replicate
-        - Efficiently replicate 100k+ nodes to a new device.
-5. Reactive
-    - Subscribe to remote changes over websocket
-6. Offline storage
-    - Web: IndexedDB
-    - Mobile: SQLite (capacitor app)
-7. Auth
-    - Per document permissions
-8. Full text search
+- Full replica on every device
+    - Not just a cache.
+- Partial replication
+    - Share a subtree for collaborative editing.
+- Replication progress
+    - Provide user with % completed.
+
+### 2. Consistency
+
+- Maintain the same data across clients (eventual consistency).
+- Update multiple docs atomically (transactions).
+   - Or have a way to repair the tree if some updates fail.
+- Conflict resolution: Unobtrusively handle conflicts if two nodes are edited concurrently.
+
+### 3. Validity
+
+- Maintain doubly linked parent-child connection.
+- Enforce one parent per node.
+- Prevent subtrees becoming orphaned and inaccessible from the root node.
+- Prevent cycles.
+
+#### Examples
+
+##### Deleted parent
+
+- Client A: Adds `y` as a child of `x`
+- Client B: Deletes `x`
+- When synced, either `x` needs to be undeleted, or `y` needs to be moved to a new parent
+
+##### Merging children
+
+- Client A: Adds child `a` to `x`
+- Client B: Adds child `b` into `x`
+- When synced, parent `x` needs to contain both `a` and `b`
+
+##### Divergent move
+
+- Client A moves `x` into `a`
+    - `x.parentId = a`
+    - `a.children = [x, ...]`
+- Client B moves `x` into `b`
+    - `x.parentId = b`
+    - `b.children = [x, ...]`
+- Either operation is valid, *as long as the parentId and children remain consistent*.
+- `x` should *not* end up in both `a` and `b`'s children.
+- If `x` ends up in `a`, then `x.parentId = a`.
+- If `x` ends up in `b`, then `x.parentId = b`.
+
+### 4. Efficiency
+
+- getById
+    - Efficiently access a document by id.
+- getByProp
+    - Efficiently access a document by an indexed property.
+- delete
+    - Efficiently delete a large subtree.
+- import
+    - Efficiently import 100k+ nodes.
+- replicate
+    - Efficiently replicate 100k+ nodes to a new device.
+
+### 5. Reactive
+
+- Subscribe to remote changes over websocket
+
+### 6. Offline storage
+- Web: IndexedDB
+- Mobile: SQLite (capacitor app)
+
+### 7. Auth
+- Per document permissions
+
+### 8. Full text search
 
 # Sync Engines
 
-- Ditto
-    - Control replication with queries
-    - No built-in synced event or progress %
-- DXOS
-- ElectricSQL
+Some handy lists of sync engines:
+
+- https://electric-sql.com/docs/reference/alternatives
+- https://rxdb.info/alternatives.html
+
+## Under consideration
+
+These sync engines are active candidates for use in **em**. Some of them have not been researched at all.
+
+- [Ditto](https://ditto.live/)
+    - Control replication with queries.
+    - No built-in synced event or progress percentage.
+- [DXOS](https://dxos.org/)
+- [Electric-next](https://next.electric-sql.com/)
+- [Fireproof](https://fireproof.storage/)
+- [Jazz](https://jazz.tools/)
+- [Liveblocks](https://liveblocks.io/)
+- [Partykit](https://www.partykit.io/)
+- [PowerSync](https://www.powersync.com/)
+    - **Partial replication provided at compile-time on the server**
+    - Partial replication
+        - Sync buckets
+    - E2E Encryption
+        - *For end-to-end encryption, the encrypted data can be synced using PowerSync. The data can then either be encrypted and decrypted directly in memory by the application, or a separate local-only table can be used to persist the decrypted data — allowing querying the data directly.*
+- [RxDB](https://rxdb.info/)
+    - No transactions
+    - Conflict resolution through revisions
+    - SQLite plugin
+- [SyncProxy](https://www.syncproxy.com/)
+- [Tinybase](https://tinybase.org/)
+- [Triplit](https://www.triplit.dev/)
+- [WatermelonDB](https://watermelondb.dev/)
+
+## ✗ Not under consideration
+
+These sync engines have been considered and ruled out for reasons described below.
+
+- [ElectricSQL](https://electric-sql.com/)
     - **Basically deprecated as they transition to electric-next**
     - Sync required before query
         - *Once the initial data has synced, queries can run against it.*
@@ -87,63 +138,42 @@ Additional resources:
         - ~1.1MB WASM Download
             - https://news.ycombinator.com/item?id=37584522
             - Faster than 1MB JS since no parsing
-- Fireproof
-- Jazz
-- Liveblocks
-- Partykit
-- PowerSync
-    - **Partial replication provided at compile-time on the server**
-        - But can a change be requested by the client?
-    - Partial replication
-        - Sync buckets
-    - E2E Encryption
-        - *For end-to-end encryption, the encrypted data can be synced using PowerSync. The data can then either be encrypted and decrypted directly in memory by the application, or a separate local-only table can be used to persist the decrypted data — allowing querying the data directly.*
-- RxDB
-    - No transactions
-    - Conflict resolution through revisions
-    - SQLite plugin
-- SyncProxy
-- Tinybase
-- Triplit
-- WatermelonDB
-
-## ❌
-
-- Evolu
+- [Evolu](https://www.evolu.dev/)
     - **Too alpha**
-- Gun.js
+- [Gun.js](https://gun.eco/)
     - **No full replica**
         - *The local instance only replicates the parts of the graph that you’ve accessed, so when you’re offline you can only read things you’ve already read. But you can update & add things without limit.*
             - Jared Forsyth
             - https://jaredforsyth.com/posts/local-first-database-gun-js/
     - **Known syncing issues**
     - **Known codebase quality issues**
-- Instant
+- [Instant](https://www.instantdb.com/)
     - **No full replica**
     - **More offline-cached than offline-first**
-- levelgraph
+- [Levelgraph](https://github.com/levelgraph/levelgraph)
+    - **No replication**
     - *Levelgraph itself does not support replication in any way, as that is not part of the scope of the library (triple storage and queries).*
-        - https://github.com/levelgraph/levelgraph/issues/195#issuecomment-997205147
-- Loro
+    - https://github.com/levelgraph/levelgraph/issues/195#issuecomment-997205147
+- [Loro](https://loro.dev/)
     - **Entire Doc loaded into memory**
     - For applications requiring directory-like data manipulation, Loro utilizes the algorithm fro*m A Highly-Available Move Operation for Replicated Trees*, simplifying moving and reorganizing hierarchical data structures.
     - Alpha software
     - Similar to YJS
-- Replicache
+- [Replicache](https://replicache.dev/)
     - **To be replaced by ZeroSync, which is cache-based**
     - Downloads everything
-- SurrealDB
+- [SurrealDB](https://surrealdb.com/)
     - **Not offline-first**
         - https://github.com/orgs/surrealdb/discussions/107
         - As of 2024
     - surrealdb.wasm
     - Replication bridge?
         - Need conflict resolution
-- Verdant
+- [Verdant](https://verdant.dev/)
     - **No partial replication**
     - **Too alpha**
     - **No encryption**
-- YJS
+- [YJS](https://yjs.dev/)
     - **Entire DB loaded into memory**
-- ZeroSync
+- [ZeroSync](https://zerosync.dev/)
     - **No full replica (cache-based)**
