@@ -70,6 +70,8 @@ Read an introduction to the philosophy of [local-first software](https://www.ink
     - Efficiently import 100k+ nodes.
 - replicate
     - Efficiently replicate 100k+ nodes to a new device.
+- longevity
+    - Should not slow down after 1M+ operations
 
 ### 5. Reactive
 
