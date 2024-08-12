@@ -97,6 +97,9 @@ Some handy lists of sync engines:
 
 These sync engines are active candidates for use in **em**. Some of them have not been researched at all.
 
+- [CozoDB](https://www.cozodb.org/)
+    - Graph db
+    - Embeddable
 - [Ditto](https://ditto.live/)
     - Control replication with queries.
     - No built-in synced event or progress percentage.
