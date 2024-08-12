@@ -93,7 +93,7 @@ Some handy lists of sync engines:
 - https://electric-sql.com/docs/reference/alternatives
 - https://rxdb.info/alternatives.html
 
-## Under consideration
+## ✓ Yes/Maybe
 
 These sync engines are active candidates for use in **em**. Some of them have not been researched at all.
 
@@ -121,10 +121,12 @@ These sync engines are active candidates for use in **em**. Some of them have no
 - [Triplit](https://www.triplit.dev/)
 - [WatermelonDB](https://watermelondb.dev/)
 
-## ✗ Not under consideration
+## ✗ No
 
 These sync engines have been considered and ruled out for reasons described below.
 
+- [BlockSuite](https://blocksuite.io)
+    - **Built on YJS**
 - [ElectricSQL](https://electric-sql.com/)
     - **Basically deprecated as they transition to electric-next**
     - Sync required before query
