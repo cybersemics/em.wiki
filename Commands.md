@@ -4,11 +4,15 @@ Move the cursor up a level.
 
 <kbd>Escape</kbd>
 
-## Cursor Next Thought
+https://github.com/user-attachments/assets/ab558971-0839-4a46-a421-e074509795f0
+
+## Next Thought
 
 Move the cursor to the next thought, skipping expanded children.
 
 <kbd>Command + ↓</kbd>
+
+https://github.com/user-attachments/assets/d6e73a0c-21e9-4677-94d8-2c98b60c501a
 
 ## Previous Thought
 
@@ -16,17 +20,23 @@ Move the cursor to the previous thought.
 
 <kbd>Command + ↑</kbd>
 
+https://github.com/user-attachments/assets/425a64ce-6634-465e-ab5b-c7562fd11c40
+
 ## Jump Back
 
 Move the cursor to the last thought that was edited.
 
 <kbd>Command + j
 
+https://github.com/user-attachments/assets/8ed929ad-e8cb-4843-9f8d-3b8581bceeb1
+
 ## Jump Forward
 
 Move the cursor to the next edit point. Reverses jump back.
 
 <kbd>Command + Shift + J</kbd>
+
+https://github.com/user-attachments/assets/6c294b5d-0a02-4298-9069-9471cc52667d
 
 ## Move Cursor Backward
 
@@ -46,11 +56,15 @@ Opens the command palette where commands can be executed by name.
 
 <kbd>Command + p</kbd>
 
+https://github.com/user-attachments/assets/5466ad2a-6b7c-4869-a23c-03d9d752dc9b
+
 ## Help
 
 Opens the Help manual, which contains the tutorials and a list of all keyboard shortcuts.
 
 <kbd>Command + /</kbd>
+
+https://github.com/user-attachments/assets/39430230-e460-4644-82fc-fb4b4c0efcf7
 
 ## Home
 
@@ -58,16 +72,23 @@ Navigate to Home.
 
 <kbd>Command + Option + h</kbd>
 
+https://github.com/user-attachments/assets/f9d81d8f-f03e-45d3-850e-55f9f4b56a0d
+
 ## Search
 
 Open the Search input. Use the same shortcut to close.
 
 <kbd>Command + Option + f</kbd>
 
-## Create a shiny new thought.
+https://github.com/user-attachments/assets/682334ea-823e-497b-818f-584639a5db5b
 
+## New Thought
+
+Create a shiny new thought.
 
 <kbd>Enter</kbd>
+
+https://github.com/user-attachments/assets/a45722e9-efad-421c-80fd-bb71e65398fb
 
 ## New Thought (above)
 
@@ -75,11 +96,15 @@ Create a new thought immediately above the current thought.
 
 <kbd>Shift + Enter</kbd>
 
+https://github.com/user-attachments/assets/bbeb1798-468d-49a9-b9de-de5bcf7d52de
+
 ## New Subthought
 
 Create a new subthought in the current thought. Adds it to the bottom of any existing subthoughts.
 
 <kbd>Command + Enter</kbd>
+
+https://github.com/user-attachments/assets/616a632b-00a2-430d-a0c1-69977fc6b1a2
 
 ## New Subthought (above)
 
@@ -87,11 +112,15 @@ Create a new subthought in the current thought. Add it to the top of any existin
 
 <kbd>Command + Shift + Enter</kbd>
 
+https://github.com/user-attachments/assets/8fbe2754-dcff-4874-803d-149352585986
+
 ## New Subthought (next)
 
 Add a new thought one level up. Same as creating a new thought and then outdenting it.
 
 <kbd>Command + Option + Enter</kbd>
+
+https://github.com/user-attachments/assets/e7077d5d-2387-48b5-8a60-c944d38889ec
 
 ## 19. Subcategorize
 
@@ -99,17 +128,23 @@ Move the current thought into a new, empty thought at the same level.
 
 <kbd>Command + Option + o</kbd>
 
+https://github.com/user-attachments/assets/4255766e-8c9d-4cdf-a140-573ab82399ae
+
 ## 20. Subcategorize All
 
 Move all thoughts at the current level into a new, empty thought.
 
 <kbd>Command + Option + a</kbd>
 
+https://github.com/user-attachments/assets/f1277eb6-a70b-42a9-906c-fe6f46714835
+
 ## Extract
 
 Extract selected part of a thought as its child
 
 <kbd>Command + Control + e</kbd>
+
+https://github.com/user-attachments/assets/e415abf1-6c1e-4ffd-b7aa-0fdf372effbc
 
 ## Generate Thought
 
@@ -123,11 +158,15 @@ Say goodbye to the current thought. Hit undo if you are not ready to part ways.
 
 <kbd>Command + Shift + Backspace</kbd>
 
+https://github.com/user-attachments/assets/34a928f4-bcac-49bd-b417-bbd1e4a4c1ef
+
 ## Archive
 
 Move the thought to a hidden archive. It can be recovered or viewed by toggling hidden thoughts.
 
 <kbd>Command + Option + Shift + Backspace</kbd>
+
+https://github.com/user-attachments/assets/4818bbbd-6df5-44a1-843d-658252ebb822
 
 ## Collapse
 
@@ -135,15 +174,21 @@ Deletes the current thought and moves all its subthoughts up a level.
 
 <kbd>Command + Option + c</kbd>
 
+https://github.com/user-attachments/assets/a0da2b2a-925e-4f6a-9924-3bba37b7feb2
+
 ## Clear Thought
 
 Clear the text of the current thought. A quick recovery after you have changed your mind.
 
 <kbd>Command + Option + Shift + C</kbd>
 
+https://github.com/user-attachments/assets/95f037cc-cf88-4392-98fb-4d79cdae4fba
+
 ## Bump Thought Down
 
 Bump the current thought down one level and replace it with a new, empty thought.
+
+https://github.com/user-attachments/assets/838c3546-4aa0-4256-af89-621356b455ad
 
 <kbd>Command + Option + d</kbd>
 
@@ -153,17 +198,23 @@ Move the current thought down.
 
 <kbd>Command + Shift + ↓</kbd>
 
+https://github.com/user-attachments/assets/600d6d58-a481-4a8e-91a5-60d8a91c3a19
+
 ## Move Thought Up
 
 Move the current thought up.
 
 <kbd>Command + Shift + ↑</kbd>
 
+https://github.com/user-attachments/assets/74dc6532-f7aa-42a3-acaa-9621fbaf4dd8
+
 ## Join Thoughts
 
 Join all siblings and merge their children.
 
 <kbd>Option + Shift + I</kbd>
+
+https://github.com/user-attachments/assets/1f7a91e0-4dd5-4054-b463-9e3b724a8d57
 
 ## 22. Split Sentences
 
