@@ -226,6 +226,10 @@ Splits multiple sentences in a single thought into separate thoughts.
 
 <kbd>Command + Shift + S</kbd>
 
+*Note: There is a known bug where the height of the first thought is incorrect after Split Sentences.*
+
+https://github.com/user-attachments/assets/690450bb-30a2-4858-aa44-132a38498ebb
+
 ## 12. Bold
 
 Bolds the a thought or selected text.
@@ -258,9 +262,15 @@ Add a small note beneath a thought. Cute!
 
 ## Convert to Note
 
+<kbd>Option + Shift + N</kbd>
+
 Convert a thought to a note.
 
-<kbd>Option + Shift + N</kbd>
+https://github.com/user-attachments/assets/60f34371-9fac-4394-a4fd-6f9ccd0f363d
+
+When activated on a thought that already has a note, converts the note to a thought instead.
+
+https://github.com/user-attachments/assets/f25656ff-c347-4543-9da6-f47a46c656ef
 
 ## 17. Context View
 
@@ -268,11 +278,15 @@ Opens the context view of the current thought. The context view shows all contex
 
 <kbd>Option + Shift + S</kbd>
 
+https://github.com/user-attachments/assets/3592bcca-031d-40a0-b463-3424712e59d1
+
 ## Prose View
 
 Display subthoughts of the current thought as indented paragraphs.
 
 <kbd>Option + Shift + P</kbd>
+
+*Not implemented*
 
 ## 9. Table View
 
@@ -280,11 +294,15 @@ Display the current thought as a table, where each subthought is a separate colu
 
 <kbd>Option + Shift + T</kbd>
 
+https://github.com/user-attachments/assets/accb2319-5926-4fe3-856b-cb4da3c218ab
+
 ## 10. Sort
 
 Change the sorting option for the current context. Rotates through manual, alphabetical, and reverse alphabetical.
 
 <kbd>Command + Option + s</kbd>
+
+https://github.com/user-attachments/assets/00a3c72f-2947-478a-a515-db8e5892c434
 
 ## Normal Text
 
