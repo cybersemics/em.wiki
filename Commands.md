@@ -38,17 +38,21 @@ Move the cursor to the next edit point. Reverses jump back.
 
 https://github.com/user-attachments/assets/6c294b5d-0a02-4298-9069-9471cc52667d
 
-## Move Cursor Backward
+## Indent
 
-Move the current thought to the next sibling of its context or to previous column in table view.
+Move a thought down a level, i.e. increase its indentation level.
+
+<kbd>Tab</kbd>
+
+https://github.com/user-attachments/assets/85c8e16a-4861-4002-8c49-2b6fc69e284c
+
+## Outdent
+
+Move a thought up a level, i.e. decrease its indentation level.
 
 <kbd>Shift + Tab</kbd>
 
-## Move Cursor Forward
-
-Move the current thought to the end of the previous thought or to next column in table view.
-
-<kbd>Tab</kbd>
+https://github.com/user-attachments/assets/39bf1ddd-d780-4a4c-8256-1ee7dbfb4311
 
 ## Command Palette
 
