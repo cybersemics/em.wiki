@@ -346,11 +346,15 @@ Pins open a thought so its subthoughts are always visible.
 
 <kbd>Command + Option + p</kbd>
 
+https://github.com/user-attachments/assets/464834b6-2d7a-453c-afcf-f821b620db55
+
 ## 8. Pin Subthoughts
 
 Pins open the current thought's subthoughts.
 
 <kbd>Command + Shift + P</kbd>
+
+https://github.com/user-attachments/assets/db31b678-1e84-48c8-b4bf-0ce70a9b96c7
 
 ## 11. Mark as done
 
@@ -358,8 +362,12 @@ Crosses out a thought to mark it as completed.
 
 <kbd>Option + Shift + Enter</kbd>
 
+https://github.com/user-attachments/assets/a1fe2f29-29b4-44c8-b687-8e40ae680aad
+
 ## 23. Show Hidden Thoughts
 
 Show all hidden thoughts.
 
 <kbd>Option + Shift + H</kbd>
+
+https://github.com/user-attachments/assets/43886846-cc85-4ac2-9f1a-02add856ef24
