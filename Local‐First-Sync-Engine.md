@@ -36,16 +36,16 @@ Read an introduction to the philosophy of [local-first software](https://www.ink
 
 ##### Merged children
 
-- Client A: Adds child `a` to `x`
-- Client B: Adds child `b` into `x`
-- When synced, parent `x` needs to contain both `a` and `b`
+- Client A: Adds child `a` to `x`.
+- Client B: Adds child `b` into `x`.
+- When synced, parent `x` needs to contain both `a` and `b`.
 
 ##### Divergent move
 
-- Client A moves `x` into `a`
+- Client A moves `x` into `a`.
     - `x.parentId = a`
     - `a.children = [x, ...]`
-- Client B moves `x` into `b`
+- Client B moves `x` into `b`.
     - `x.parentId = b`
     - `b.children = [x, ...]`
 - Either operation is valid, *as long as the parentId and children remain consistent*.
@@ -55,9 +55,9 @@ Read an introduction to the philosophy of [local-first software](https://www.ink
 
 ##### Deleted parent
 
-- Client A: Adds `y` as a child of `x`
-- Client B: Deletes `x`
-- When synced, `x` must be restored
+- Client A: Adds `y` as a child of `x`.
+- Client B: Deletes `x`.
+- When synced, `x` must be restored, otherwise `y` will be orphaned.
 
 ### 4. Efficiency
 
