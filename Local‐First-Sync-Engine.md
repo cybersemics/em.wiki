@@ -30,7 +30,7 @@ Read an introduction to the philosophy of [local-first software](https://www.ink
 - One parent per node.
 - No cycles.
 - Prevent subtrees becoming orphaned and inaccessible from the root node.
-- Preserve ancestors (See: [Deleted parent](https://github.com/cybersemics/em/wiki/Local%E2%80%90First-Sync-Engine/#deleted-parent) example below)
+- Preserve ancestors (See: [Deleted parent](#deleted-parent) example below)
 
 #### Examples
 
@@ -57,7 +57,7 @@ Read an introduction to the philosophy of [local-first software](https://www.ink
 
 - Client A: Adds `y` as a child of `x`
 - Client B: Deletes `x`
-- When synced, either `x` needs to be undeleted, or `y` needs to be moved to a new parent
+- When synced, `x` must be restored
 
 ### 4. Efficiency
 
