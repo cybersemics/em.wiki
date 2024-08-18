@@ -27,19 +27,14 @@ Read an introduction to the philosophy of [local-first software](https://www.ink
 ### 3. Validity
 
 - Maintain doubly linked parent-child connection.
-- Enforce one parent per node.
+- One parent per node.
+- No cycles.
 - Prevent subtrees becoming orphaned and inaccessible from the root node.
-- Prevent cycles.
+- Preserve ancestors (See: [Deleted parent](https://github.com/cybersemics/em/wiki/Local%E2%80%90First-Sync-Engine/#deleted-parent) example below)
 
 #### Examples
 
-##### Deleted parent
-
-- Client A: Adds `y` as a child of `x`
-- Client B: Deletes `x`
-- When synced, either `x` needs to be undeleted, or `y` needs to be moved to a new parent
-
-##### Merging children
+##### Merged children
 
 - Client A: Adds child `a` to `x`
 - Client B: Adds child `b` into `x`
@@ -57,6 +52,12 @@ Read an introduction to the philosophy of [local-first software](https://www.ink
 - `x` should *not* end up in both `a` and `b`'s children.
 - If `x` ends up in `a`, then `x.parentId = a`.
 - If `x` ends up in `b`, then `x.parentId = b`.
+
+##### Deleted parent
+
+- Client A: Adds `y` as a child of `x`
+- Client B: Deletes `x`
+- When synced, either `x` needs to be undeleted, or `y` needs to be moved to a new parent
 
 ### 4. Efficiency
 
