@@ -92,7 +92,7 @@ Open the Search input. Use the same shortcut to close.
 
 https://github.com/user-attachments/assets/682334ea-823e-497b-818f-584639a5db5b
 
-## New Thought
+## 3. New Thought
 
 Create a shiny new thought.
 
@@ -108,7 +108,7 @@ Create a new thought immediately above the current thought.
 
 https://github.com/user-attachments/assets/bbeb1798-468d-49a9-b9de-de5bcf7d52de
 
-## New Subthought
+## 4. New Subthought
 
 Create a new subthought in the current thought. Adds it to the bottom of any existing subthoughts.
 
