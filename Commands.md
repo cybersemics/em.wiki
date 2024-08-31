@@ -54,6 +54,12 @@ Move a thought up a level, i.e. decrease its indentation level.
 
 https://github.com/user-attachments/assets/39bf1ddd-d780-4a4c-8256-1ee7dbfb4311
 
+## Swap Parent
+
+Swap the current thought with its parent.
+
+https://github.com/user-attachments/assets/0ca1a77b-e174-4884-9606-739a94cde039
+
 ## Command Palette
 
 Opens the command palette where commands can be executed by name.
