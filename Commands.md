@@ -92,7 +92,7 @@ Open the Search input. Use the same shortcut to close.
 
 https://github.com/user-attachments/assets/682334ea-823e-497b-818f-584639a5db5b
 
-## 3. New Thought
+## New Thought
 
 Create a shiny new thought.
 
@@ -108,7 +108,7 @@ Create a new thought immediately above the current thought.
 
 https://github.com/user-attachments/assets/bbeb1798-468d-49a9-b9de-de5bcf7d52de
 
-## 4. New Subthought
+## New Subthought
 
 Create a new subthought in the current thought. Adds it to the bottom of any existing subthoughts.
 
@@ -132,7 +132,7 @@ Add a new thought one level up. Same as creating a new thought and then outdenti
 
 https://github.com/user-attachments/assets/e7077d5d-2387-48b5-8a60-c944d38889ec
 
-## 19. Subcategorize
+## Subcategorize
 
 Move the current thought into a new, empty thought at the same level.
 
@@ -140,7 +140,7 @@ Move the current thought into a new, empty thought at the same level.
 
 https://github.com/user-attachments/assets/4255766e-8c9d-4cdf-a140-573ab82399ae
 
-## 20. Subcategorize All
+## Subcategorize All
 
 Move all thoughts at the current level into a new, empty thought.
 
@@ -162,7 +162,7 @@ Generates a thought using AI.
 
 <kbd>Command + Option + g</kbd>
 
-## 21. Delete
+## Delete
 
 Say goodbye to the current thought. Hit undo if you are not ready to part ways.
 
@@ -226,7 +226,7 @@ Join all siblings and merge their children.
 
 https://github.com/user-attachments/assets/1f7a91e0-4dd5-4054-b463-9e3b724a8d57
 
-## 22. Split Sentences
+## Split Sentences
 
 Splits multiple sentences in a single thought into separate thoughts.
 
@@ -236,31 +236,31 @@ Splits multiple sentences in a single thought into separate thoughts.
 
 https://github.com/user-attachments/assets/690450bb-30a2-4858-aa44-132a38498ebb
 
-## 12. Bold
+## Bold
 
 Bolds the a thought or selected text.
 
 <kbd>Command + b</kbd>
 
-## 13. Italic
+## Italic
 
 Italicizes a thought or selected text.
 
 <kbd>Command + i</kbd>
 
-## 15. Strikethrough
+## Strikethrough
 
 Formats a thought or selected text with strikethrough.
 
 <kbd>Command + s</kbd>
 
-## 14. Underline
+## Underline
 
 Underlines a thought or selected text.
 
 <kbd>Command + u</kbd>
 
-## 18. Note
+## Note
 
 Add a small note beneath a thought. Cute!
 
@@ -278,7 +278,7 @@ When activated on a thought that already has a note, converts the note to a thou
 
 https://github.com/user-attachments/assets/f25656ff-c347-4543-9da6-f47a46c656ef
 
-## 17. Context View
+## Context View
 
 Opens the context view of the current thought. The context view shows all contexts throughout your thoughtspace in which the thought can be found. Use the same shortcut to close the context view.
 
@@ -294,7 +294,7 @@ Display subthoughts of the current thought as indented paragraphs.
 
 *Not implemented*
 
-## 9. Table View
+## Table View
 
 Display the current thought as a table, where each subthought is a separate column.
 
@@ -302,7 +302,7 @@ Display the current thought as a table, where each subthought is a separate colu
 
 https://github.com/user-attachments/assets/accb2319-5926-4fe3-856b-cb4da3c218ab
 
-## 10. Sort
+## Sort
 
 Change the sorting option for the current context. Rotates through manual, alphabetical, and reverse alphabetical.
 
@@ -346,7 +346,7 @@ Turns the thought into a small heading. Impressive that you read this far.
 
 <kbd>Command + Option + 5</kbd>
 
-## 7. Pin
+## Pin
 
 Pins open a thought so its subthoughts are always visible.
 
@@ -354,7 +354,7 @@ Pins open a thought so its subthoughts are always visible.
 
 https://github.com/user-attachments/assets/464834b6-2d7a-453c-afcf-f821b620db55
 
-## 8. Pin Subthoughts
+## Pin Subthoughts
 
 Pins open the current thought's subthoughts.
 
@@ -362,7 +362,7 @@ Pins open the current thought's subthoughts.
 
 https://github.com/user-attachments/assets/db31b678-1e84-48c8-b4bf-0ce70a9b96c7
 
-## 11. Mark as done
+## Mark as done
 
 Crosses out a thought to mark it as completed.
 
@@ -370,7 +370,7 @@ Crosses out a thought to mark it as completed.
 
 https://github.com/user-attachments/assets/a1fe2f29-29b4-44c8-b687-8e40ae680aad
 
-## 23. Show Hidden Thoughts
+## Show Hidden Thoughts
 
 Show all hidden thoughts.
 
