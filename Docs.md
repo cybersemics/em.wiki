@@ -511,6 +511,26 @@ Thoughts are rendered in two passes:
 - Next, the VirtualThought component measures each thought's height in a layout effect and passes it up to the `LayoutTree` via `onResize`. If any of the heights differ from their original estimate, a re-render is triggered.
 - The **second render** recalculates `treeThoughtsPositioned` with each thought's measured height. Any updates to thought y coordinates are smoothly animated into place via a CSS transition.
 
+# LayoutTree Documentation
+
+[In progress]
+
+```
+linearizeTree
+
+useSizeTracking ->
+  useSingleLineHeight
+  useTreeThoughtsPositioned
+  useAutofocusViewport <- useNavAndFooterHeight
+
+div - vertical (instant)
+  div - horizontal (slow)
+    for each node
+      div - absolutely positioned for animating across levels
+        VirtualThought
+        DropCliff
+```
+
 ## Table View
 
 The table view is rendered within the same algorithm, with some differences to how the x,y coordinates are calculated.
