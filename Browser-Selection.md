@@ -38,28 +38,30 @@ The following are important files in **em** with functionality related to the br
 
 ## asyncFocus.ts
 
+https://github.com/cybersemics/em/blob/main/src/device/asyncFocus.ts
+
+
 If there is no active selection, Mobile Safari will only allow programmatic selection within a click or touch event handler. Otherwise trying to focus or set the selection does nothing. To be able to set the selection in an asynchronous callback, you have to first set the selection to an arbitrary element in the initial click or touch handler. Then setting the selection will work. 
 
 Import and call `asyncFocus()` before a command is activated, inside a click or touch handler, then the next asynchronous focus will work (including `useEditMode`).
 
-https://github.com/cybersemics/em/blob/main/src/device/asyncFocus.ts
-
-
 ## clearSelection.ts
-
-This Redux middleware is responsible for clearing the browser selection when the cursor is null or on a divider.
 
 https://github.com/cybersemics/em/blob/main/src/redux-middleware/clearSelection.ts
 
+This Redux middleware is responsible for clearing the browser selection when the cursor is null or on a divider.
+
 ## selection.ts
 
-All direct access to `window.getSelection` and the native browser selection API functionality is contained in https://github.com/cybersemics/em/blob/main/src/device/selection.ts. This is encapsulated in order to create a clean API for selection manipulation, and keep browser-specific implementation details separated. There is a lint rule that is set up to prevent direct access to `window.getSelection` in the rest of the codebase. Please do not disable it.
+https://github.com/cybersemics/em/blob/main/src/device/selection.ts
+
+All direct access to `window.getSelection` and the native browser selection API functionality is contained in selection.ts. This is encapsulated in order to create a clean API for selection manipulation, and keep browser-specific implementation details separated. There is a lint rule that is set up to prevent direct access to `window.getSelection` in the rest of the codebase. Please do not disable it.
 
 Get to know the methods available in selection.ts, and feel free to extend it if there is missing functionality.
 
 ## useEditMode.ts
 
-https://github.com/cybersemics/em/blob/main/src/components/Editable/useEditMode.ts)
+https://github.com/cybersemics/em/blob/main/src/components/Editable/useEditMode.ts
 
 See [Edit Mode](https://github.com/cybersemics/em/wiki/Browser-Selection#edit-mode) above.
 
