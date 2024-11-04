@@ -25,6 +25,7 @@ Use the lowest level that is sufficient for your test case. If your test case do
 
 You can find the test files spread throughout the project in `__test__` directories.
 
+[INSERT DIAGRAM]
 
 ### 1. Unit Tests
 
