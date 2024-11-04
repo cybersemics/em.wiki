@@ -28,17 +28,23 @@ You can find the test files spread throughout the project in `__test__` director
 
 ### 1. Unit Tests
 
+⚡️⚡️⚡️ 1–20ms
+
 Basic unit tests are great for testing pure functions directly.
 
 Related tests: [actions](https://github.com/cybersemics/em/tree/main/src/actions/__tests__), [selectors](https://github.com/cybersemics/em/tree/main/src/selectors/__tests__), [util](https://github.com/cybersemics/em/tree/main/src/util/__tests__)
 
 ### 2. Store Tests
 
+⚡️⚡️⚡️ 1–20ms
+
 The shortcut tests require dispatching Redux actions but do not need a DOM. You can use the helpers `createTestStore` and `executeShortcut` to operate directly on a Redux store, then make assertions about `store.getState()`. This allows shortcuts to be tested independently of the user device.
 
 Related tests: [shortcuts](https://github.com/cybersemics/em/tree/main/src/shortcuts/__tests__)
 
 ### 3. JSDOM Tests
+
+⚡️⚡️ 1–1000ms
 
 Anything that tests a rendered component requires a DOM. If there are no browser or device quirks, you can get away with testing against an emulated DOM (`jsdom`) which is cheaper and faster than a real browser.
 
@@ -47,6 +53,8 @@ Anything that tests a rendered component requires a DOM. If there are no browser
 Related tests: [components](https://github.com/cybersemics/em/tree/main/src/components/__tests__)
 
 ### 4. E2E Tests
+
+⚡️ 1–2s
 
 E2E, or End-to-End, tests involve running a real browser or device and controlling it with an automation driver. You can perform common user actions like touch, click, and type. These tests are the slowest and most expensive to run.
 
