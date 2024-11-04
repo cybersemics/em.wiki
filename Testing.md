@@ -29,7 +29,7 @@ Use the lowest level that is sufficient for your test case. If your test case do
 
 Basic unit tests are great for testing pure functions directly.
 
-Related tests: [reducers](https://github.com/cybersemics/em/tree/main/src/reducers/__tests__), [selectors](https://github.com/cybersemics/em/tree/main/src/selectors/__tests__), [util](https://github.com/cybersemics/em/tree/main/src/util/__tests__)
+Related tests: [actions](https://github.com/cybersemics/em/tree/main/src/actions/__tests__), [selectors](https://github.com/cybersemics/em/tree/main/src/selectors/__tests__), [util](https://github.com/cybersemics/em/tree/main/src/util/__tests__)
 
 ### 2. Store Tests
 
