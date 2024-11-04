@@ -1,19 +1,21 @@
-You can find tests spread throughout the project in `__test__` directories, per Jest convention.
+You can find tests spread throughout the project in `__test__` directories.
 
 # Run the tests
 
 ```sh
-npm run test          # unit and jsdom tests
-npm run test:e2e      # puppeteer tests
-npm run test:e2e:ios  # webdriverio tests (browserstack account required)
+yarn test            # unit and jsdom tests
+yarn test:puppeteer  # puppeteer tests (docker required)
+yarn test:ios        # webdriverio tests (browserstack account required)
 ```
 
 # Stack
 
-- Jest
-- Enzyme (*DEPRECATED*)
+- Vitest
+- JSDOM
 - React Testing Library
 - Puppeteer
+- Browserless
+- Docker
 - WebdriverIO
 - Github Actions
 
@@ -39,9 +41,6 @@ Related tests: [shortcuts](https://github.com/cybersemics/em/tree/main/src/short
 
 Anything that tests a rendered component requires a DOM. If there are no browser or device quirks, you can get away with testing against an emulated DOM (`jsdom`) which is cheaper and faster than a real browser.
 
-There are two types of DOM tests:
-
-- [Enzyme](https://github.com/enzymejs/enzyme) (*DEPRECATED*)
 - [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) (RTL)
 
 Related tests: [components](https://github.com/cybersemics/em/tree/main/src/components/__tests__)
@@ -50,10 +49,8 @@ Related tests: [components](https://github.com/cybersemics/em/tree/main/src/comp
 
 E2E, or End-to-End, tests involve running a real browser or device and controlling it with an automation driver. You can perform common user actions like touch, click, and type. These tests are the slowest and most expensive to run.
 
-- [puppeteer](https://pptr.dev/) (Chrome)
-- *[webdriverio](https://webdriver.io/) (Mobile devices)
-
-*Requires a browserstack account.
+- [puppeteer](https://pptr.dev/) (Chrome) - Requires docker
+- [webdriverio](https://webdriver.io/) (Mobile devices) - Requires a browserstack account
 
 To run WebdriverIO tests, add `BROWSERSTACK_USERNAME=your_username` and `BROWSERSTACK_ACCESS_KEY=your_access_key` to `.env.test.local` in the project root and run `npm run test:e2e:ios`.
 
