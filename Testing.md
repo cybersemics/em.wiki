@@ -1,9 +1,9 @@
-# Run the tests
+# Quick Start
 
 ```sh
 yarn test            # unit and jsdom tests
-yarn test:puppeteer  # puppeteer tests (docker required)
-yarn test:ios        # webdriverio tests (browserstack account required)
+yarn test:puppeteer  # puppeteer (docker required)
+yarn test:ios        # webdriverio (browserstack account required)
 ```
 
 # Stack
