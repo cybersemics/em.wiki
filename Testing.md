@@ -38,7 +38,7 @@ The shortcut tests require dispatching Redux actions but do not need a DOM. You 
 
 Related tests: [shortcuts](https://github.com/cybersemics/em/tree/main/src/shortcuts/__tests__)
 
-### 3. DOM Tests
+### 3. JSDOM Tests
 
 Anything that tests a rendered component requires a DOM. If there are no browser or device quirks, you can get away with testing against an emulated DOM (`jsdom`) which is cheaper and faster than a real browser.
 
