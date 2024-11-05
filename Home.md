@@ -4,7 +4,7 @@ Welcome to the **em** documentation.
 An overview of the architecture, data structures, and tips for contributors.
 
 ## [Commands](https://github.com/cybersemics/em/wiki/Commands)
-A list of all user commands with demo videos.
+A list of all user commands and keyboard shortcuts with demo videos.
 
 ## [Roadmap](https://github.com/cybersemics/em/wiki/Roadmap)
 A high level overview of the project, including vision and objectives.
