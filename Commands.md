@@ -1,3 +1,5 @@
+For the latest commands, go straight to the source: https://github.com/cybersemics/em/tree/main/src/shortcuts
+
 ## Back
 
 Move the cursor up a level.
