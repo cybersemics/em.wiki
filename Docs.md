@@ -31,7 +31,8 @@ The main directory structure is organized as follows. Tests are located in a sub
 
 There are more than 50 commands within the app that are available to the user for editing, navigating, and other activities. Each can be activated with a toolbar button, keyboard shortcut, and/or gesture. The command palette brings up a list of all commands on desktop (Command/Ctrl + P). 
 
-See: https://github.com/cybersemics/em/tree/main/src/shortcuts
+- Commands: https://github.com/cybersemics/em/wiki/Commands
+- Source: https://github.com/cybersemics/em/tree/main/src/shortcuts
 
 # 3. Understanding the Data Model
 
