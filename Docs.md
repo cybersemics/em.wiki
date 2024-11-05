@@ -405,6 +405,10 @@ List of possible metaprogramming attributes:
 
 # 6. Cursor and Caret
 
+More information: https://github.com/cybersemics/em/wiki/Browser-Selection
+
+[TODO: Consolidate browser selection documentation]
+
 ## 6.1. Cursor
 
 The cursor is a dark gray circle surrounding the bullet of the active thought. It is stored as a `Path` in `state.cursor`. Only one thought can have the cursor at a time. All shortcuts operate on the cursor thought or its children, so it serves as the main point of interaction for the user while editing. The cursor is **not** the browser selection (see below), however the cursor thought contains the browser selection (caret) while editing.
