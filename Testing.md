@@ -66,6 +66,22 @@ To run WebdriverIO tests, add `BROWSERSTACK_USERNAME=your_username` and `BROWSER
 
 Related tests: [e2e](https://github.com/cybersemics/em/tree/main/src/e2e)
 
+### 5. Visual snapshot tests
+
+⚡️ 1–2s
+
+Snapshot tests are a specific type of puppeteer test used to prevent visual regressions. They automate taking a screenshot after your changes and comparing it to a reference screenshot. If the screenshot differs by a certain number of pixels, then it is considered a regression and the test will fail. In the case of a failed snapshot test, a visual diff will be generated that allows you to see why it failed. 
+
+In this example, the superscript position broke so the snapshot test failed. The expected snapshot is on the left; the current snapshot is on the right.
+
+![font-size-22-superscript-1-diff](https://github.com/user-attachments/assets/9325a0fa-f616-4582-b348-716e6d7e63f7)
+
+When running the tests locally, a link to the visual diff will be output in your shell. When running the tests in GitHub Actions, the visual diff can be downloaded from the artifact link added to the test output under "Upload snapshot diff artifact":
+
+<img width="587" alt="Screenshot 2024-11-08 at 11 30 25 AM" src="https://github.com/user-attachments/assets/8737a224-59b5-4736-99db-d9d9dacef0e3">
+
+If you are absolutely sure that the change is desired, and your PR was supposed to change the visual appearance of **em**, then run the snapshot test with `-u` to update the reference snapshot.
+
 # Manual Test Cases
 
 Various test cases that may need to be tested manually.
