@@ -22,5 +22,4 @@ https://github.com/user-attachments/assets/cf13ece3-7e56-4355-ab3e-09a7be2afcd9
 
 ## 4. Delete
 
-https://github.com/user-attachments/assets/903a2504-7a56-4898-b661-22e31e8afc14
-
+https://github.com/user-attachments/assets/36da1b02-78f5-415e-8e73-519d3da10272
