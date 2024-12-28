@@ -17,7 +17,47 @@ yarn test:ios        # webdriverio (browserstack account required)
 - WebdriverIO
 - Github Actions
 
-# Tests
+# Reporting Bugs
+
+When reporting a bug, use the following template to make it easy for others to reproduce the issue and understand what is not working. Describing something as "wrong", "not working", "broken", etc, is not sufficient. Broken behavior can only be understood in terms of the difference between current and expected behavior.
+
+> ## Steps to Reproduce
+> 
+> *Describe the exact steps needed for someone else to trigger the unexpected behavior.*
+> 
+> ## Current Behavior
+> 
+> *The current (wrong) behavior that is observed when the steps are followed. Typically this refers to the `main` branch. When describing a regression in a PR, this refers to the PR branch.*
+>  
+> ## Expected Behavior
+> 
+> *The expected (intended) behavior that should occur when the steps are followed. Typically this refers to the behavior that has not yet been implemented. When describing a regression on a PR branch, this refers to the behavior on `main`.*
+
+Here's a real example from [#2733](https://github.com/cybersemics/em/issues/2733):
+
+> ## Steps to Reproduce
+> ```
+> - x
+>   - b
+>   - a
+>   - =sort
+>     - Alphabetical
+>       - Desc
+> ```
+> 
+> 1. Set the cursor on `x`.
+> 2. Activate New Subthought Above (Meta + Shift + Enter).
+> 3. Move cursor up/down.
+> 
+> ## Current Behavior
+> * Cursor up moves the cursor from the empty thought to `a`.
+> * Cursor down: Nothing happens.
+> 
+> ## Expected Behavior
+> * Cursor up should move the cursor from the empty thought to `x`.
+> * Cursor down should move the cursor from the empty thought to `b`.
+
+# Test Levels
 
 The project has multiple levels of automated testing, from single function unit tests up to realistic end-to-end (E2E) tests that run tests against an actual device or browser.
 
