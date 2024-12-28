@@ -288,3 +288,18 @@ Test `enter` and `leave` on each of the following actions:
         - b2
           - y
     ```
+
+# Tips and Tricks
+
+## Database operations and fake timers
+
+> It looks like we must use fake timers if we want the `store` state to be updated based on database operations (e.g., if we use `initialize()` to reload the state). I think this is because the `thoughtspace` operations are asynchronous and don't call the store operations prior to the test ending. (I'm not sure why we didn't get other errors that made this clear.)
+
+https://github.com/cybersemics/em/pull/2741
+
+```ts
+// Use fake timers here to ensure that the store operations run after loading into the db
+vi.useFakeTimers()
+await initialize()
+await vi.runAllTimersAsync()
+```
