@@ -128,7 +128,6 @@ These sync engines are active candidates for use in **em**. Some of them have no
     - Alpha software
     - Similar to YJS
 - [NextGraph](https://nextgraph.org/)
-- [Partykit](https://www.partykit.io/)
 - [PowerSync](https://www.powersync.com/)
     - **Partial replication provided at compile-time on the server**
     - Partial replication
@@ -140,6 +139,7 @@ These sync engines are active candidates for use in **em**. Some of them have no
     - Conflict resolution through revisions
     - SQLite plugin
 - [SyncProxy](https://www.syncproxy.com/)
+- [SQLSync](https://sqlsync.dev/)
 - [Tinybase](https://tinybase.org/)
 - [Triplit](https://www.triplit.dev/)
 - [WatermelonDB](https://watermelondb.dev/)
