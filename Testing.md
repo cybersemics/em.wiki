@@ -97,12 +97,16 @@ Related tests: [components](https://github.com/cybersemics/em/tree/main/src/comp
 
 ⚡️ 1–2s
 
+```sh
+yarn test:puppeteer
+```
+
 E2E, or End-to-End, tests involve running a real browser or device and controlling it with an automation driver. You can perform common user actions like touch, click, and type. These tests are the slowest and most expensive to run.
 
 - [puppeteer](https://pptr.dev/) (Chrome) - Requires docker
 - [webdriverio](https://webdriver.io/) (Mobile devices) - Requires a browserstack account
 
-To run WebdriverIO tests, add `BROWSERSTACK_USERNAME=your_username` and `BROWSERSTACK_ACCESS_KEY=your_access_key` to `.env.test.local` in the project root and run `npm run test:e2e:ios`.
+~~To run WebdriverIO tests, add `BROWSERSTACK_USERNAME=your_username` and `BROWSERSTACK_ACCESS_KEY=your_access_key` to `.env.test.local` in the project root and run `yarn test:e2e:ios`.~~ (under construction)
 
 Related tests: [e2e](https://github.com/cybersemics/em/tree/main/src/e2e)
 
