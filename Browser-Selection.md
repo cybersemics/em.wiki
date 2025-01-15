@@ -30,7 +30,7 @@ Here's how edit mode works on mobile:
 
 Setting the selection on the cursor thought to open the keyboard is handled in a custom hook, [useEditMode](https://github.com/cybersemics/em/blob/main/src/components/Editable/useEditMode.ts). This hook is used in each Editable component, though only the cursor thought will activate it at a given time. There are a variety of conditions that must be met for edit mode to be activated, such as the cursor thought being the same as the thought that was tapped, the thought being editable, no drag-and-drop in progress, etc.
 
-**useEditMode is declarative and automatically sets the selection on the cursor thought when the conditions are correct. Thus, it shoudl be preferred over manually setting the selection on the cursor thought.** That said, there are cases when the selection will not update automatically and needs to be manually set.
+**useEditMode is declarative and automatically sets the selection on the cursor thought when the conditions are correct. Thus, it should be preferred over manually setting the selection on the cursor thought.** That said, there are cases when the selection will not update automatically and needs to be manually set.
 
 # Selection-Related Files
 
