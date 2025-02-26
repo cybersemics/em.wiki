@@ -127,11 +127,10 @@ These sync engines are active candidates for use in **em**. Some of them have no
     - For applications requiring directory-like data manipulation, Loro utilizes the algorithm fro*m A Highly-Available Move Operation for Replicated Trees*, simplifying moving and reorganizing hierarchical data structures.
     - Alpha software
     - Similar to YJS
-- [NextGraph](https://nextgraph.org/)
 - [PowerSync](https://www.powersync.com/)
-    - **Partial replication provided at compile-time on the server**
     - Partial replication
-        - Sync buckets
+        - Sync buckets defined at compile-time
+        - Client Parameters can be defined at run-time
     - E2E Encryption
         - *For end-to-end encryption, the encrypted data can be synced using PowerSync. The data can then either be encrypted and decrypted directly in memory by the application, or a separate local-only table can be used to persist the decrypted data — allowing querying the data directly.*
 - [RxDB](https://rxdb.info/)
@@ -181,6 +180,8 @@ These sync engines have been considered and ruled out for reasons described belo
     - **No replication**
     - *Levelgraph itself does not support replication in any way, as that is not part of the scope of the library (triple storage and queries).*
     - https://github.com/levelgraph/levelgraph/issues/195#issuecomment-997205147
+- [NextGraph](https://nextgraph.org/)
+    - [NextGraph Framework](https://docs.nextgraph.org/en/framework/) for app developers it not yet released at this time.
 - [Replicache](https://replicache.dev/)
     - **To be replaced by ZeroSync, which is cache-based**
     - Downloads everything
