@@ -307,3 +307,60 @@ vi.useFakeTimers()
 await initialize()
 await vi.runAllTimersAsync()
 ```
+
+## Triggering GitHub Actions workflows manually
+
+In the event of a flaky GitHub Actions workflow, it can be useful to manually trigger multiple runs to flush out failures. The following shell function can be used to automate this process:
+
+```sh
+ghworkflow() {
+  # get repo url
+  repo_default=$(git remote get-url origin)
+  workflow_default="puppeteer.yml"
+  branch_default=$(git rev-parse --abbrev-ref HEAD)
+
+  # prompt user for the repo
+  read -p "Repository: ($repo_default) " input_repo
+  repo=${input_repo:-$repo_default}
+
+  # prompt the user for the workflow
+  read -p "Workflow: ($workflow_default) " input_workflow
+  workflow=${input_workflow:-$workflow_default}
+
+  # prompt the user for the branch
+  read -p "Branch: ($branch_default) " input_branch
+  branch=${input_branch:-$branch_default}
+
+  # prompt the user for the number of runs
+  read -p "Number of runs: (10) " input_runs
+  runs=${input_runs:-10}
+
+  # To trigger the workflow on a PR from a fork, we need to push it to a repo we control.
+  git push origin "$branch"
+
+  for i in $(seq 1 $runs); do
+    echo "Triggering workflow run #$i..."
+
+    gh workflow run "$workflow" \
+      --repo "$repo" \
+      --ref "$branch" \
+      --field rerun_id="run_$i"
+
+    # avoid flooding GitHub API
+    sleep 1
+  done
+}
+```
+
+Aside: `workflow_dispatch` must be enabled to allow manual workflow triggers. 
+
+This is already set on all the **em** workflows, so you shouldn't need to worry about it.
+
+```yml
+on:
+  workflow_dispatch:
+    inputs:
+      rerun_id:
+        description: 'Optional ID for tracking repeated runs'
+        required: false
+```
