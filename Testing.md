@@ -364,3 +364,16 @@ on:
         description: 'Optional ID for tracking repeated runs'
         required: false
 ```
+
+
+# Best Practices
+
+Avoid coupling Puppeteer tests to Redux state or other implementation details.
+
+e.g.
+
+> The use of `em.testHelpers.getState` is tightly coupling the test to various parts of the Redux state (implementation details), which we really want to avoid. It's important that integration tests behave like a normal user and do not have access to what is "under the hood." 
+> 
+> The few times we add a backdoor in existing tests are as last resorts, when there is no other way to test something. Now that we have dedicated test engineers, we need to maintain high standards and work hard to promote separation of concerns and maintainability.
+
+https://github.com/cybersemics/em/pull/3172#discussion_r2274819907
