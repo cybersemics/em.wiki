@@ -83,21 +83,6 @@ The transform calculation:
 5. **Transform Application**: Container translates to physically remove the space
 6. **Stable Result**: Visible thoughts appear unmoved despite document height changes
 
-## Integration with Scroll Systems
-
-### ScrollCursorIntoView Coordination
-
-The system coordinates with `src/device/scrollCursorIntoView.ts` and `src/hooks/useScrollCursorIntoView.ts` to ensure cursor visibility:
-
-````typescript
-const scrollCursorIntoView = (y: number, height: number) => {
-  const yOffset = viewport.layoutTreeTop + y
-  const scrollYNew = isAboveViewport
-    ? yOffset - (toolbarRect?.height ?? 0) - height / 2
-    : yOffset - viewport.innerHeight + viewport.virtualKeyboardHeight + height * 1.5 + (navbarRect?.height ?? 0)
-}
-````
-
 ## Related Issues
 
 - Original issue: [#1751](https://github.com/cybersemics/em/issues/1751)
