@@ -25,6 +25,7 @@ If a bug is platform specific, put the platform in brackets at the beginning of 
 
 | Prefix                | Meaning                                                      |
 |-----------------------|--------------------------------------------------------------|
+| `[Mobile]`            | iOS / Mobile Safari / Android                                |
 | `[iOS]`               | iOS / Mobile Safari                                          |
 | `[iOS Capacitor]`     | iOS Capacitor build, but *not* Mobile Safari                 |
 | `[Android]`           | Android                                                      |
