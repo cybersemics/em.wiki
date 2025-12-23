@@ -33,7 +33,7 @@ If a bug is platform specific, put the platform in brackets at the beginning of 
 
 ## Formatting
 
-When reporting a bug, use the following template to make it easy for others to reproduce the issue and understand what is not working. Describing something as "wrong", "not working", "broken", etc, is not sufficient. Broken behavior can only be understood in terms of the difference between current and expected behavior.
+When reporting a bug, use these standard three headings: **Steps to Reproduce**, **Current Behavior**, and **Expected Behavior**. Describing something as "wrong", "not working", "broken", etc, is not sufficient. Broken behavior can only be understood in terms of the difference between current and expected behavior.
 
 > ## Steps to Reproduce
 > 
@@ -91,8 +91,6 @@ The project has multiple levels of automated testing, from single function unit 
 Use the lowest level that is sufficient for your test case. If your test case does not require a DOM, use a unit test. If it requires a DOM but is not browser or device-specific, use an RTL test. Higher level tests may provide a more realistic testing environment, but they are slower and, in the case of webdriverio on browserstack, cost per minute of usage.
 
 You can find the test files spread throughout the project in `__test__` directories.
-
-[INSERT DIAGRAM]
 
 ### 1. Unit Tests
 
