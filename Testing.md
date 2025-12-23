@@ -31,7 +31,7 @@ If a bug is platform specific, put the platform in brackets at the beginning of 
 | `[Chrome]`            | Desktop Chrome                                               |
 | *(no prefix)*         | Issue present on all platforms                               |
 
-## Formatting
+## Headings
 
 When reporting a bug, use these standard three headings: **Steps to Reproduce**, **Current Behavior**, and **Expected Behavior**. Describing something as "wrong", "not working", "broken", etc, is not sufficient. Broken behavior can only be understood in terms of the difference between current and expected behavior.
 
