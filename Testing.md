@@ -35,6 +35,8 @@ If a bug is platform specific, put the platform in brackets at the beginning of 
 
 When reporting a bug, use these standard three headings: **Steps to Reproduce**, **Current Behavior**, and **Expected Behavior**. Describing something as "wrong", "not working", "broken", etc, is not sufficient. Broken behavior can only be understood in terms of the difference between current and expected behavior.
 
+These headings should be populated as follows:
+
 > ## Steps to Reproduce
 > 
 > *Describe the exact steps needed for someone else to trigger the unexpected behavior.*
