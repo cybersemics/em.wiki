@@ -19,6 +19,20 @@ yarn test:ios        # webdriverio (browserstack account required)
 
 # Reporting Bugs
 
+## Issue Titles
+
+If a bug is platform specific, put the platform in brackets at the beginning of the title. If the bug is on all platforms, the prefix can be omitted.
+
+| Prefix                | Meaning                                                      |
+|-----------------------|--------------------------------------------------------------|
+| `[iOS]`               | iOS / Mobile Safari                                          |
+| `[iOS Capacitor]`     | iOS Capacitor build, but *not* Mobile Safari                 |
+| `[Android]`           | Android                                                      |
+| `[Chrome]`            | Desktop Chrome                                               |
+| *(no prefix)*         | Issue present on all platforms                               |
+
+## Formatting
+
 When reporting a bug, use the following template to make it easy for others to reproduce the issue and understand what is not working. Describing something as "wrong", "not working", "broken", etc, is not sufficient. Broken behavior can only be understood in terms of the difference between current and expected behavior.
 
 > ## Steps to Reproduce
@@ -27,11 +41,24 @@ When reporting a bug, use the following template to make it easy for others to r
 > 
 > ## Current Behavior
 > 
-> *The current (wrong) behavior that is observed when the steps are followed. Typically this refers to the `main` branch. When describing a regression in a PR, this refers to the PR branch.*
+> *The current (wrong) behavior that is observed when the steps are followed. Typically this refers to the `main` branch. (When describing a regression in a PR, this can refer to the PR branch and should be accompanied by a commit hash for clarity.*
+> 
+> *This should only describe the result of following the steps. Any conditions required to observe the behavior should go in Steps to Reproduce.*
 >  
 > ## Expected Behavior
 > 
-> *The expected (intended) behavior that should occur when the steps are followed. Typically this refers to the behavior that has not yet been implemented. When describing a regression on a PR branch, this refers to the behavior on `main`.*
+> *The expected (intended) behavior that should occur when the steps are followed. Typically this refers to the behavior that has not yet been implemented. (When describing a regression on a PR branch, this can refer to the existing, correct behavior on `main`.)*
+> 
+> *Be specific.*
+> 
+> *e.g.*
+> - NO: ~~Should work correctly.~~
+> - NO: ~~Thought should be expanded.~~
+> - YES: `b` should be expanded.
+> 
+> *Often the best approach is to state the expected specific behavior followed by the expected general behavior:*
+> - `b` should be expanded.
+> - Subthoughts with no siblings should be expanded.
 
 Here's a real example from [#2733](https://github.com/cybersemics/em/issues/2733):
 
