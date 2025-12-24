@@ -156,6 +156,16 @@ When running the tests locally, a link to the visual diff will be output in your
 
 If you are absolutely sure that the change is desired, and your PR was supposed to change the visual appearance of **em**, then run the snapshot test with `-u` to update the reference snapshot.
 
+# Test Flags
+
+[testFlags](https://github.com/cybersemics/em/blob/ad173daa1d01c12003e33973f863072fdc852023/src/e2e/testFlags.ts) are used to alter runtime behavior of the app during tests. This is generally forbidden, as the automated test environment should be as close as possible to production so that it is testing the same behavior the end user sees. But there are some conditions that are difficult or impossible to create through normal user behavior (e.g. network latency) or that can enhance test readability (e.g. visualizations) when runtime alternation is warranted.
+
+## Drag-and-drop visualization
+
+You can enable drop target visualization boxes by running `em.testFlags.simulateDrop = true` in the JS console or setting `testFlags.simulateDrop` to true in https://github.com/cybersemics/em/blob/ad173daa1d01c12003e33973f863072fdc852023/src/e2e/testFlags.ts#L18-L19. 
+
+<img width="320" height="314" alt="Screenshot 2025-12-24 16 01 49" src="https://github.com/user-attachments/assets/9072a8d2-1324-41fb-9487-8f4f2c1165f2" />
+
 # Manual Test Cases
 
 Various test cases that may need to be tested manually.
