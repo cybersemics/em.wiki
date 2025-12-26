@@ -405,6 +405,22 @@ on:
         required: false
 ```
 
+## Identifying regressions with git bisect
+
+`git bisect` performs a binary search over a range of commits between a known good state (no bug) and a known bad state (bug) to efficiently find the first commit that introduced a regression. Identifying the exact commit will provide a vital clue about the cause of the bug and will inform the solution. 
+
+Finding the beginning of the search range is somewhat arbitrary. If you know that a regression was introduced very recently, sometimes you can just go back a few weeks. Otherwise you should go back far enough to ensure that you find the good commit (before the regression was introduced). I recommend 1–2 years. It’ll quickly pare down when the search space is cut in half each time (i.e. log2 of n, where n is the number of commits). Any longer than a couple years and the codebase will have changed so much that it will be slow/difficult to install old versions of everything and recreate the environment. If the regression is that old, it probably requires approaching it as a novel bug anyway as the code has changed so much, it would be impossible to `git revert`.
+
+Once you identify the good commit (hopefully on the first attempt), run `git bisect good` and git will take over from there, automatically checking out the next commit until it has narrowed down the source of the problem.
+
+Your only job at each step is:
+
+1. `yarn install`
+2. Restart dev server if halted.
+3. Test for the regression.
+4. Run `git bisect bad` if the regression is still present and `git bisect good` if it is gone.
+
+Record the commit hash it gives you at the very end and you’ve found the source of the regression! Often I take one more step of testing the bad commit again and the commit right before it (should be good) just to be extra sure. If any good/bad determination was mistaken along the way then it will throw off the whole process and the final result will not be accurate. But if you are precise and methodical, you can search through hundreds of commits in a matter of minutes to find the offending commit.
 
 # Best Practices
 
