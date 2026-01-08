@@ -186,6 +186,10 @@ Various test cases that may need to be tested manually.
 - Preserve editing clicking on child edge ([#946](https://github.com/cybersemics/em/issues/946))
 - Auto-Capitalization on Enter ([#999](https://github.com/cybersemics/em/issues/999))
 
+## Autofocus
+
+- Smoothly fade in/out thoughts ([#3588](https://github.com/cybersemics/em/issues/3588#issuecomment-3725211721))
+
 ## Render
 
 Test `enter` and `leave` on each of the following actions:
