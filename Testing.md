@@ -133,6 +133,29 @@ Puppeteer allows you to launch a real browser instance (headless or visible), na
 
 Related tests: [/src/e2e/puppeteer](https://github.com/cybersemics/em/tree/main/src/e2e/puppeteer)
 
+#### Tips
+
+High level helper functions are available for executing common user interactions: [/src/e2e/puppeteer/helpers](https://github.com/cybersemics/em/tree/main/src/e2e/puppeteer/helpers)
+
+Mobile devices can be emulated in puppeteer. This is good for testing non-platform specific mobile functionality, such as gestures. If you can test it with the Chrome Device Toolbar, you can emulate it in puppeteer.
+
+```ts
+  await page.emulate(KnownDevices['iPhone 15 Pro'])
+
+  await swipe(newThoughtCommand, true)
+  await keyboard.type('a')
+```
+
+While we prefer to avoid backdoor access to state in integration tests, it is recommended that you use the [exportThoughts](https://github.com/cybersemics/em/blob/feb215fcc7d8f90fb75e98daf057deb21d3fde28/src/e2e/puppeteer/helpers/exportThoughts.ts) helper for asserting the overall thought structure. Parsing the DOM, activating the Export modal, or taking a snapshot are either too slow or too tightly coupled to other functionality. `exportThoughts` is fast, direct, and makes for readable tests.
+
+```ts
+  const exported2 = await exportThoughts()
+  expect(exported2).toBe(`- ${HOME_TOKEN}
+  - a
+  - b
+  - c`)
+```
+
 #### Visual snapshot tests
 
 Snapshot tests are a specific type of puppeteer test used to prevent visual regressions. They automate taking a screenshot on your PR branch and then comparing it to a reference screenshot in `main`. If the screenshot differs by a certain number of pixels, then it is considered a regression and the test will fail. In the case of a failed snapshot test, a visual diff will be generated that allows you to see why it failed. 
