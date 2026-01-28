@@ -150,10 +150,11 @@ While we prefer to avoid backdoor access to state in integration tests, it is re
 
 ```ts
   const exported2 = await exportThoughts()
-  expect(exported2).toBe(`- ${HOME_TOKEN}
-  - a
-  - b
-  - c`)
+  expect(exported2).toBe(`
+- a
+- b
+- c
+`)
 ```
 
 #### Visual snapshot tests
