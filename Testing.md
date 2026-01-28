@@ -91,13 +91,11 @@ Here's a real example from [#2733](https://github.com/cybersemics/em/issues/2733
 
 The project has multiple levels of automated testing, from single function unit tests up to realistic end-to-end (E2E) tests that run tests against an actual device or browser.
 
-Use the lowest level that is sufficient for your test case. If your test case does not require a DOM, use a unit test. If it requires a DOM but is not browser or device-specific, use an RTL test. Higher level tests may provide a more realistic testing environment, but they are slower and, in the case of webdriverio on browserstack, cost per minute of usage.
-
-You can find the test files spread throughout the project in `__test__` directories.
+Use the lowest level that is sufficient for your test case. If your test case does not require a DOM, use a unit test. If it requires a DOM but is not browser or device-specific, use a React Testing Library (RTL) test. Higher level tests may provide a more realistic testing environment, but they are slower and, in the case of webdriverio on browserstack, cost per minute of usage.
 
 ### 1. Unit Tests
 
-⚡️⚡️⚡️ 1–20ms
+⚡️⚡️⚡️ 1–20ms each
 
 Basic unit tests are great for testing pure functions directly.
 
@@ -105,7 +103,7 @@ Related tests: [actions](https://github.com/cybersemics/em/tree/main/src/actions
 
 ### 2. Store Tests
 
-⚡️⚡️⚡️ 1–20ms
+⚡️⚡️⚡️ 1–20ms each
 
 The shortcut tests require dispatching Redux actions but do not need a DOM. You can use the helpers `createTestStore` and `executeShortcut` to operate directly on a Redux store, then make assertions about `store.getState()`. This allows shortcuts to be tested independently of the user device.
 
@@ -113,7 +111,7 @@ Related tests: [shortcuts](https://github.com/cybersemics/em/tree/main/src/short
 
 ### 3. JSDOM Tests
 
-⚡️⚡️ 1–1000ms
+⚡️⚡️ 1–1000ms each
 
 Anything that tests a rendered component requires a DOM. If there are no browser or device quirks, you can get away with testing against an emulated DOM (`jsdom`) which is cheaper and faster than a real browser.
 
@@ -121,26 +119,21 @@ Anything that tests a rendered component requires a DOM. If there are no browser
 
 Related tests: [components](https://github.com/cybersemics/em/tree/main/src/components/__tests__)
 
-### 4. E2E Tests
+### 4. Puppeteer Tests
 
-⚡️ 1–2s
+⚡️ 1–2s each
 
 ```sh
 yarn test:puppeteer
 ```
 
-E2E, or End-to-End, tests involve running a real browser or device and controlling it with an automation driver. You can perform common user actions like touch, click, and type. These tests are the slowest and most expensive to run.
+Puppeteer is a Node.js library that provides a high-level API for controlling a Chromium-based browser (Chrome or Chromium) via the DevTools Protocol. It is maintained by the Chrome DevTools team and is primarily used for browser automation. We run ours in a Docker container to ensure consistent results on different dev machines and the CI.
 
-- [puppeteer](https://pptr.dev/) (Chrome) - Requires docker
-- [webdriverio](https://webdriver.io/) (Mobile devices) - Requires a browserstack account
+Puppeteer allows you to launch a real browser instance (headless or visible), navigate to pages, interact with the DOM, execute JavaScript in the page context, capture screenshots or PDFs, and observe network or performance behavior programmatically.
 
-~~To run WebdriverIO tests, add `BROWSERSTACK_USERNAME=your_username` and `BROWSERSTACK_ACCESS_KEY=your_access_key` to `.env.test.local` in the project root and run `yarn test:e2e:ios`.~~ (under construction)
+Related tests: [/src/e2e/puppeteer](https://github.com/cybersemics/em/tree/main/src/e2e/puppeteer)
 
-Related tests: [e2e](https://github.com/cybersemics/em/tree/main/src/e2e)
-
-### 5. Visual snapshot tests
-
-⚡️ 1–2s
+#### Visual snapshot tests
 
 Snapshot tests are a specific type of puppeteer test used to prevent visual regressions. They automate taking a screenshot on your PR branch and then comparing it to a reference screenshot in `main`. If the screenshot differs by a certain number of pixels, then it is considered a regression and the test will fail. In the case of a failed snapshot test, a visual diff will be generated that allows you to see why it failed. 
 
@@ -155,6 +148,40 @@ When running the tests locally, a link to the visual diff will be output in your
 <img width="587" alt="Screenshot 2024-11-08 at 11 30 25 AM" src="https://github.com/user-attachments/assets/8737a224-59b5-4736-99db-d9d9dacef0e3">
 
 If you are absolutely sure that the change is desired, and your PR was supposed to change the visual appearance of **em**, then run the snapshot test with `-u` to update the reference snapshot.
+
+### 5. WebdriverIO tests
+
+⚡️ 1–2s each (but large overhead to start session)
+
+```sh
+# Run on BrowserStack
+yarn run test:ios:browserstack
+
+# Run on local Appium (requires local setup)
+yarn run test:ios:local
+```
+
+Environment variables:
+
+```
+.env.test.local
+BROWSERSTACK_USERNAME=your_username
+BROWSERSTACK_ACCESS_KEY=your_access_key
+```
+
+WebdriverIO tests provide automated test coverage of actual iOS devices (among others) in the cloud with BrowserStack. This allows us to cover some of the trickiest platform-specific behaviors, such as browser selection and autoscroll.
+
+`wdio` executes test suites with native `WebDriver` support via `@wdio/mocha-framework` and ` @wdio/browserstack-service` which is responsible for automatic tunnel, session, and credential management. `wdio` also provides lifecycle hooks that are very helpful for initiating a session more efficiently.
+
+The configuration files are now divided between `wdio.base.conf.ts`  which contains common settings for iOS Safari testing, `wdio.browserstack.conf.ts` using `@wdio/browserstack-service` that creates an automatic tunnel with the cloud browserstack service, and `wdio.local.conf.ts` for local Appium testing which is only used in case we need to run tests on a local iOS simulator.
+
+wdio documentation:
+
+- https://v6.webdriver.io/docs/clioptions.html
+- https://v6.webdriver.io/docs/configurationfile.html
+- https://v6.webdriver.io/docs/browserstack-service.html
+
+Related tests: [/src/e2e/iOS](https://github.com/cybersemics/em/tree/main/src/e2e/iOS)
 
 # Test Flags
 
